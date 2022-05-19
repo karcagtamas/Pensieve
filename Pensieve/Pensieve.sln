@@ -5,6 +5,8 @@ VisualStudioVersion = 17.3.32505.426
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pensieve", "Pensieve\Pensieve.csproj", "{AE38BB1A-B5F7-43C9-ABE1-1EFC04B9B9D0}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pensieve.DataAccess", "Pensieve.DataAccess\Pensieve.DataAccess.csproj", "{94A88C5E-851D-499D-AD8E-1DAD429BC2E0}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{AE38BB1A-B5F7-43C9-ABE1-1EFC04B9B9D0}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{AE38BB1A-B5F7-43C9-ABE1-1EFC04B9B9D0}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{AE38BB1A-B5F7-43C9-ABE1-1EFC04B9B9D0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{94A88C5E-851D-499D-AD8E-1DAD429BC2E0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{94A88C5E-851D-499D-AD8E-1DAD429BC2E0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{94A88C5E-851D-499D-AD8E-1DAD429BC2E0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{94A88C5E-851D-499D-AD8E-1DAD429BC2E0}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

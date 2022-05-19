@@ -1,0 +1,35 @@
+﻿using KarcagS.Common.Attributes;
+using KarcagS.Common.Tools.Entities;
+using System.ComponentModel.DataAnnotations;
+
+namespace Pensieve.DataAccess.Entities.MemoryMaker;
+
+public class Memory : IEntity<long>
+{
+    [Key]
+    public long Id { get; set; }
+
+    [Required]
+    public string Title { get; set; } = default!;
+
+    [Required]
+    [User(onlyInit: true)]
+    public string OwnerId { get; set; } = default!;
+
+    [Required]
+    public int CategoryId { get; set; }
+
+    public DateTime? DateTime { get; set; }
+
+    public string? Place { get; set; }
+    public string? MusicLink { get; set; }
+    public string? Tags { get; set; }
+    public string? Emotions { get; set; }
+    public string? Description { get; set; }
+
+    public virtual User Owner { get; set; } = default!;
+    public virtual MemoryCategory Category { get; set; } = default!;
+    public virtual ICollection<MemoryFile> Files { get; set; } = default!;
+    public virtual ICollection<MemoryPerson> People { get; set; } = default!;
+
+}

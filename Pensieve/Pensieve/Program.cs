@@ -1,11 +1,118 @@
+using AutoMapper;
+using KarcagS.Common.Middlewares;
+using KarcagS.Common.Tools;
+using KarcagS.Common.Tools.HttpInterceptor;
+using KarcagS.Common.Tools.Services;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
+using Pensieve.DataAccess;
+using Pensieve.Logic.Configurations;
+using System.Text;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// Config
+builder.Services.Configure<JWTConfiguration>(builder.Configuration.GetSection("Jwt"));
+builder.Services.Configure<UtilsSettings>(builder.Configuration.GetSection("Utils"));
 
-builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+// Add services to the container.
+builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
+builder.Services.AddScoped<IUtilsService<string>, UtilsService<DatabaseContext, string>>();
+builder.Services.AddScoped<ILoggerService, LoggerService<string>>();
+// builder.Services.AddScoped<ITokenService, TokenService>();
+// builder.Services.AddScoped<IAuthService, AuthService>();
+// builder.Services.AddScoped<IUserService, UserService>();
+
+// Add AutoMapper
+var mapperConfig = new MapperConfiguration(conf => { /*conf.AddProfile<UserMapper>();*/ });
+builder.Services.AddSingleton(mapperConfig.CreateMapper());
+
+// Cors
+builder.Services.AddCors(opt =>
+{
+    opt.AddPolicy("Policy", cb =>
+    {
+        cb.AllowAnyHeader()
+            .AllowAnyMethod()
+            .AllowCredentials()
+            .WithOrigins(builder.Configuration["Client:Secure"], builder.Configuration["Client:Basic"]);
+    });
+});
+
+// Add EF Core
+/*
+var connString = builder.Configuration.GetConnectionString("Default");
+builder.Services.AddDbContextPool<DatabaseContext>(opt =>
+    opt.UseLazyLoadingProxies()
+        .UseMySql(connString, ServerVersion.AutoDetect(connString), b => b.MigrationsAssembly("Papyrus")));
+
+// Add Identity
+builder.Services.AddIdentity<User, Role>(options =>
+{
+    options.Password.RequiredLength = 8;
+    options.Password.RequireNonAlphanumeric = true;
+    options.Password.RequireUppercase = true;
+    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(1d);
+    options.Lockout.MaxFailedAccessAttempts = 5;
+})
+    .AddRoles<Role>()
+    .AddEntityFrameworkStores<DatabaseContext>()
+    .AddDefaultTokenProviders();
+*/
+
+builder.Services.AddModelValidatedControllers();
+
+// Auth
+builder.Services
+    .AddAuthorization()
+    .AddAuthentication(options =>
+    {
+        options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+        options.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
+        options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+    })
+    .AddJwtBearer(options =>
+    {
+        options.RequireHttpsMetadata = false;
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidateAudience = false,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            ValidIssuer = builder.Configuration["Jwt:Issuer"],
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]))
+        };
+    });
+
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(conf =>
+{
+    conf.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Description = "JWT containing userid claim",
+        Name = "Authorization",
+        In = ParameterLocation.Header,
+        Type = SecuritySchemeType.ApiKey,
+    });
+
+    conf.AddSecurityRequirement(new OpenApiSecurityRequirement
+    {
+        {
+            new OpenApiSecurityScheme
+            {
+                Reference = new OpenApiReference
+                {
+                    Id = "Bearer",
+                    Type = ReferenceType.SecurityScheme
+                },
+                UnresolvedReference = true
+            },
+            new List<string>()
+        }
+    });
+});
 
 var app = builder.Build();
 
@@ -16,10 +123,30 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
+app.UseHttpInterceptor(opt =>
+{
+    opt.OnlyApi = true;
+    opt.IgnoredPaths = new List<string> { @"/api/editor/[a-zA-Z0-9/]*" };
+});
+
+if (bool.TrueString.Equals(builder.Configuration["HttpsRedirect"]))
+{
+    app.UseHttpsRedirection();
+}
+
+app.UseCors("Policy");
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 
 app.MapControllers();
+
+if (app.Environment.IsDevelopment() || bool.TrueString.Equals(builder.Configuration["Migration"]))
+{
+    app.Migrate<DatabaseContext>();
+}
+
+app.SeedRoles();
 
 app.Run();
