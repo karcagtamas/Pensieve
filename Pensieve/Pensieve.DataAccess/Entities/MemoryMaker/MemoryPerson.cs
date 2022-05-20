@@ -4,10 +4,10 @@ namespace Pensieve.DataAccess.Entities.MemoryMaker;
 
 public class MemoryPerson
 {
-    [Key]
+    [Required]
     public long MemoryId { get; set; }
 
-    [Key]
+    [Required]
     public string UserId { get; set; } = default!;
 
     public virtual Memory Memory { get; set; } = default!;

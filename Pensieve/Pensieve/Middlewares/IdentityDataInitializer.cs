@@ -2,7 +2,7 @@
 using Pensieve.DataAccess.Entities;
 using Pensieve.DataAccess.Enums;
 
-namespace Pensieve;
+namespace Pensieve.Middlewares;
 
 public static class IdentityDataInitializer
 {

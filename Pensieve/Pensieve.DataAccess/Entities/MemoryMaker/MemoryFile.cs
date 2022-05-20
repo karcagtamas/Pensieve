@@ -4,10 +4,10 @@ namespace Pensieve.DataAccess.Entities.MemoryMaker;
 
 public class MemoryFile
 {
-    [Key]
+    [Required]
     public long MemoryId { get; set; }
 
-    [Key]
+    [Required]
     public string FileId { get; set; } = default!;
 
     [Required]

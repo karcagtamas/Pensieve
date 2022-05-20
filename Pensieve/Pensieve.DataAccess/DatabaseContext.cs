@@ -1,11 +1,12 @@
 ﻿using KarcagS.Common.Tools.Entities;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Pensieve.DataAccess.Entities;
 using Pensieve.DataAccess.Entities.MemoryMaker;
 
 namespace Pensieve.DataAccess;
 
-public class DatabaseContext : DbContext
+public class DatabaseContext : IdentityDbContext<User, Role, string>
 {
     public DbSet<User> Users { get; set; } = default!;
     public DbSet<UserSubscription> UserSubscriptions { get; set; } = default!;
@@ -58,6 +59,8 @@ public class DatabaseContext : DbContext
 
         // Subscriptions
         modelBuilder.Entity<UserSubscription>()
+            .HasKey(x => new { x.UserId, x.SubscriptionId });
+        modelBuilder.Entity<UserSubscription>()
             .HasOne(x => x.Subscription)
             .WithMany(x => x.Users)
             .IsRequired()
@@ -80,6 +83,8 @@ public class DatabaseContext : DbContext
             .IsRequired()
             .OnDelete(DeleteBehavior.Restrict);
         modelBuilder.Entity<MemoryPerson>()
+            .HasKey(x => new { x.UserId, x.MemoryId });
+        modelBuilder.Entity<MemoryPerson>()
             .HasOne(x => x.User)
             .WithMany(x => x.ConnectedMemories)
             .IsRequired()
@@ -89,6 +94,8 @@ public class DatabaseContext : DbContext
             .WithMany(x => x.People)
             .IsRequired()
             .OnDelete(DeleteBehavior.ClientCascade);
+        modelBuilder.Entity<MemoryFile>()
+            .HasKey(x => new { x.FileId, x.MemoryId });
         modelBuilder.Entity<MemoryFile>()
             .HasOne(x => x.Memory)
             .WithMany(x => x.Files)

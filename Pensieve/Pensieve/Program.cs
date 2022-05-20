@@ -4,10 +4,19 @@ using KarcagS.Common.Tools;
 using KarcagS.Common.Tools.HttpInterceptor;
 using KarcagS.Common.Tools.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Pensieve.DataAccess;
+using Pensieve.DataAccess.Entities;
 using Pensieve.Logic.Configurations;
+using Pensieve.Logic.Mappers;
+using Pensieve.Logic.Services.Auth;
+using Pensieve.Logic.Services.Auth.Interfaces;
+using Pensieve.Logic.Services;
+using Pensieve.Logic.Services.Interfaces;
+using Pensieve.Middlewares;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -20,12 +29,12 @@ builder.Services.Configure<UtilsSettings>(builder.Configuration.GetSection("Util
 builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
 builder.Services.AddScoped<IUtilsService<string>, UtilsService<DatabaseContext, string>>();
 builder.Services.AddScoped<ILoggerService, LoggerService<string>>();
-// builder.Services.AddScoped<ITokenService, TokenService>();
-// builder.Services.AddScoped<IAuthService, AuthService>();
-// builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<ITokenService, TokenService>();
+builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IUserService, UserService>();
 
 // Add AutoMapper
-var mapperConfig = new MapperConfiguration(conf => { /*conf.AddProfile<UserMapper>();*/ });
+var mapperConfig = new MapperConfiguration(conf => { conf.AddProfile<UserMapper>(); });
 builder.Services.AddSingleton(mapperConfig.CreateMapper());
 
 // Cors
@@ -41,11 +50,10 @@ builder.Services.AddCors(opt =>
 });
 
 // Add EF Core
-/*
 var connString = builder.Configuration.GetConnectionString("Default");
 builder.Services.AddDbContextPool<DatabaseContext>(opt =>
     opt.UseLazyLoadingProxies()
-        .UseMySql(connString, ServerVersion.AutoDetect(connString), b => b.MigrationsAssembly("Papyrus")));
+        .UseMySql(connString, ServerVersion.AutoDetect(connString), b => b.MigrationsAssembly("Pensieve")));
 
 // Add Identity
 builder.Services.AddIdentity<User, Role>(options =>
@@ -59,7 +67,6 @@ builder.Services.AddIdentity<User, Role>(options =>
     .AddRoles<Role>()
     .AddEntityFrameworkStores<DatabaseContext>()
     .AddDefaultTokenProviders();
-*/
 
 builder.Services.AddModelValidatedControllers();
 

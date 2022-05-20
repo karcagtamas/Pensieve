@@ -5,10 +5,10 @@ namespace Pensieve.DataAccess.Entities;
 
 public class UserSubscription
 {
-    [Key]
+    [Required]
     public long SubscriptionId { get; set; }
 
-    [Key]
+    [Required]
     [User(onlyInit: true)]
     public long UserId { get; set; }
 

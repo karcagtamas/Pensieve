@@ -5,3 +5,5 @@
 /Pensieve/.vs/Pensieve/v17
 
 obj/
+bin/
+.vs/
