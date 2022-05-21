@@ -9,7 +9,13 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Pensieve.DataAccess", "Pens
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Pensieve.Logic", "Pensieve.Logic\Pensieve.Logic.csproj", "{AF758B2F-4BAD-43E2-AF3A-52747436C6A2}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pensieve.Mobile", "Pensieve.Mobile\Pensieve.Mobile.csproj", "{B6F5C0F3-020F-4B98-B356-BDB0F9D0A1FF}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Pensieve.Mobile", "Pensieve.Mobile\Pensieve.Mobile.csproj", "{B6F5C0F3-020F-4B98-B356-BDB0F9D0A1FF}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Backend", "Backend", "{5A52057E-B6B1-4FD1-8DA8-9B452E5FE582}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Frontend", "Frontend", "{D6EAD2C0-B52C-4B27-A9E5-11B24D257CE4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pensieve.Client", "Pensieve.Client\Pensieve.Client.csproj", "{56DBC742-F274-476B-AD91-DBE267617562}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -35,9 +41,21 @@ Global
 		{B6F5C0F3-020F-4B98-B356-BDB0F9D0A1FF}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B6F5C0F3-020F-4B98-B356-BDB0F9D0A1FF}.Release|Any CPU.Build.0 = Release|Any CPU
 		{B6F5C0F3-020F-4B98-B356-BDB0F9D0A1FF}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{56DBC742-F274-476B-AD91-DBE267617562}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{56DBC742-F274-476B-AD91-DBE267617562}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{56DBC742-F274-476B-AD91-DBE267617562}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{56DBC742-F274-476B-AD91-DBE267617562}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{56DBC742-F274-476B-AD91-DBE267617562}.Release|Any CPU.Build.0 = Release|Any CPU
+		{56DBC742-F274-476B-AD91-DBE267617562}.Release|Any CPU.Deploy.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{AE38BB1A-B5F7-43C9-ABE1-1EFC04B9B9D0} = {5A52057E-B6B1-4FD1-8DA8-9B452E5FE582}
+		{94A88C5E-851D-499D-AD8E-1DAD429BC2E0} = {5A52057E-B6B1-4FD1-8DA8-9B452E5FE582}
+		{AF758B2F-4BAD-43E2-AF3A-52747436C6A2} = {5A52057E-B6B1-4FD1-8DA8-9B452E5FE582}
+		{56DBC742-F274-476B-AD91-DBE267617562} = {D6EAD2C0-B52C-4B27-A9E5-11B24D257CE4}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {81826CC3-CAAD-4B59-97CC-560774C18F93}
