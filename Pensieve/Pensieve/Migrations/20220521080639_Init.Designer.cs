@@ -11,7 +11,7 @@ using Pensieve.DataAccess;
 namespace Pensieve.Migrations
 {
     [DbContext(typeof(DatabaseContext))]
-    [Migration("20220520190245_Init")]
+    [Migration("20220521080639_Init")]
     partial class Init
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -202,10 +202,7 @@ namespace Pensieve.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
-                    b.Property<int>("SubscriptionId")
-                        .HasColumnType("int");
-
-                    b.Property<long>("SubscriptionId1")
+                    b.Property<long>("SubscriptionId")
                         .HasColumnType("bigint");
 
                     b.Property<string>("Value")
@@ -216,7 +213,7 @@ namespace Pensieve.Migrations
 
                     b.HasIndex("FileTypeId");
 
-                    b.HasIndex("SubscriptionId1");
+                    b.HasIndex("SubscriptionId");
 
                     b.ToTable("FileTypeSettings");
                 });
@@ -484,7 +481,6 @@ namespace Pensieve.Migrations
                         .HasColumnType("varchar(256)");
 
                     b.Property<string>("ParentId")
-                        .IsRequired()
                         .HasColumnType("varchar(255)");
 
                     b.Property<string>("PasswordHash")
@@ -531,21 +527,15 @@ namespace Pensieve.Migrations
 
             modelBuilder.Entity("Pensieve.DataAccess.Entities.UserSubscription", b =>
                 {
-                    b.Property<long>("UserId")
-                        .HasColumnType("bigint");
+                    b.Property<string>("UserId")
+                        .HasColumnType("varchar(255)");
 
                     b.Property<long>("SubscriptionId")
                         .HasColumnType("bigint");
 
-                    b.Property<string>("UserId1")
-                        .IsRequired()
-                        .HasColumnType("varchar(255)");
-
                     b.HasKey("UserId", "SubscriptionId");
 
                     b.HasIndex("SubscriptionId");
-
-                    b.HasIndex("UserId1");
 
                     b.ToTable("UserSubscriptions");
                 });
@@ -641,7 +631,7 @@ namespace Pensieve.Migrations
 
                     b.HasOne("Pensieve.DataAccess.Entities.Subscription", "Subscription")
                         .WithMany("FileTypeSettings")
-                        .HasForeignKey("SubscriptionId1")
+                        .HasForeignKey("SubscriptionId")
                         .OnDelete(DeleteBehavior.ClientCascade)
                         .IsRequired();
 
@@ -742,8 +732,7 @@ namespace Pensieve.Migrations
                     b.HasOne("Pensieve.DataAccess.Entities.User", "Parent")
                         .WithMany("Children")
                         .HasForeignKey("ParentId")
-                        .OnDelete(DeleteBehavior.ClientCascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.ClientCascade);
 
                     b.Navigation("Parent");
                 });
@@ -758,7 +747,7 @@ namespace Pensieve.Migrations
 
                     b.HasOne("Pensieve.DataAccess.Entities.User", "User")
                         .WithMany("Subscriptions")
-                        .HasForeignKey("UserId1")
+                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.ClientCascade)
                         .IsRequired();
 

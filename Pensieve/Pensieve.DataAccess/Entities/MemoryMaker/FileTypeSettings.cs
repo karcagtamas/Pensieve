@@ -18,7 +18,7 @@ public class FileTypeSettings : IEntity<int>
     public int FileTypeId { get; set; }
 
     [Required]
-    public int SubscriptionId { get; set; }
+    public long SubscriptionId { get; set; }
 
     public virtual FileType FileType { get; set; } = default!;
     public virtual Subscription Subscription { get; set; } = default!;

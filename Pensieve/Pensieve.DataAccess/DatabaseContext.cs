@@ -44,7 +44,6 @@ public class DatabaseContext : IdentityDbContext<User, Role, string>
         modelBuilder.Entity<User>()
             .HasOne(x => x.Parent)
             .WithMany(x => x.Children)
-            .IsRequired()
             .OnDelete(DeleteBehavior.ClientCascade);
 
         // Refresh token

@@ -47,7 +47,7 @@ namespace Pensieve.Migrations
                     ImageTitle = table.Column<string>(type: "longtext", nullable: true)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     ImageData = table.Column<byte[]>(type: "longblob", nullable: true),
-                    ParentId = table.Column<string>(type: "varchar(255)", nullable: false)
+                    ParentId = table.Column<string>(type: "varchar(255)", nullable: true)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     UserName = table.Column<string>(type: "varchar(256)", maxLength: 256, nullable: true)
                         .Annotation("MySql:CharSet", "utf8mb4"),
@@ -419,8 +419,7 @@ namespace Pensieve.Migrations
                     Value = table.Column<string>(type: "longtext", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     FileTypeId = table.Column<int>(type: "int", nullable: false),
-                    SubscriptionId = table.Column<int>(type: "int", nullable: false),
-                    SubscriptionId1 = table.Column<long>(type: "bigint", nullable: false)
+                    SubscriptionId = table.Column<long>(type: "bigint", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -431,8 +430,8 @@ namespace Pensieve.Migrations
                         principalTable: "FileTypes",
                         principalColumn: "Id");
                     table.ForeignKey(
-                        name: "FK_FileTypeSettings_Subscriptions_SubscriptionId1",
-                        column: x => x.SubscriptionId1,
+                        name: "FK_FileTypeSettings_Subscriptions_SubscriptionId",
+                        column: x => x.SubscriptionId,
                         principalTable: "Subscriptions",
                         principalColumn: "Id");
                 })
@@ -443,16 +442,15 @@ namespace Pensieve.Migrations
                 columns: table => new
                 {
                     SubscriptionId = table.Column<long>(type: "bigint", nullable: false),
-                    UserId = table.Column<long>(type: "bigint", nullable: false),
-                    UserId1 = table.Column<string>(type: "varchar(255)", nullable: false)
+                    UserId = table.Column<string>(type: "varchar(255)", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4")
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_UserSubscriptions", x => new { x.UserId, x.SubscriptionId });
                     table.ForeignKey(
-                        name: "FK_UserSubscriptions_AspNetUsers_UserId1",
-                        column: x => x.UserId1,
+                        name: "FK_UserSubscriptions_AspNetUsers_UserId",
+                        column: x => x.UserId,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id");
                     table.ForeignKey(
@@ -587,9 +585,9 @@ namespace Pensieve.Migrations
                 column: "FileTypeId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_FileTypeSettings_SubscriptionId1",
+                name: "IX_FileTypeSettings_SubscriptionId",
                 table: "FileTypeSettings",
-                column: "SubscriptionId1");
+                column: "SubscriptionId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Memories_CategoryId",
@@ -636,11 +634,6 @@ namespace Pensieve.Migrations
                 name: "IX_UserSubscriptions_SubscriptionId",
                 table: "UserSubscriptions",
                 column: "SubscriptionId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_UserSubscriptions_UserId1",
-                table: "UserSubscriptions",
-                column: "UserId1");
         }
 
         protected override void Down(MigrationBuilder migrationBuilder)

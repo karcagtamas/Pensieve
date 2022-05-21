@@ -25,9 +25,9 @@ public class User : IdentityUser<string>, IEntity<string>
 
     public byte[]? ImageData { get; set; }
 
-    public string ParentId { get; set; } = default!;
+    public string? ParentId { get; set; }
 
-    public virtual User Parent { get; set; } = default!;
+    public virtual User? Parent { get; set; }
     public virtual ICollection<FileContent> CreatedFiles { get; set; } = default!;
     public virtual ICollection<UserSubscription> Subscriptions { get; set; } = default!;
     public virtual ICollection<MemoryShareFlow> SentMemories { get; set; } = default!;

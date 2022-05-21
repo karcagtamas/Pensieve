@@ -10,7 +10,7 @@ public class UserSubscription
 
     [Required]
     [User(onlyInit: true)]
-    public long UserId { get; set; }
+    public string UserId { get; set; } = default!;
 
     public virtual Subscription Subscription { get; set; } = default!;
     public virtual User User { get; set; } = default!;
