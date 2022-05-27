@@ -63,6 +63,7 @@ class MyApp extends StatelessWidget {
       title: 'Pensieve',
       theme: ThemeData(
         primarySwatch: AppColors.main,
+        useMaterial3: true,
       ),
       navigatorKey: navigatorStateKey,
       builder: (ctx, widget) => MultiRepositoryProvider(
