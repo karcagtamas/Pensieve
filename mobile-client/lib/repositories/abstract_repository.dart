@@ -1,59 +1,64 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:pensieve/configurations/app_config.dart';
+import 'package:pensieve/helpers/storage.helper.dart';
 import 'package:pensieve/models/model.dart';
 
 abstract class AbstractRepository {
   final Dio dio = Dio();
-  final FlutterSecureStorage storage = const FlutterSecureStorage();
   late String baseHref = "http://localhost:8080";
   late String baseApiHref = "http://localhost:8080/api";
-  late String tokenKey = "token";
 
   AbstractRepository(AppConfig appConfig) {
     baseHref = appConfig.url;
     baseApiHref = appConfig.apiUrl;
-    tokenKey = appConfig.tokenKey;
   }
 
-  Future<T?> get<T>(String url, T Function(Map<String, dynamic>) mapper) async {
+  Future<R> get<R>(
+    String url,
+    R Function(Map<String, dynamic>) mapper,
+  ) async {
     Response response = await dio.get(
       buildUrl(url),
       options: await buildOptions(),
     );
 
-    if (response.data == null) {
-      return null;
-    }
-
-    return mapper(response.data);
+    return buildResult(response.data, mapper);
   }
 
-  Future<T?> getById<T>(
-      String url, int id, T Function(Map<String, dynamic>) mapper) async {
+  Future<R?> getById<R>(
+    String url,
+    int id,
+    R Function(Map<String, dynamic>) mapper,
+  ) async {
     return get("$url/$id", mapper);
   }
 
-  Future<List<T>> getAll<T>(
-      String url, T Function(Map<String, dynamic>) mapper) async {
+  Future<List<R>> getAll<R>(
+    String url,
+    R Function(Map<String, dynamic>) mapper,
+  ) async {
     Response response = await dio.get(
       url,
       options: await buildOptions(),
     );
 
-    if (response.data == null) {
+    if (response.data == null || response.data["Result"] == null) {
       return List.empty();
     }
 
-    if (response.data is! List) {
+    final result = response.data["Result"];
+
+    if (result is! List) {
       return List.empty();
     } else {
-      return (response.data as List).map((e) => mapper(e)).toList();
+      return (result).map((e) => mapper(e)).toList();
     }
   }
 
-  Future<void> post<T extends AbstractModel>(String url, T model) async {
+  Future<void> post<M extends AbstractModel>(
+    String url,
+    M model,
+  ) async {
     await dio.post(
       buildUrl(url),
       data: model.toJSONMap(),
@@ -61,7 +66,24 @@ abstract class AbstractRepository {
     );
   }
 
-  Future<void> put<T extends AbstractModel>(String url, T model) async {
+  Future<R> postWithResult<M extends AbstractModel, R>(
+    String url,
+    M model,
+    R Function(Map<String, dynamic>) mapper,
+  ) async {
+    Response response = await dio.post(
+      buildUrl(url),
+      data: model.toJSONMap(),
+      options: await buildOptions(),
+    );
+
+    return buildResult(response.data, mapper);
+  }
+
+  Future<void> put<M extends AbstractModel>(
+    String url,
+    M model,
+  ) async {
     await dio.put(
       buildUrl(url),
       data: model.toJSONMap(),
@@ -69,12 +91,18 @@ abstract class AbstractRepository {
     );
   }
 
-  Future<void> putWithId<T extends AbstractModel>(
-      String url, int id, T model) async {
+  Future<void> putWithId<M extends AbstractModel>(
+    String url,
+    int id,
+    M model,
+  ) async {
     await put("$url/$id", model);
   }
 
-  Future<void> delete(String url, int id) async {
+  Future<void> delete(
+    String url,
+    int id,
+  ) async {
     await dio.delete(
       buildUrl("$url/$id"),
       options: await buildOptions(),
@@ -82,25 +110,32 @@ abstract class AbstractRepository {
   }
 
   Future<Options> buildOptions() async {
-    String? token = await storage.read(key: tokenKey);
+    String? token = await StorageHelper.getAccessToken();
 
-    if (token != null) {
-      return Options(
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-          'Authorization': 'Bearer $token'
-        },
-      );
-    }
-
-    return Options(headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json'
-    });
+    return token == null
+        ? Options(
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json',
+            },
+          )
+        : Options(
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json',
+              'Authorization': 'Bearer $token',
+            },
+          );
   }
 
   String buildUrl(String part) {
     return "$baseApiHref/$part";
+  }
+
+  R buildResult<R>(
+    Map<String, dynamic> data,
+    R Function(Map<String, dynamic>) mapper,
+  ) {
+    return mapper(data["Result"]);
   }
 }

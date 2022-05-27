@@ -1,6 +1,8 @@
-import 'package:dio/dio.dart';
 import 'package:pensieve/configurations/app_config.dart';
-import 'package:pensieve/models/register.model.dart';
+import 'package:pensieve/dtos/auth/token.dto.dart';
+import 'package:pensieve/helpers/storage.helper.dart';
+import 'package:pensieve/models/auth/login.model.dart';
+import 'package:pensieve/models/auth/register.model.dart';
 import 'package:pensieve/repositories/abstract_repository.dart';
 
 class AuthRepository extends AbstractRepository {
@@ -9,30 +11,26 @@ class AuthRepository extends AbstractRepository {
   AuthRepository(AppConfig appConfig) : super(appConfig);
 
   Future<bool> hasToken() async {
-    var value = await storage.read(key: tokenKey);
-    if (value != null) {
-      return true;
-    } else {
-      return false;
-    }
+    var value = await StorageHelper.getAccessToken();
+    return value != null;
   }
 
-  Future<void> peristToken(String token) async {
-    await storage.write(key: tokenKey, value: token);
+  Future<void> persistToken(TokenDTO dto) async {
+    await StorageHelper.setAccessToken(dto.accessToken);
+    await StorageHelper.setRefreshToken(dto.refreshToken);
+    await StorageHelper.setUserId(dto.userId);
+    await StorageHelper.setClientId(dto.clientId);
   }
 
   Future<void> deleteToken() async {
-    storage.delete(key: tokenKey);
-    storage.deleteAll();
+    await StorageHelper.removeAccessToken();
+    await StorageHelper.removeRefreshToken();
+    await StorageHelper.removeUserId();
+    await StorageHelper.removeClientId();
   }
 
-  Future<String> login(String userName, String password) async {
-    Response response = await dio.post(
-      '$baseApiHref/$segment/Login',
-      data: {"UserName": userName, "Password": password},
-    );
-
-    return response.data["Result"]["accessToken"];
+  Future<TokenDTO> login(LoginModel model) async {
+    return postWithResult("$segment/Login", model, TokenDTO.fromJSON);
   }
 
   Future<void> register(RegisterModel model) {

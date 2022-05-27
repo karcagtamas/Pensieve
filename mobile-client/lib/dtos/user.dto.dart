@@ -1,19 +1,20 @@
-import 'package:pensieve/dtos/role.dto.dart';
-
 class UserDTO {
-  late int id;
+  late String id;
   late String userName;
-  late RoleDTO role;
+  late String email;
+  late String fullName;
 
   UserDTO() {
-    id = 0;
+    id = "";
     userName = "";
-    role = RoleDTO();
+    email = "";
+    fullName = "";
   }
 
   UserDTO.fromJSON(Map<String, dynamic> json) {
     id = json["id"];
     userName = json["userName"];
-    role = RoleDTO.fromJSON(json["role"]);
+    email = json["email"];
+    fullName = json["fullName"];
   }
 }

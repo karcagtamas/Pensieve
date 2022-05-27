@@ -1,8 +1,7 @@
 import 'package:eva_icons_flutter/eva_icons_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:pensieve/blocs/auth_bloc/auth_bloc.dart';
-import 'package:pensieve/blocs/auth_bloc/auth_event.dart';
+import 'package:pensieve/blocs/auth/auth_bloc/auth_bloc.dart';
 import 'package:pensieve/dtos/user.dto.dart';
 import 'package:pensieve/repositories/user_repository.dart';
 
@@ -26,23 +25,20 @@ class MainLayout extends StatelessWidget {
           ),
           child: CircleAvatar(
             backgroundImage: NetworkImage(
-                "https://th.bing.com/th/id/OIP.TrW57aw0wBRV5p4L6KyZvAHaDt?pid=ImgDet&rs=1"),
+              "https://th.bing.com/th/id/OIP.TrW57aw0wBRV5p4L6KyZvAHaDt?pid=ImgDet&rs=1",
+            ),
           ),
         ),
         title: Row(
           children: [
-            const Text("The Tree"),
-            const SizedBox(
-              width: 10,
-            ),
             FutureBuilder<UserDTO?>(
               future: userRepository.current(),
               builder: (ctx, snapshot) {
                 if (snapshot.data != null) {
-                  return Text(snapshot.data!.userName);
+                  return Text("Pensieve - ${snapshot.data!.userName}");
                 }
 
-                return const Text('');
+                return const Text("Pensieve");
               },
             ),
           ],

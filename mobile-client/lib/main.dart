@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:pensieve/blocs/auth_bloc/auth.dart';
+import 'package:pensieve/blocs/auth/auth_bloc/auth_bloc.dart';
 import 'package:pensieve/repositories/auth_repository.dart';
-import 'package:pensieve/repositories/domain_repository.dart';
-import 'package:pensieve/repositories/resource_repository.dart';
 import 'package:pensieve/repositories/user_repository.dart';
 import 'package:pensieve/router/routes.dart';
 import 'package:pensieve/screens/landing_screen.dart/landing_screen.dart';
@@ -71,8 +69,6 @@ class MyApp extends StatelessWidget {
         providers: [
           RepositoryProvider(create: (ctx) => authRepository),
           RepositoryProvider(create: (ctx) => UserRepository(config)),
-          RepositoryProvider(create: (ctx) => DomainRepository(config)),
-          RepositoryProvider(create: (ctx) => ResourceRepository(config)),
         ],
         child: MultiBlocProvider(
           providers: [
@@ -83,12 +79,8 @@ class MyApp extends StatelessWidget {
               create: (context) => authenticationBloc..add(AppStarted()),
             ),
           ],
-          child: BlocBuilder<AuthenticationBloc, AuthenticationState>(
-            builder: (context, state) {
-              return Container(
-                child: widget,
-              );
-            },
+          child: Container(
+            child: widget,
           ),
         ),
       ),

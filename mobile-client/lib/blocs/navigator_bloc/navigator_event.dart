@@ -1,0 +1,65 @@
+part of 'navigator_bloc.dart';
+
+abstract class NavigatorEvent extends Equatable {
+  const NavigatorEvent();
+}
+
+class InitialEvent extends NavigatorEvent {
+  @override
+  List<Object?> get props => [];
+
+  @override
+  String toString() {
+    return "InitialEvent";
+  }
+}
+
+class NavigateToMainEvent extends NavigatorEvent {
+  @override
+  List<Object?> get props => [];
+
+  @override
+  String toString() {
+    return "NavigateToMainEvent";
+  }
+}
+
+class NavigateToLoginEvent extends NavigatorEvent {
+  @override
+  List<Object?> get props => [];
+
+  @override
+  String toString() {
+    return "NavigateToLoginEvent";
+  }
+}
+
+class NavigateToRegisterEvent extends NavigatorEvent {
+  @override
+  List<Object?> get props => [];
+
+  @override
+  String toString() {
+    return "NavigateToRegisterEvent";
+  }
+}
+
+class NavigateToNotFoundEvent extends NavigatorEvent {
+  @override
+  List<Object?> get props => [];
+
+  @override
+  String toString() {
+    return "NavigateToNotFoundEvent";
+  }
+}
+
+class NavigateToLandingEvent extends NavigatorEvent {
+  @override
+  List<Object?> get props => [];
+
+  @override
+  String toString() {
+    return "NavigateToLandingEvent";
+  }
+}

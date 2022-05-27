@@ -1,6 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:pensieve/models/register.model.dart';
+import 'package:pensieve/models/auth/register.model.dart';
 import 'package:pensieve/repositories/auth_repository.dart';
 
 part 'register_event.dart';

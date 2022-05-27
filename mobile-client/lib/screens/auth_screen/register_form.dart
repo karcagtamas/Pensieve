@@ -1,8 +1,8 @@
 import 'package:eva_icons_flutter/eva_icons_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pensieve/blocs/auth/register_bloc/register_bloc.dart';
 import 'package:pensieve/blocs/navigator_bloc/navigator_bloc.dart';
-import 'package:pensieve/blocs/register_bloc/register_bloc.dart';
 import 'package:pensieve/components/auth/auth_form.dart';
 import 'package:pensieve/components/basic_input.dart';
 

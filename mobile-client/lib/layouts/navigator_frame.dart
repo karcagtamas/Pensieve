@@ -15,6 +15,7 @@ class _NavigatorFrameState extends State<NavigatorFrame> {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<NavigatorBloc, dynamic>(
-        builder: (context, state) => widget.child);
+      builder: (context, state) => widget.child,
+    );
   }
 }

@@ -1,7 +1,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pensieve/blocs/navigator_bloc/navigator_bloc.dart';
 import 'package:pensieve/repositories/auth_repository.dart';
-import 'auth.dart';
+import 'package:equatable/equatable.dart';
+import 'package:pensieve/dtos/auth/token.dto.dart';
+
+part 'auth_event.dart';
+part 'auth_state.dart';
 
 class AuthenticationBloc
     extends Bloc<AuthenticationEvent, AuthenticationState> {
@@ -18,6 +22,7 @@ class AuthenticationBloc
       if (hasToken) {
         emit(AuthenticationAuthenticated());
         await _authenticate(emit);
+        navigatorBloc.add(NavigateToMainEvent());
       } else {
         emit(AuthenticationUnauthenticated());
         await _unauthenticate(emit);
@@ -26,7 +31,7 @@ class AuthenticationBloc
 
     on<LoggedIn>((event, emit) async {
       emit(AuthenticationLoading());
-      await authRepository.peristToken(event.token);
+      await authRepository.persistToken(event.dto);
       navigatorBloc.add(NavigateToMainEvent());
       await _authenticate(emit);
     });
@@ -34,6 +39,7 @@ class AuthenticationBloc
     on<LoggedOut>((event, emit) async {
       emit(AuthenticationLoading());
       await authRepository.deleteToken();
+      navigatorBloc.add(NavigateToLandingEvent());
       await _unauthenticate(emit);
     });
   }
