@@ -44,8 +44,8 @@ builder.Services.AddCors(opt =>
     {
         cb.AllowAnyHeader()
             .AllowAnyMethod()
-            .AllowCredentials()
-            .WithOrigins(builder.Configuration["Client:Secure"], builder.Configuration["Client:Basic"]);
+            .AllowAnyOrigin()
+            .SetIsOriginAllowed(origin => true);
     });
 });
 

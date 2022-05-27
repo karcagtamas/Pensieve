@@ -1,0 +1,102 @@
+import 'package:eva_icons_flutter/eva_icons_flutter.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pensieve/blocs/navigator_bloc/navigator_bloc.dart';
+import 'package:pensieve/blocs/register_bloc/register_bloc.dart';
+import 'package:pensieve/components/auth/auth_form.dart';
+import 'package:pensieve/components/basic_input.dart';
+
+class RegisterForm extends StatefulWidget {
+  const RegisterForm({Key? key}) : super(key: key);
+
+  @override
+  State<RegisterForm> createState() => _RegisterFormState();
+}
+
+class _RegisterFormState extends State<RegisterForm> {
+  final _userNameController = TextEditingController();
+  final _passwordController = TextEditingController();
+  final _passwordConfirmController = TextEditingController();
+  final _emailController = TextEditingController();
+  final _fullNameController = TextEditingController();
+
+  @override
+  Widget build(BuildContext context) {
+    _onRegisterButtonPressed() {
+      BlocProvider.of<ReigsterBloc>(context).add(
+        RegisterButtonPressed(
+          userName: _userNameController.text,
+          password: _passwordController.text,
+          email: _emailController.text,
+          fullName: _fullNameController.text,
+        ),
+      );
+    }
+
+    return BlocListener<ReigsterBloc, dynamic>(
+      listener: (context, state) {
+        if (state is RegisterFailure) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Registration Failed.'),
+              backgroundColor: Colors.red,
+            ),
+          );
+        }
+      },
+      child: BlocBuilder<ReigsterBloc, dynamic>(builder: (context, state) {
+        return AuthForm(
+          inputs: [
+            BasicInput(
+              textEditingController: _userNameController,
+              labelText: 'User Name',
+              prefixIcon: const Icon(EvaIcons.person),
+              isRequired: true,
+            ),
+            BasicInput(
+              textEditingController: _passwordController,
+              labelText: 'Password',
+              prefixIcon: const Icon(EvaIcons.lock),
+              isPassword: true,
+              isRequired: true,
+            ),
+            BasicInput(
+              textEditingController: _passwordConfirmController,
+              labelText: 'Password Confirm',
+              prefixIcon: const Icon(EvaIcons.lock),
+              isPassword: true,
+              isRequired: true,
+              validator: (val) {
+                if (_passwordController.text != val) {
+                  return "Passwords don't match";
+                }
+
+                return null;
+              },
+            ),
+            BasicInput(
+              textEditingController: _emailController,
+              labelText: 'E-mail',
+              prefixIcon: const Icon(EvaIcons.email),
+              isRequired: true,
+              isEmail: true,
+            ),
+            BasicInput(
+              textEditingController: _fullNameController,
+              labelText: 'Full Name',
+              isRequired: true,
+            ),
+          ],
+          onSubmit: _onRegisterButtonPressed,
+          buttonText: "Sign Up",
+          onRedirect: () {
+            BlocProvider.of<NavigatorBloc>(context).add(NavigateToLoginEvent());
+          },
+          redirectText: "Already have an account?",
+          redirectTargetName: "Login",
+          subTitle: "Register into the Pensieve Application",
+        );
+      }),
+    );
+  }
+}
