@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pensieve/components/profile/profile.dart';
 import 'package:pensieve/dtos/user.dto.dart';
 import 'package:pensieve/repositories/user_repository.dart';
 
@@ -22,7 +23,9 @@ class ProfileScreen extends StatelessWidget {
             );
           }
           final UserDTO dto = snapshot.data as UserDTO;
-          return Text(dto.email);
+          return Profile(
+            user: dto,
+          );
         },
       ),
     );
