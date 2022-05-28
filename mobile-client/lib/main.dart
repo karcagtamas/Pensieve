@@ -4,7 +4,7 @@ import 'package:pensieve/blocs/auth/auth_bloc/auth_bloc.dart';
 import 'package:pensieve/repositories/auth_repository.dart';
 import 'package:pensieve/repositories/user_repository.dart';
 import 'package:pensieve/router/routes.dart';
-import 'package:pensieve/screens/landing_screen.dart/landing_screen.dart';
+import 'package:pensieve/screens/main/landing_screen.dart';
 import 'package:pensieve/styles/theme.dart';
 
 import 'blocs/navigator_bloc/navigator_bloc.dart';
@@ -55,7 +55,6 @@ class MyApp extends StatelessWidget {
     required this.authenticationBloc,
   }) : super(key: key);
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(

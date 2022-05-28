@@ -23,7 +23,7 @@ class _RegisterFormState extends State<RegisterForm> {
   @override
   Widget build(BuildContext context) {
     _onRegisterButtonPressed() {
-      BlocProvider.of<ReigsterBloc>(context).add(
+      BlocProvider.of<RegisterBloc>(context).add(
         RegisterButtonPressed(
           userName: _userNameController.text,
           password: _passwordController.text,
@@ -33,7 +33,7 @@ class _RegisterFormState extends State<RegisterForm> {
       );
     }
 
-    return BlocListener<ReigsterBloc, dynamic>(
+    return BlocListener<RegisterBloc, dynamic>(
       listener: (context, state) {
         if (state is RegisterFailure) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -42,9 +42,20 @@ class _RegisterFormState extends State<RegisterForm> {
               backgroundColor: Colors.red,
             ),
           );
+        } else if (state is RegisterSuccess) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Registration was successful.'),
+              backgroundColor: Colors.green,
+            ),
+          );
+
+          BlocProvider.of<RegisterBloc>(context).add(RegisterReseted());
+        } else if (state is RegisterInitial) {
+          _clearForm();
         }
       },
-      child: BlocBuilder<ReigsterBloc, dynamic>(builder: (context, state) {
+      child: BlocBuilder<RegisterBloc, dynamic>(builder: (context, state) {
         return AuthForm(
           inputs: [
             BasicInput(
@@ -98,5 +109,13 @@ class _RegisterFormState extends State<RegisterForm> {
         );
       }),
     );
+  }
+
+  void _clearForm() {
+    _userNameController.text = '';
+    _passwordController.text = '';
+    _passwordConfirmController.text = '';
+    _emailController.text = '';
+    _fullNameController.text = '';
   }
 }

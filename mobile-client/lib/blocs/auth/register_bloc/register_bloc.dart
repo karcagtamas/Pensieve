@@ -6,10 +6,10 @@ import 'package:pensieve/repositories/auth_repository.dart';
 part 'register_event.dart';
 part 'register_state.dart';
 
-class ReigsterBloc extends Bloc<RegisterEvent, RegisterState> {
+class RegisterBloc extends Bloc<RegisterEvent, RegisterState> {
   final AuthRepository authRepository;
 
-  ReigsterBloc({required this.authRepository}) : super(RegisterInitial()) {
+  RegisterBloc({required this.authRepository}) : super(RegisterInitial()) {
     on<RegisterButtonPressed>((event, emit) async {
       emit(RegisterLoading());
 
@@ -23,10 +23,12 @@ class ReigsterBloc extends Bloc<RegisterEvent, RegisterState> {
           ),
         );
 
-        emit(RegisterInitial());
+        emit(RegisterSuccess());
       } catch (error) {
         emit(RegisterFailure(error: error.toString()));
       }
     });
+
+    on<RegisterReseted>((event, emit) => emit(RegisterInitial()));
   }
 }

@@ -24,7 +24,6 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
         authenticationBloc.add(LoggedIn(dto: dto));
         emit(LoginInitial());
       } catch (error) {
-        print(error);
         emit(LoginFailure(error: error.toString()));
       }
     });

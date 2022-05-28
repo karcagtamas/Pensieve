@@ -32,8 +32,8 @@ class _LoginFormState extends State<LoginForm> {
       listener: (context, state) {
         if (state is LoginFailure) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('Login Failed. ${state.error}'),
+            const SnackBar(
+              content: Text('Login Failed.'),
               backgroundColor: Colors.red,
             ),
           );

@@ -157,7 +157,6 @@ class _AuthFormState extends State<AuthForm> {
                                         style: const TextStyle(
                                           fontSize: 16,
                                           fontWeight: FontWeight.bold,
-                                          color: Colors.white,
                                         ),
                                       ),
                                     ),

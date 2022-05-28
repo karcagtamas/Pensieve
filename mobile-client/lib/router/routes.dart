@@ -3,11 +3,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pensieve/repositories/user_repository.dart';
-import 'package:pensieve/screens/auth_screen/login_screen.dart';
-import 'package:pensieve/screens/auth_screen/register_screen.dart';
-import 'package:pensieve/screens/error_screen/notfound_screen.dart';
-import 'package:pensieve/screens/landing_screen.dart/landing_screen.dart';
-import 'package:pensieve/screens/main_screen/main_screen.dart';
+import 'package:pensieve/screens/auth/login_screen.dart';
+import 'package:pensieve/screens/auth/register_screen.dart';
+import 'package:pensieve/screens/main/error/notfound_screen.dart';
+import 'package:pensieve/screens/main/landing_screen.dart';
+import 'package:pensieve/screens/main/main_screen.dart';
 
 class Routes {
   Routes();

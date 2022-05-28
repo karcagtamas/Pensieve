@@ -2,6 +2,9 @@ part of 'register_bloc.dart';
 
 abstract class RegisterEvent extends Equatable {
   const RegisterEvent();
+
+  @override
+  List<Object?> get props => [];
 }
 
 class RegisterButtonPressed extends RegisterEvent {
@@ -25,3 +28,5 @@ class RegisterButtonPressed extends RegisterEvent {
     return 'RegisterButtonPressed {userName: $userName, password: $password, email: $email, fullName: $fullName}';
   }
 }
+
+class RegisterReseted extends RegisterEvent {}
