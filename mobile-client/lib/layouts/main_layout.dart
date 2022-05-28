@@ -44,7 +44,7 @@ class MainLayout extends StatelessWidget {
         title: Row(
           children: [
             Text(
-              'Penseieve',
+              'Pensieve',
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 color: Theme.of(context).primaryColor,
