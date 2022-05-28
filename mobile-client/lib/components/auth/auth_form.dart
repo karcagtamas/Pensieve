@@ -5,6 +5,7 @@ import '../basic_input.dart';
 class AuthForm extends StatefulWidget {
   final String title;
   final String? subTitle;
+  final String? image;
   final String buttonText;
   final String redirectText;
   final String redirectTargetName;
@@ -17,6 +18,7 @@ class AuthForm extends StatefulWidget {
     Key? key,
     this.title = "Pensieve",
     this.subTitle,
+    this.image,
     this.isLoading = false,
     required this.inputs,
     required this.onSubmit,
@@ -65,9 +67,17 @@ class _AuthFormState extends State<AuthForm> {
                             style: TextStyle(
                               color: Theme.of(context).primaryColor,
                               fontWeight: FontWeight.bold,
-                              fontSize: 24,
+                              fontSize: 34,
                             ),
                           ),
+                          if (widget.image != null)
+                            Container(
+                              height: 180,
+                              margin: const EdgeInsets.symmetric(
+                                vertical: 20,
+                              ),
+                              child: Image.asset(widget.image as String),
+                            ),
                           if (widget.subTitle != null)
                             Column(
                               children: [

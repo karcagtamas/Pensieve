@@ -65,6 +65,7 @@ class _LoginFormState extends State<LoginForm> {
           redirectText: "Don't have an account?",
           redirectTargetName: "Register",
           subTitle: "Login into the Pensieve Application",
+          image: "assets/logo.png",
         );
       }),
     );

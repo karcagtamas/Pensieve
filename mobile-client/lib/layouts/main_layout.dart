@@ -1,45 +1,54 @@
+import 'package:badges/badges.dart';
 import 'package:eva_icons_flutter/eva_icons_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pensieve/blocs/auth/auth_bloc/auth_bloc.dart';
-import 'package:pensieve/dtos/user.dto.dart';
 import 'package:pensieve/repositories/user_repository.dart';
 
 class MainLayout extends StatelessWidget {
   final Widget child;
+  final Widget? floatingActionButton;
+  final Widget? bottomNavigationBar;
   final UserRepository userRepository;
+  final void Function()? onIconTap;
 
   const MainLayout({
     Key? key,
     required this.child,
     required this.userRepository,
+    this.floatingActionButton,
+    this.bottomNavigationBar,
+    this.onIconTap,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: const Padding(
-          padding: EdgeInsets.all(
-            10,
-          ),
-          child: CircleAvatar(
-            backgroundImage: NetworkImage(
-              "https://th.bing.com/th/id/OIP.TrW57aw0wBRV5p4L6KyZvAHaDt?pid=ImgDet&rs=1",
+        leading: GestureDetector(
+          onTap: onIconTap,
+          child: Padding(
+            padding: const EdgeInsets.all(6.0),
+            child: Badge(
+              badgeContent: const Text(
+                '1',
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              badgeColor: Colors.orange,
+              child: Image.asset("assets/logo.png"),
             ),
           ),
         ),
         title: Row(
           children: [
-            FutureBuilder<UserDTO?>(
-              future: userRepository.current(),
-              builder: (ctx, snapshot) {
-                if (snapshot.data != null) {
-                  return Text("Pensieve - ${snapshot.data!.userName}");
-                }
-
-                return const Text("Pensieve");
-              },
+            Text(
+              'Penseieve',
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: Theme.of(context).primaryColor,
+              ),
             ),
           ],
         ),
@@ -49,10 +58,14 @@ class MainLayout extends StatelessWidget {
               BlocProvider.of<AuthenticationBloc>(context).add(LoggedOut());
             },
             icon: const Icon(EvaIcons.logOutOutline),
+            color: Theme.of(context).primaryColor,
           )
         ],
       ),
       body: child,
+      floatingActionButton: floatingActionButton,
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      bottomNavigationBar: bottomNavigationBar,
     );
   }
 }
