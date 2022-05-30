@@ -1,28 +1,87 @@
+// ignore_for_file: constant_identifier_names
+
 import 'package:dio/dio.dart';
 import 'package:pensieve/configurations/app_config.dart';
+import 'package:pensieve/dtos/auth/token.dto.dart';
 import 'package:pensieve/helpers/storage.helper.dart';
 import 'package:pensieve/models/model.dart';
 
+enum HttpMethod {
+  Get("GET"),
+  Post("POST"),
+  Put("PUT"),
+  Delete("DELETE");
+
+  final String key;
+
+  const HttpMethod(this.key);
+}
+
+class HttpRequest<M extends AbstractModel, R> {
+  final String url;
+  final HttpMethod method;
+  final M? model;
+  final R Function(Map<String, dynamic>)? mapper;
+
+  HttpRequest({
+    required this.url,
+    required this.method,
+    this.model,
+    this.mapper,
+  });
+}
+
+class HttpResult<R> {
+  final R? result;
+  late final List<R> results;
+
+  HttpResult(this.result) {
+    if (result != null) {
+      results = [result as R];
+    } else {
+      results = List.empty();
+    }
+  }
+
+  HttpResult.empty()
+      : result = null,
+        results = List.empty();
+
+  HttpResult.list(this.results) : result = null;
+}
+
+class RepositorySettings {
+  final AppConfig config;
+  final void Function() redirect;
+
+  RepositorySettings(this.config, this.redirect);
+}
+
 abstract class AbstractRepository {
+  final RepositorySettings settings;
   final Dio dio = Dio();
   late String baseHref = "http://localhost:8080";
   late String baseApiHref = "http://localhost:8080/api";
 
-  AbstractRepository(AppConfig appConfig) {
-    baseHref = appConfig.url;
-    baseApiHref = appConfig.apiUrl;
+  AbstractRepository(
+    this.settings,
+  ) {
+    baseHref = settings.config.url;
+    baseApiHref = settings.config.apiUrl;
   }
 
   Future<R> get<R>(
     String url,
     R Function(Map<String, dynamic>) mapper,
   ) async {
-    Response response = await dio.get(
-      buildUrl(url),
-      options: await buildOptions(),
-    );
-
-    return buildResult(response.data, mapper);
+    return (await sendRequest(
+      HttpRequest(
+        url: url,
+        method: HttpMethod.Get,
+        mapper: mapper,
+      ),
+    ))
+        .result as R;
   }
 
   Future<R?> getById<R>(
@@ -37,32 +96,26 @@ abstract class AbstractRepository {
     String url,
     R Function(Map<String, dynamic>) mapper,
   ) async {
-    Response response = await dio.get(
-      url,
-      options: await buildOptions(),
-    );
-
-    if (response.data == null || response.data["Result"] == null) {
-      return List.empty();
-    }
-
-    final result = response.data["Result"];
-
-    if (result is! List) {
-      return List.empty();
-    } else {
-      return (result).map((e) => mapper(e)).toList();
-    }
+    return (await sendRequest(
+      HttpRequest(
+        url: url,
+        method: HttpMethod.Get,
+        mapper: mapper,
+      ),
+    ))
+        .results;
   }
 
   Future<void> post<M extends AbstractModel>(
     String url,
     M model,
   ) async {
-    await dio.post(
-      buildUrl(url),
-      data: model.toJSONMap(),
-      options: await buildOptions(),
+    await sendRequest(
+      HttpRequest(
+        url: url,
+        method: HttpMethod.Post,
+        model: model,
+      ),
     );
   }
 
@@ -71,23 +124,27 @@ abstract class AbstractRepository {
     M model,
     R Function(Map<String, dynamic>) mapper,
   ) async {
-    Response response = await dio.post(
-      buildUrl(url),
-      data: model.toJSONMap(),
-      options: await buildOptions(),
-    );
-
-    return buildResult(response.data, mapper);
+    return (await sendRequest(
+      HttpRequest(
+        url: url,
+        method: HttpMethod.Post,
+        model: model,
+        mapper: mapper,
+      ),
+    ))
+        .result as R;
   }
 
   Future<void> put<M extends AbstractModel>(
     String url,
     M model,
   ) async {
-    await dio.put(
-      buildUrl(url),
-      data: model.toJSONMap(),
-      options: await buildOptions(),
+    await sendRequest(
+      HttpRequest(
+        url: url,
+        method: HttpMethod.Put,
+        model: model,
+      ),
     );
   }
 
@@ -103,23 +160,83 @@ abstract class AbstractRepository {
     String url,
     int id,
   ) async {
-    await dio.delete(
-      buildUrl("$url/$id"),
-      options: await buildOptions(),
+    await sendRequest(
+      HttpRequest(
+        url: "$url/$id",
+        method: HttpMethod.Delete,
+      ),
     );
   }
 
-  Future<Options> buildOptions() async {
+  Future<HttpResult<R>> sendRequest<M extends AbstractModel, R>(
+    HttpRequest<M, R> request,
+  ) async {
+    Response response;
+    try {
+      response = await dio.fetch(await buildOptions(
+        request.url,
+        request.method,
+        request.model == null ? null : request.model!.toJSONMap(),
+      ));
+    } catch (error) {
+      if (error is DioError) {
+        if (error.response?.statusCode == 401) {
+          // Do refresh
+          if (await StorageHelper.getRefreshToken() != null) {
+            final res = await _doTokenRefresh();
+            if (res) {
+              // Try again
+              return sendRequest(request);
+            } else {
+              // redirect to login
+              settings.redirect();
+            }
+          } else {
+            // redirect to login
+            settings.redirect();
+          }
+        }
+      }
+
+      return HttpResult.empty();
+    }
+
+    if (request.mapper == null) {
+      return HttpResult.empty();
+    }
+
+    if (response.data == null) {
+      return HttpResult.empty();
+    }
+
+    if (response.data is List) {
+      return HttpResult.list(buildResultList(response.data, request.mapper!));
+    }
+
+    return HttpResult(buildResult(response.data, request.mapper!));
+  }
+
+  Future<RequestOptions> buildOptions(
+    String url,
+    HttpMethod method,
+    dynamic data,
+  ) async {
     String? token = await StorageHelper.getAccessToken();
 
-    return token == null
-        ? Options(
+    return token == null || token.trim() == ''
+        ? RequestOptions(
+            path: buildUrl(url),
+            data: data,
+            method: method.key,
             headers: {
               'Content-Type': 'application/json',
               'Accept': 'application/json',
             },
           )
-        : Options(
+        : RequestOptions(
+            path: buildUrl(url),
+            method: method.key,
+            data: data,
             headers: {
               'Content-Type': 'application/json',
               'Accept': 'application/json',
@@ -136,6 +253,66 @@ abstract class AbstractRepository {
     Map<String, dynamic> data,
     R Function(Map<String, dynamic>) mapper,
   ) {
-    return mapper(data["Result"]);
+    final result = data["Result"];
+    return mapper(result);
+  }
+
+  List<R> buildResultList<R>(
+    Map<String, dynamic> data,
+    R Function(Map<String, dynamic>) mapper,
+  ) {
+    final result = data["Result"];
+
+    if (result == null) {
+      return List.empty();
+    }
+
+    if (result is! List) {
+      return List.empty();
+    }
+
+    return result.map((e) => mapper(e)).toList();
+  }
+
+  Future<bool> _doTokenRefresh() async {
+    try {
+      final response = await dio.fetch(
+        RequestOptions(
+          path: buildUrl('Auth/Refresh'),
+          method: "GET",
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          },
+          queryParameters: {
+            "clientId": await StorageHelper.getClientId(),
+            "refreshToken": await StorageHelper.getRefreshToken(),
+          },
+        ),
+      );
+
+      if (response.data == null) {
+        return false;
+      }
+
+      final dto = TokenDTO.fromJSON(response.data["Result"]);
+
+      await StorageHelper.setAccessToken(dto.accessToken);
+      await StorageHelper.setRefreshToken(dto.refreshToken);
+      await StorageHelper.setUserId(dto.userId);
+      await StorageHelper.setClientId(dto.clientId);
+
+      return true;
+    } catch (error) {
+      await _clearToken();
+      return false;
+    }
+  }
+
+  Future<void> _clearToken() async {
+    await StorageHelper.removeAccessToken();
+    await StorageHelper.removeRefreshToken();
+    await StorageHelper.removeUserId();
+    await StorageHelper.removeClientId();
   }
 }

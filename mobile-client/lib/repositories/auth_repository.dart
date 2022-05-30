@@ -1,14 +1,14 @@
-import 'package:pensieve/configurations/app_config.dart';
 import 'package:pensieve/dtos/auth/token.dto.dart';
 import 'package:pensieve/helpers/storage.helper.dart';
 import 'package:pensieve/models/auth/login.model.dart';
+import 'package:pensieve/models/auth/logout.model.dart';
 import 'package:pensieve/models/auth/register.model.dart';
 import 'package:pensieve/repositories/abstract_repository.dart';
 
 class AuthRepository extends AbstractRepository {
   final String segment = "Auth";
 
-  AuthRepository(AppConfig appConfig) : super(appConfig);
+  AuthRepository(RepositorySettings settings) : super(settings);
 
   Future<bool> hasToken() async {
     var value = await StorageHelper.getAccessToken();
@@ -35,5 +35,14 @@ class AuthRepository extends AbstractRepository {
 
   Future<void> register(RegisterModel model) {
     return post("$segment/Register", model);
+  }
+
+  Future<void> logout() async {
+    return put(
+      "$segment/Logout",
+      LogoutModel(
+        clientId: await StorageHelper.getClientId() ?? "",
+      ),
+    );
   }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pensieve/blocs/auth/auth_bloc/auth_bloc.dart';
+import 'package:pensieve/repositories/abstract_repository.dart';
 import 'package:pensieve/repositories/auth_repository.dart';
 import 'package:pensieve/repositories/user_repository.dart';
 import 'package:pensieve/router/routes.dart';
@@ -20,14 +21,16 @@ void main() {
     routes: routes,
   );
 
-  final AuthRepository authRepository = AuthRepository(config);
+  final repositorySettings = RepositorySettings(
+      config, () => navigatorBloc.add(NavigateToLoginEvent()));
+  final AuthRepository authRepository = AuthRepository(repositorySettings);
   final AuthenticationBloc authenticationBloc = AuthenticationBloc(
     authRepository: authRepository,
     navigatorBloc: navigatorBloc,
   );
 
   runApp(MyApp(
-    config: config,
+    repositorySettings: repositorySettings,
     routes: routes,
     navigatorStateKey: navigatorState,
     authRepository: authRepository,
@@ -37,7 +40,7 @@ void main() {
 }
 
 class MyApp extends StatelessWidget {
-  final AppConfig config;
+  final RepositorySettings repositorySettings;
   final Routes routes;
   final GlobalKey<NavigatorState> navigatorStateKey;
 
@@ -47,7 +50,7 @@ class MyApp extends StatelessWidget {
 
   const MyApp({
     Key? key,
-    required this.config,
+    required this.repositorySettings,
     required this.routes,
     required this.navigatorStateKey,
     required this.authRepository,
@@ -68,7 +71,8 @@ class MyApp extends StatelessWidget {
       builder: (ctx, widget) => MultiRepositoryProvider(
         providers: [
           RepositoryProvider(create: (ctx) => authRepository),
-          RepositoryProvider(create: (ctx) => UserRepository(config)),
+          RepositoryProvider(
+              create: (ctx) => UserRepository(repositorySettings)),
         ],
         child: MultiBlocProvider(
           providers: [

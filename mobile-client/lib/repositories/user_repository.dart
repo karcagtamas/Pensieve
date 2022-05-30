@@ -1,4 +1,3 @@
-import 'package:pensieve/configurations/app_config.dart';
 import 'package:pensieve/dtos/user.dto.dart';
 import 'package:pensieve/models/user.model.dart';
 import 'package:pensieve/repositories/abstract_repository.dart';
@@ -6,7 +5,7 @@ import 'package:pensieve/repositories/abstract_repository.dart';
 class UserRepository extends AbstractRepository {
   final String segment = "User";
 
-  UserRepository(AppConfig appConfig) : super(appConfig);
+  UserRepository(RepositorySettings settings) : super(settings);
 
   Future<UserDTO?> current() {
     return get("$segment/Current", UserDTO.fromJSON);

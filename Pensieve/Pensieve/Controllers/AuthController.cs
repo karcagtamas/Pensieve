@@ -33,9 +33,9 @@ public class AuthController : ControllerBase
     }
 
     [HttpPut("Logout")]
-    public void Logout([FromBody] string clientId)
+    public void Logout([FromBody] LogoutModel model)
     {
-        authService.Logout(clientId);
+        authService.Logout(model.ClientId);
     }
 
     [AllowAnonymous]

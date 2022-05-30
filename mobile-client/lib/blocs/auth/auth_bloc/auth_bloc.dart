@@ -38,6 +38,7 @@ class AuthenticationBloc
 
     on<LoggedOut>((event, emit) async {
       emit(AuthenticationLoading());
+      await authRepository.logout();
       await authRepository.deleteToken();
       navigatorBloc.add(NavigateToLandingEvent());
       await _unauthenticate(emit);
