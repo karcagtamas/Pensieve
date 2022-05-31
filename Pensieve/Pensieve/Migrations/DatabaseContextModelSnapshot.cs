@@ -229,7 +229,8 @@ namespace Pensieve.Migrations
                         .HasColumnType("datetime(6)");
 
                     b.Property<string>("Description")
-                        .HasColumnType("longtext");
+                        .HasMaxLength(400)
+                        .HasColumnType("varchar(400)");
 
                     b.Property<string>("Emotions")
                         .HasColumnType("longtext");
@@ -249,7 +250,8 @@ namespace Pensieve.Migrations
 
                     b.Property<string>("Title")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(40)
+                        .HasColumnType("varchar(40)");
 
                     b.HasKey("Id");
 
@@ -270,9 +272,44 @@ namespace Pensieve.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<int>("Order")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.ToTable("MemoryCategories");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Family",
+                            Order = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Carrier",
+                            Order = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Studies",
+                            Order = 3
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Hobbies",
+                            Order = 4
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Friends",
+                            Order = 5
+                        });
                 });
 
             modelBuilder.Entity("Pensieve.DataAccess.Entities.MemoryMaker.MemoryFile", b =>

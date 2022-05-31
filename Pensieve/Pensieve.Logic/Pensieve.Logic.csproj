@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Pensieve.DataAccess\Pensieve.DataAccess.csproj" />
+    <ProjectReference Include="..\Pensieve.FileDataAccess\Pensieve.FileDataAccess.csproj" />
   </ItemGroup>
 
 </Project>

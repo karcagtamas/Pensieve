@@ -8,10 +8,8 @@ namespace Pensieve.DataAccess;
 
 public class DatabaseContext : IdentityDbContext<User, Role, string>
 {
-    public DbSet<User> Users { get; set; } = default!;
     public DbSet<UserSubscription> UserSubscriptions { get; set; } = default!;
     public DbSet<Subscription> Subscriptions { get; set; } = default!;
-    public DbSet<Role> Roles { get; set; } = default!;
     public DbSet<RefreshToken> RefreshTokens { get; set; } = default!;
 
 
@@ -142,6 +140,16 @@ public class DatabaseContext : IdentityDbContext<User, Role, string>
             .WithMany(x => x.Extensions)
             .IsRequired()
             .OnDelete(DeleteBehavior.ClientCascade);
+
+
+        modelBuilder.Entity<MemoryCategory>()
+            .HasData(
+                new { Id = 1, Name = "Family", Order = 1 },
+                new { Id = 2, Name = "Carrier", Order = 2 },
+                new { Id = 3, Name = "Studies", Order = 3 },
+                new { Id = 4, Name = "Hobbies", Order = 4 },
+                new { Id = 5, Name = "Friends", Order = 5 }
+            );
     }
 
     public override int SaveChanges()

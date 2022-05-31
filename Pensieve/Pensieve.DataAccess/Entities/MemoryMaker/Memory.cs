@@ -10,6 +10,7 @@ public class Memory : IEntity<long>
     public long Id { get; set; }
 
     [Required]
+    [MaxLength(40)]
     public string Title { get; set; } = default!;
 
     [Required]
@@ -25,6 +26,8 @@ public class Memory : IEntity<long>
     public string? MusicLink { get; set; }
     public string? Tags { get; set; }
     public string? Emotions { get; set; }
+
+    [MaxLength(400)]
     public string? Description { get; set; }
 
     public virtual User Owner { get; set; } = default!;

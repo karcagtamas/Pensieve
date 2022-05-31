@@ -9,7 +9,11 @@ public class MemoryCategory : IEntity<int>
     public int Id { get; set; }
 
     [Required]
+    [MaxLength(30)]
     public string Name { get; set; } = default!;
+
+    [Required]
+    public int Order { get; set; }
 
     public virtual ICollection<Memory> Memories { get; set; } = default!;
 }

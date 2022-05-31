@@ -18,12 +18,19 @@ using Pensieve.Logic.Services;
 using Pensieve.Logic.Services.Interfaces;
 using Pensieve.Middlewares;
 using System.Text;
+using Pensieve.FileDataAccess.Configurations;
+using Pensieve.Logic.Common;
+using Pensieve.Logic.Common.Interfaces;
+using Pensieve.Logic.Services.MemoryMaker;
+using Pensieve.Logic.Services.MemoryMaker.Interfaces;
+using Pensieve.Logic.Mappers.MemoryMaker;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Config
 builder.Services.Configure<JWTConfiguration>(builder.Configuration.GetSection("Jwt"));
 builder.Services.Configure<UtilsSettings>(builder.Configuration.GetSection("Utils"));
+builder.Services.Configure<MongoConfiguration>(builder.Configuration.GetSection("Mongo"));
 
 // Add services to the container.
 builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
@@ -33,8 +40,16 @@ builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IUserService, UserService>();
 
+builder.Services.AddSingleton<IMongoService, MongoService>();
+builder.Services.AddScoped<IFileService, FileService>();
+builder.Services.AddScoped<IMemoryService, MemoryService>();
+
 // Add AutoMapper
-var mapperConfig = new MapperConfiguration(conf => { conf.AddProfile<UserMapper>(); });
+var mapperConfig = new MapperConfiguration(conf =>
+{
+    conf.AddProfile<UserMapper>();
+    conf.AddProfile<MemoryMapper>();
+});
 builder.Services.AddSingleton(mapperConfig.CreateMapper());
 
 // Cors
