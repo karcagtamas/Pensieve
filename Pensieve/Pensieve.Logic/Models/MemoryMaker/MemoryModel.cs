@@ -12,10 +12,12 @@ public class MemoryModel
     public int CategoryId { get; set; }
 
     [Required]
-    public FileModel File { get; set; } = default!;
+    public List<FileModel> Files { get; set; } = default!;
 
-    public DateTime? DateTime { get; set; }
+    [Required]
+    public DateTime DateTime { get; set; }
 
+    public FileModel? Narration { get; set; }
     public string? Place { get; set; }
     public string? MusicLink { get; set; }
     public string? Tags { get; set; }

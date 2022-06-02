@@ -13,5 +13,4 @@ public class FileType : IEntity<int>
 
     public virtual ICollection<EnabledExtension> Extensions { get; set; } = default!;
     public virtual ICollection<FileContent> Files { get; set; } = default!;
-    public virtual ICollection<FileTypeSettings> Settings { get; set; } = default!;
 }

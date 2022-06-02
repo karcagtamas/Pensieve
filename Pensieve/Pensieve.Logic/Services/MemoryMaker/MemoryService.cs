@@ -1,8 +1,10 @@
 ﻿using AutoMapper;
+using KarcagS.Common.Tools.HttpInterceptor;
 using KarcagS.Common.Tools.Repository;
 using KarcagS.Common.Tools.Services;
 using Pensieve.DataAccess;
 using Pensieve.DataAccess.Entities.MemoryMaker;
+using Pensieve.Logic.DTOs.MemoryMaker;
 using Pensieve.Logic.Models.MemoryMaker;
 using Pensieve.Logic.Services.MemoryMaker.Interfaces;
 
@@ -11,55 +13,93 @@ namespace Pensieve.Logic.Services.MemoryMaker;
 public class MemoryService : MapperRepository<Memory, long, string>, IMemoryService
 {
     private readonly IFileService fileService;
+    private readonly IFileTypeService fileTypeService;
 
-    public MemoryService(DatabaseContext context, ILoggerService loggerService, IUtilsService<string> utilsService, IMapper mapper, IFileService fileService) : base(context, loggerService, utilsService, mapper, "Memory")
+    public MemoryService(DatabaseContext context, ILoggerService loggerService, IUtilsService<string> utilsService, IMapper mapper, IFileService fileService, IFileTypeService fileTypeService) : base(context, loggerService, utilsService, mapper, "Memory")
     {
         this.fileService = fileService;
+        this.fileTypeService = fileTypeService;
     }
 
     public void CreateWithFiles(MemoryModel model)
     {
         var id = CreateFromModel(model);
-        CreateFiles(id, new List<FileModel> { model.File });
+        CreateFiles(id, model.Files, model.Narration);
     }
 
-    public void CreateFiles(long id, List<FileModel> files)
+    public List<MemoryWrapperDTO> GetUserList()
     {
         var user = Utils.GetCurrentUserId();
-        
+
+        if (user is null)
+        {
+            throw new ServerException("User not found");
+        }
+
+        return GetMappedList<MemoryListDTO>(x => x.OwnerId == user)
+            .GroupBy(m => m.Category)
+            .Select(x => new MemoryWrapperDTO { Category = x.Key, Memories = x.OrderBy(m => m.DateTime).ToList() })
+            .OrderBy(x => x.Category.Order)
+            .ToList();
+    }
+
+    private void CreateFiles(long id, List<FileModel> files, FileModel? narration)
+    {
+        var user = Utils.GetCurrentUserId();
+
         if (user == null)
         {
-            return;
+            throw new ServerException("User not found");
         }
 
         if (files.Count == 0)
         {
-            return;
+            throw new ServerException("At least one file is required");
         }
 
-        files.ForEach(x =>
+        var types = fileTypeService.GetAll();
+
+        if (files.Any(f => !types.First(x => x.Id == f.TypeId).Extensions.Select(x => x.MimeType).Contains(f.MimeType)))
         {
-            var content = new FileContent
-            {
-                Id = Guid.NewGuid().ToString(),
-                TypeId = x.TypeId,
-                CreatorId = user,
-                Creation = DateTime.Now
-            };
-            Context.Set<FileContent>().Add(content);
-            
+            throw new ServerException("Wrong file type");
+        }
 
-            var mapping = new MemoryFile
-            {
-                File = content,
-                MemoryId = id
-            };
-            Context.Set<MemoryFile>().Add(mapping);
+        for (int i = 0; i < files.Count; i++)
+        {
+            var file = files[i];
+            CreateFile(file, id, user, i == 0);
+        }
 
-            Persist();
+        if (narration is not null)
+        {
+            CreateFile(narration, id, user, false, true);
+        }
+    }
 
-            fileService.CreateFile(content.Id, x);
-        });
+    private void CreateFile(FileModel file, long memoryId, string userId, bool isMain = false, bool isNarration = false)
+    {
+        var objId = fileService.StoreFile(file);
 
+        var content = new FileContent
+        {
+            Id = Guid.NewGuid().ToString(),
+            TypeId = file.TypeId,
+            CreatorId = userId,
+            Creation = DateTime.Now,
+            FileStoreId = objId,
+        };
+        Context.Set<FileContent>().Add(content);
+
+
+        var mapping = new MemoryFile
+        {
+            File = content,
+            MemoryId = memoryId,
+            IsNarration = false,
+            IsMain = isMain
+        };
+        Context.Set<MemoryFile>().Add(mapping);
+
+        Persist();
     }
 }

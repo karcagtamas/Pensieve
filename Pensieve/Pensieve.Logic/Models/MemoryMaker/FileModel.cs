@@ -11,6 +11,9 @@ public class FileModel
     public string Extension { get; set; } = default!;
 
     [Required]
+    public string MimeType { get; set; } = default!;
+
+    [Required]
     public int Size { get; set; } = default!;
 
     [Required]

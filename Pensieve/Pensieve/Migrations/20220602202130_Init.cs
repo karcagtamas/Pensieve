@@ -104,8 +104,9 @@ namespace Pensieve.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    Name = table.Column<string>(type: "longtext", nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4")
+                    Name = table.Column<string>(type: "varchar(30)", maxLength: 30, nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    Order = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -342,13 +343,12 @@ namespace Pensieve.Migrations
                 {
                     Id = table.Column<string>(type: "varchar(255)", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
-                    FileName = table.Column<string>(type: "longtext", nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    FileSize = table.Column<int>(type: "int", nullable: false),
                     CreatorId = table.Column<string>(type: "varchar(255)", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     TypeId = table.Column<int>(type: "int", nullable: false),
-                    Creation = table.Column<DateTime>(type: "datetime(6)", nullable: false)
+                    Creation = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    FileStoreId = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4")
                 },
                 constraints: table =>
                 {
@@ -374,12 +374,12 @@ namespace Pensieve.Migrations
                 {
                     Id = table.Column<long>(type: "bigint", nullable: false)
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    Title = table.Column<string>(type: "longtext", nullable: false)
+                    Title = table.Column<string>(type: "varchar(40)", maxLength: 40, nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     OwnerId = table.Column<string>(type: "varchar(255)", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     CategoryId = table.Column<int>(type: "int", nullable: false),
-                    DateTime = table.Column<DateTime>(type: "datetime(6)", nullable: true),
+                    DateTime = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     Place = table.Column<string>(type: "longtext", nullable: true)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     MusicLink = table.Column<string>(type: "longtext", nullable: true)
@@ -388,7 +388,7 @@ namespace Pensieve.Migrations
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     Emotions = table.Column<string>(type: "longtext", nullable: true)
                         .Annotation("MySql:CharSet", "utf8mb4"),
-                    Description = table.Column<string>(type: "longtext", nullable: true)
+                    Description = table.Column<string>(type: "varchar(400)", maxLength: 400, nullable: true)
                         .Annotation("MySql:CharSet", "utf8mb4")
                 },
                 constraints: table =>
@@ -405,35 +405,6 @@ namespace Pensieve.Migrations
                         principalTable: "MemoryCategories",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
-                })
-                .Annotation("MySql:CharSet", "utf8mb4");
-
-            migrationBuilder.CreateTable(
-                name: "FileTypeSettings",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    Key = table.Column<string>(type: "longtext", nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    Value = table.Column<string>(type: "longtext", nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    FileTypeId = table.Column<int>(type: "int", nullable: false),
-                    SubscriptionId = table.Column<long>(type: "bigint", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_FileTypeSettings", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_FileTypeSettings_FileTypes_FileTypeId",
-                        column: x => x.FileTypeId,
-                        principalTable: "FileTypes",
-                        principalColumn: "Id");
-                    table.ForeignKey(
-                        name: "FK_FileTypeSettings_Subscriptions_SubscriptionId",
-                        column: x => x.SubscriptionId,
-                        principalTable: "Subscriptions",
-                        principalColumn: "Id");
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
 
@@ -468,7 +439,8 @@ namespace Pensieve.Migrations
                     MemoryId = table.Column<long>(type: "bigint", nullable: false),
                     FileId = table.Column<string>(type: "varchar(255)", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
-                    IsNarration = table.Column<bool>(type: "tinyint(1)", nullable: false)
+                    IsNarration = table.Column<bool>(type: "tinyint(1)", nullable: false),
+                    IsMain = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -509,6 +481,38 @@ namespace Pensieve.Migrations
                         principalColumn: "Id");
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
+
+            migrationBuilder.InsertData(
+                table: "FileTypes",
+                columns: new[] { "Id", "Title" },
+                values: new object[] { 1, "Picture" });
+
+            migrationBuilder.InsertData(
+                table: "MemoryCategories",
+                columns: new[] { "Id", "Name", "Order" },
+                values: new object[,]
+                {
+                    { 1, "Family", 1 },
+                    { 2, "Carrier", 2 },
+                    { 3, "Studies", 3 },
+                    { 4, "Hobbies", 4 },
+                    { 5, "Friends", 5 }
+                });
+
+            migrationBuilder.InsertData(
+                table: "EnabledExtensions",
+                columns: new[] { "Id", "FileTypeId", "MimeType" },
+                values: new object[] { 1, 1, "image/png" });
+
+            migrationBuilder.InsertData(
+                table: "EnabledExtensions",
+                columns: new[] { "Id", "FileTypeId", "MimeType" },
+                values: new object[] { 2, 1, "image/jpeg" });
+
+            migrationBuilder.InsertData(
+                table: "EnabledExtensions",
+                columns: new[] { "Id", "FileTypeId", "MimeType" },
+                values: new object[] { 3, 1, "image/gif" });
 
             migrationBuilder.CreateIndex(
                 name: "IX_AspNetRoleClaims_RoleId",
@@ -580,16 +584,6 @@ namespace Pensieve.Migrations
                 column: "TypeId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_FileTypeSettings_FileTypeId",
-                table: "FileTypeSettings",
-                column: "FileTypeId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_FileTypeSettings_SubscriptionId",
-                table: "FileTypeSettings",
-                column: "SubscriptionId");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_Memories_CategoryId",
                 table: "Memories",
                 column: "CategoryId");
@@ -655,9 +649,6 @@ namespace Pensieve.Migrations
 
             migrationBuilder.DropTable(
                 name: "EnabledExtensions");
-
-            migrationBuilder.DropTable(
-                name: "FileTypeSettings");
 
             migrationBuilder.DropTable(
                 name: "MemoryFiles");

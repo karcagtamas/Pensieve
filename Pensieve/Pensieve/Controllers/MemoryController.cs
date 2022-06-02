@@ -19,9 +19,9 @@ public class MemoryController
     }
 
     [HttpGet]
-    public List<MemoryDTO> GetAll()
+    public List<MemoryWrapperDTO> GetUserList()
     {
-        return memoryService.GetAllMapped<MemoryDTO>().ToList();
+        return memoryService.GetUserList();
     }
 
     [HttpGet("{id:long}")]

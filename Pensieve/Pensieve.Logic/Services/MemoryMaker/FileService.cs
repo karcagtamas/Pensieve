@@ -12,15 +12,13 @@ public class FileService : MongoCollectionService<FileDataAccess.Entities.File>,
     {
     }
 
-    public void CreateFile(string id, FileModel model)
+    public string StoreFile(FileModel model)
     {
-        var entity = Mapper.Map<FileDataAccess.Entities.File>(model);
-        entity.EntityId = id;
-        Insert(entity);
+        return InsertByModel(model);
     }
 
     public FileDataAccess.Entities.File? GetByMemoryContent(string id)
     {
-        return Get(x => x.EntityId == id);
+        return Get(x => x.Id == id);
     }
 }

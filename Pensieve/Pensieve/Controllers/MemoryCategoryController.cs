@@ -20,7 +20,9 @@ public class MemoryCategoryController
     [HttpGet]
     public List<MemoryCategoryDTO> GetAll()
     {
-        return memoryCategoryService.GetAllMapped<MemoryCategoryDTO>().ToList();
+        return memoryCategoryService.GetAllMapped<MemoryCategoryDTO>()
+            .OrderBy(x => x.Order)
+            .ToList();
     }
 
     [HttpGet("{id:int}")]

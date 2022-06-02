@@ -173,6 +173,10 @@ namespace Pensieve.Migrations
                         .IsRequired()
                         .HasColumnType("varchar(255)");
 
+                    b.Property<string>("FileStoreId")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
                     b.Property<int>("TypeId")
                         .HasColumnType("int");
 
@@ -207,35 +211,6 @@ namespace Pensieve.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Pensieve.DataAccess.Entities.MemoryMaker.FileTypeSettings", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    b.Property<int>("FileTypeId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Key")
-                        .IsRequired()
-                        .HasColumnType("longtext");
-
-                    b.Property<long>("SubscriptionId")
-                        .HasColumnType("bigint");
-
-                    b.Property<string>("Value")
-                        .IsRequired()
-                        .HasColumnType("longtext");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("FileTypeId");
-
-                    b.HasIndex("SubscriptionId");
-
-                    b.ToTable("FileTypeSettings");
-                });
-
             modelBuilder.Entity("Pensieve.DataAccess.Entities.MemoryMaker.Memory", b =>
                 {
                     b.Property<long>("Id")
@@ -245,7 +220,7 @@ namespace Pensieve.Migrations
                     b.Property<int>("CategoryId")
                         .HasColumnType("int");
 
-                    b.Property<DateTime?>("DateTime")
+                    b.Property<DateTime>("DateTime")
                         .HasColumnType("datetime(6)");
 
                     b.Property<string>("Description")
@@ -680,25 +655,6 @@ namespace Pensieve.Migrations
                     b.Navigation("Type");
                 });
 
-            modelBuilder.Entity("Pensieve.DataAccess.Entities.MemoryMaker.FileTypeSettings", b =>
-                {
-                    b.HasOne("Pensieve.DataAccess.Entities.MemoryMaker.FileType", "FileType")
-                        .WithMany("Settings")
-                        .HasForeignKey("FileTypeId")
-                        .OnDelete(DeleteBehavior.ClientCascade)
-                        .IsRequired();
-
-                    b.HasOne("Pensieve.DataAccess.Entities.Subscription", "Subscription")
-                        .WithMany("FileTypeSettings")
-                        .HasForeignKey("SubscriptionId")
-                        .OnDelete(DeleteBehavior.ClientCascade)
-                        .IsRequired();
-
-                    b.Navigation("FileType");
-
-                    b.Navigation("Subscription");
-                });
-
             modelBuilder.Entity("Pensieve.DataAccess.Entities.MemoryMaker.Memory", b =>
                 {
                     b.HasOne("Pensieve.DataAccess.Entities.MemoryMaker.MemoryCategory", "Category")
@@ -825,8 +781,6 @@ namespace Pensieve.Migrations
                     b.Navigation("Extensions");
 
                     b.Navigation("Files");
-
-                    b.Navigation("Settings");
                 });
 
             modelBuilder.Entity("Pensieve.DataAccess.Entities.MemoryMaker.Memory", b =>
@@ -843,8 +797,6 @@ namespace Pensieve.Migrations
 
             modelBuilder.Entity("Pensieve.DataAccess.Entities.Subscription", b =>
                 {
-                    b.Navigation("FileTypeSettings");
-
                     b.Navigation("Users");
                 });
 

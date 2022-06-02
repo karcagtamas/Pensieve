@@ -9,12 +9,22 @@ public class MemoryMapper : Profile
 {
     public MemoryMapper()
     {
-        CreateMap<MemoryModel, Memory>();
-        CreateMap<Memory, MemoryDTO>()
+        CreateMap<MemoryModel, Memory>()
             .ForMember(dest => dest.Files, opt => opt.Ignore());
+        CreateMap<Memory, MemoryListDTO>();
+        CreateMap<Memory, MemoryDTO>();
+        CreateMap<MemoryFile, FileHeaderDTO>()
+            .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.FileId))
+            .ForMember(dest => dest.FileType, opt => opt.MapFrom(src => src.File.Type))
+            .ForMember(dest => dest.Creation, opt => opt.MapFrom(src => src.File.Creation))
+            .ForMember(dest => dest.FileStoreId, opt => opt.MapFrom(src => src.File.FileStoreId));
 
         CreateMap<MemoryCategory, MemoryCategoryDTO>();
 
         CreateMap<FileModel, FileDataAccess.Entities.File>();
+
+        CreateMap<FileType, FileTypeDTO>();
+        CreateMap<FileType, FileTypeLightDTO>();
+        CreateMap<EnabledExtension, ExtensionDTO>();
     }
 }

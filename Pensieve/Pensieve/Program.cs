@@ -43,6 +43,8 @@ builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddSingleton<IMongoService, MongoService>();
 builder.Services.AddScoped<IFileService, FileService>();
 builder.Services.AddScoped<IMemoryService, MemoryService>();
+builder.Services.AddScoped<IMemoryCategoryService, MemoryCategoryService>();
+builder.Services.AddScoped<IFileTypeService, FileTypeService>();
 
 // Add AutoMapper
 var mapperConfig = new MapperConfiguration(conf =>

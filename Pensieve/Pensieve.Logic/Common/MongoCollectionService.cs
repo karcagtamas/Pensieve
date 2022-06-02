@@ -36,13 +36,15 @@ public class MongoCollectionService<T> : IMongoCollectionService<T> where T : IM
         return Collection.Find(where).FirstOrDefault();
     }
 
-    public void Insert(T entity)
+    public string Insert(T entity)
     {
         Collection.InsertOne(entity);
+
+        return entity.Id;
     }
 
-    public void InsertByModel<M>(M model)
+    public string InsertByModel<M>(M model)
     {
-        Insert(Mapper.Map<T>(model));
+        return Insert(Mapper.Map<T>(model));
     }
 }

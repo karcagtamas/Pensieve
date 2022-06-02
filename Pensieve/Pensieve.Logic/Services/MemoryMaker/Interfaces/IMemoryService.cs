@@ -1,5 +1,6 @@
 ﻿using KarcagS.Common.Tools.Repository;
 using Pensieve.DataAccess.Entities.MemoryMaker;
+using Pensieve.Logic.DTOs.MemoryMaker;
 using Pensieve.Logic.Models.MemoryMaker;
 
 namespace Pensieve.Logic.Services.MemoryMaker.Interfaces;
@@ -7,4 +8,5 @@ namespace Pensieve.Logic.Services.MemoryMaker.Interfaces;
 public interface IMemoryService : IMapperRepository<Memory, long>
 {
     void CreateWithFiles(MemoryModel model);
+    List<MemoryWrapperDTO> GetUserList();
 }

@@ -22,5 +22,4 @@ public class Subscription : IEntity<long>
     public bool IsFree { get; set; }
 
     public virtual ICollection<UserSubscription> Users { get; set; } = default!;
-    public virtual ICollection<FileTypeSettings> FileTypeSettings { get; set; } = default!;
 }

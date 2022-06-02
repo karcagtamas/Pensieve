@@ -20,7 +20,6 @@ public class DatabaseContext : IdentityDbContext<User, Role, string>
     public DbSet<MemoryShareFlow> MemoryShareFlows { get; set; } = default!;
     public DbSet<FileContent> Files { get; set; } = default!;
     public DbSet<FileType> FileTypes { get; set; } = default!;
-    public DbSet<FileTypeSettings> FileTypeSettings { get; set; } = default!;
     public DbSet<EnabledExtension> EnabledExtensions { get; set; } = default!;
 
 
@@ -125,16 +124,6 @@ public class DatabaseContext : IdentityDbContext<User, Role, string>
             .WithMany(x => x.Files)
             .IsRequired()
             .OnDelete(DeleteBehavior.Restrict);
-        modelBuilder.Entity<FileTypeSettings>()
-            .HasOne(x => x.Subscription)
-            .WithMany(x => x.FileTypeSettings)
-            .IsRequired()
-            .OnDelete(DeleteBehavior.ClientCascade);
-        modelBuilder.Entity<FileTypeSettings>()
-            .HasOne(x => x.FileType)
-            .WithMany(x => x.Settings)
-            .IsRequired()
-            .OnDelete(DeleteBehavior.ClientCascade);
         modelBuilder.Entity<EnabledExtension>()
             .HasOne(x => x.FileType)
             .WithMany(x => x.Extensions)

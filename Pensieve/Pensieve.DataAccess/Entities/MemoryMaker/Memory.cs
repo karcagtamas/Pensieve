@@ -20,7 +20,8 @@ public class Memory : IEntity<long>
     [Required]
     public int CategoryId { get; set; }
 
-    public DateTime? DateTime { get; set; }
+    [Required]
+    public DateTime DateTime { get; set; }
 
     public string? Place { get; set; }
     public string? MusicLink { get; set; }

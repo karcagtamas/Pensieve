@@ -19,6 +19,9 @@ public class FileContent : IEntity<string>, ICreationEntity
     [Required]
     public DateTime Creation { get; set; }
 
+    [Required]
+    public string FileStoreId { get; set; } = default!;
+
     public virtual User Creator { get; set; } = default!;
     public virtual FileType Type { get; set; } = default!;
     public virtual ICollection<MemoryFile> Memories { get; set; } = default!;
