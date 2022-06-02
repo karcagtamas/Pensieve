@@ -25,7 +25,7 @@ public class MemoryController
     }
 
     [HttpGet("{id:long}")]
-    public MemoryDTO GetAll(long id)
+    public MemoryDTO Get(long id)
     {
         return memoryService.GetMapped<MemoryDTO>(id);
     }
@@ -33,6 +33,6 @@ public class MemoryController
     [HttpPost]
     public void Create([FromBody] MemoryModel model)
     {
-        memoryService.CreateFromModel(model);
+        memoryService.CreateWithFiles(model);
     }
 }

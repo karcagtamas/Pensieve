@@ -10,8 +10,11 @@ public class MemoryMapper : Profile
     public MemoryMapper()
     {
         CreateMap<MemoryModel, Memory>();
-        CreateMap<Memory, MemoryDTO>();
+        CreateMap<Memory, MemoryDTO>()
+            .ForMember(dest => dest.Files, opt => opt.Ignore());
 
         CreateMap<MemoryCategory, MemoryCategoryDTO>();
+
+        CreateMap<FileModel, FileDataAccess.Entities.File>();
     }
 }

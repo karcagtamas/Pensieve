@@ -11,4 +11,5 @@ public class MemoryDTO
     public string? Tags { get; set; }
     public string? Emotions { get; set; }
     public string? Description { get; set; }
+    public List<FileDTO> Files { get; set; } = default!;
 }

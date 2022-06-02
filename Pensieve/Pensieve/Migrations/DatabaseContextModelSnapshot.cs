@@ -139,6 +139,26 @@ namespace Pensieve.Migrations
                     b.HasIndex("FileTypeId");
 
                     b.ToTable("EnabledExtensions");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            FileTypeId = 1,
+                            MimeType = "image/png"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            FileTypeId = 1,
+                            MimeType = "image/jpeg"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            FileTypeId = 1,
+                            MimeType = "image/gif"
+                        });
                 });
 
             modelBuilder.Entity("Pensieve.DataAccess.Entities.MemoryMaker.FileContent", b =>
@@ -152,13 +172,6 @@ namespace Pensieve.Migrations
                     b.Property<string>("CreatorId")
                         .IsRequired()
                         .HasColumnType("varchar(255)");
-
-                    b.Property<string>("FileName")
-                        .IsRequired()
-                        .HasColumnType("longtext");
-
-                    b.Property<int>("FileSize")
-                        .HasColumnType("int");
 
                     b.Property<int>("TypeId")
                         .HasColumnType("int");
@@ -185,6 +198,13 @@ namespace Pensieve.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("FileTypes");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Title = "Picture"
+                        });
                 });
 
             modelBuilder.Entity("Pensieve.DataAccess.Entities.MemoryMaker.FileTypeSettings", b =>
@@ -270,7 +290,8 @@ namespace Pensieve.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
 
                     b.Property<int>("Order")
                         .HasColumnType("int");
@@ -319,6 +340,9 @@ namespace Pensieve.Migrations
 
                     b.Property<long>("MemoryId")
                         .HasColumnType("bigint");
+
+                    b.Property<bool>("IsMain")
+                        .HasColumnType("tinyint(1)");
 
                     b.Property<bool>("IsNarration")
                         .HasColumnType("tinyint(1)");

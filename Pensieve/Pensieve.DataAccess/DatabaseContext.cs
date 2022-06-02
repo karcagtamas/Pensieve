@@ -150,6 +150,18 @@ public class DatabaseContext : IdentityDbContext<User, Role, string>
                 new { Id = 4, Name = "Hobbies", Order = 4 },
                 new { Id = 5, Name = "Friends", Order = 5 }
             );
+
+        modelBuilder.Entity<FileType>()
+            .HasData(
+                new { Id = 1, Title = "Picture" }
+            );
+
+        modelBuilder.Entity<EnabledExtension>()
+            .HasData(
+                new { Id = 1, MimeType = "image/png", FileTypeId = 1 },
+                new { Id = 2, MimeType = "image/jpeg", FileTypeId = 1 },
+                new { Id = 3, MimeType = "image/gif", FileTypeId = 1 }
+            );
     }
 
     public override int SaveChanges()

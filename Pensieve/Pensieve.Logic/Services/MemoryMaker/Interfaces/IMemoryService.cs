@@ -6,4 +6,5 @@ namespace Pensieve.Logic.Services.MemoryMaker.Interfaces;
 
 public interface IMemoryService : IMapperRepository<Memory, long>
 {
+    void CreateWithFiles(MemoryModel model);
 }

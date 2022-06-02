@@ -10,6 +10,10 @@ public class MemoryModel
 
     [Required]
     public int CategoryId { get; set; }
+
+    [Required]
+    public FileModel File { get; set; } = default!;
+
     public DateTime? DateTime { get; set; }
 
     public string? Place { get; set; }

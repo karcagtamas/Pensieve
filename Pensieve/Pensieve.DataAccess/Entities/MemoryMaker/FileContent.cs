@@ -4,16 +4,10 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Pensieve.DataAccess.Entities.MemoryMaker;
 
-public class FileContent : IEntity<string>
+public class FileContent : IEntity<string>, ICreationEntity
 {
     [Key]
     public string Id { get; set; } = default!;
-
-    [Required]
-    public string FileName { get; set; } = default!;
-
-    [Required]
-    public int FileSize { get; set; }
 
     [Required]
     [User(onlyInit: true)]
