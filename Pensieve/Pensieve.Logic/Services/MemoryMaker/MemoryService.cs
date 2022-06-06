@@ -109,7 +109,7 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
         var files = Mapper.Map<List<FileHeaderDTO>>(memory.Files);
         var mongoFiles = fileService.GetByIds(files.Select(x => x.FileStoreId).ToList());
 
-        return mongoFiles.Select(x => new FileDTO(x, files.First(x => x.FileStoreId == x.Id))).ToList();
+        return mongoFiles.Select(m => new FileDTO(m, files.First(x => x.FileStoreId == m.Id))).ToList();
     }
 
     public FileDTO GetFile(long id, string contentId)
