@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using MongoDB.Bson;
 using MongoDB.Driver;
 using Pensieve.FileDataAccess.Configurations;
 using Pensieve.FileDataAccess.Entities;
@@ -34,6 +33,11 @@ public class MongoCollectionService<T> : IMongoCollectionService<T> where T : IM
     public T? Get(Expression<Func<T, bool>> where)
     {
         return Collection.Find(where).FirstOrDefault();
+    }
+
+    public List<T> GetList(Expression<Func<T, bool>> where)
+    {
+        return Collection.Find(where).ToList();
     }
 
     public string Insert(T entity)

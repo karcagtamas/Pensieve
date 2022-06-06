@@ -102,4 +102,33 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
 
         Persist();
     }
+
+    public List<FileDTO> GetFiles(long id)
+    {
+        var memory = Get(id);
+        var files = Mapper.Map<List<FileHeaderDTO>>(memory.Files);
+        var mongoFiles = fileService.GetByIds(files.Select(x => x.FileStoreId).ToList());
+
+        return mongoFiles.Select(x => new FileDTO(x, files.First(x => x.FileStoreId == x.Id))).ToList();
+    }
+
+    public FileDTO GetFile(long id, string contentId)
+    {
+        var content = Context.Set<MemoryFile>().Find(id, contentId);
+        var file = Mapper.Map<FileHeaderDTO>(content);
+
+        if (content is null)
+        {
+            throw new ServerException("Memory file not found.");
+        }
+
+        var mongoFile = fileService.GetById(file.FileStoreId);
+
+        if (mongoFile is null)
+        {
+            throw new ServerException("File not found.");
+        }
+
+        return new FileDTO(mongoFile, file);
+    }
 }

@@ -35,4 +35,16 @@ public class MemoryController
     {
         memoryService.CreateWithFiles(model);
     }
+    
+    [HttpGet("{id:long}/File")]
+    public List<FileDTO> GetFiles(long id)
+    {
+        return memoryService.GetFiles(id);
+    }
+    
+    [HttpGet("{id:long}/File/{content}")]
+    public FileDTO GetFile(long id, string content)
+    {
+        return memoryService.GetFile(id, content);
+    }
 }

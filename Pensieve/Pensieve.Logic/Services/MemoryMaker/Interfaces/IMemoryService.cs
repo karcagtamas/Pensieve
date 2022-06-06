@@ -9,4 +9,6 @@ public interface IMemoryService : IMapperRepository<Memory, long>
 {
     void CreateWithFiles(MemoryModel model);
     List<MemoryWrapperDTO> GetUserList();
+    List<FileDTO> GetFiles(long id);
+    FileDTO GetFile(long id, string contentId);
 }

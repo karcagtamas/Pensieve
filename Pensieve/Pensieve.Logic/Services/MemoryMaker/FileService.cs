@@ -17,8 +17,13 @@ public class FileService : MongoCollectionService<FileDataAccess.Entities.File>,
         return InsertByModel(model);
     }
 
-    public FileDataAccess.Entities.File? GetByMemoryContent(string id)
+    public FileDataAccess.Entities.File? GetById(string id)
     {
         return Get(x => x.Id == id);
+    }
+
+    public List<FileDataAccess.Entities.File> GetByIds(List<string> ids)
+    {
+        return GetList(x => ids.Contains(x.Id));
     }
 }

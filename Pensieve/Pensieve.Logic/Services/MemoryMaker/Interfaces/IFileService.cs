@@ -5,6 +5,7 @@ namespace Pensieve.Logic.Services.MemoryMaker.Interfaces;
 
 public interface IFileService : IMongoCollectionService<FileDataAccess.Entities.File>
 {
-    FileDataAccess.Entities.File? GetByMemoryContent(string id);
+    FileDataAccess.Entities.File? GetById(string id);
     string StoreFile(FileModel model);
+    List<FileDataAccess.Entities.File> GetByIds(List<string> ids);
 }
