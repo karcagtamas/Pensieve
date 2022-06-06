@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pensieve/blocs/auth/auth_bloc/auth_bloc.dart';
 import 'package:pensieve/repositories/abstract_repository.dart';
-import 'package:pensieve/repositories/auth_repository.dart';
+import 'package:pensieve/repositories/auth/auth_repository.dart';
+import 'package:pensieve/repositories/memory_maker/memory_repository.dart';
 import 'package:pensieve/repositories/user_repository.dart';
 import 'package:pensieve/router/routes.dart';
 import 'package:pensieve/screens/main/landing_screen.dart';
@@ -73,6 +74,8 @@ class MyApp extends StatelessWidget {
           RepositoryProvider(create: (ctx) => authRepository),
           RepositoryProvider(
               create: (ctx) => UserRepository(repositorySettings)),
+          RepositoryProvider(
+              create: (ctx) => MemoryRepository(repositorySettings))
         ],
         child: MultiBlocProvider(
           providers: [

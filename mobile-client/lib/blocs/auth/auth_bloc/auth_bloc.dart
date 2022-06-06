@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pensieve/blocs/navigator_bloc/navigator_bloc.dart';
-import 'package:pensieve/repositories/auth_repository.dart';
+import 'package:pensieve/repositories/auth/auth_repository.dart';
 import 'package:equatable/equatable.dart';
 import 'package:pensieve/dtos/auth/token.dto.dart';
 

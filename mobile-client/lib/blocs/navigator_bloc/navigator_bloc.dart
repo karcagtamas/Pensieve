@@ -30,10 +30,12 @@ class NavigatorBloc extends Bloc<NavigatorEvent, NavState> {
     try {
       final route = routes.findByKey(routeKey);
       navigator.currentState?.pushReplacementNamed(route.name);
+      print('Navigated to ${route.name}');
       emit(NavigatedState(routeKey));
     } catch (error) {
       final route = routes.findByKey(RouteKey.NotFound);
       navigator.currentState?.pushReplacementNamed(route.name);
+      print('Navigated to ${route.name}');
       emit(const NavigatedState(RouteKey.NotFound));
     }
   }

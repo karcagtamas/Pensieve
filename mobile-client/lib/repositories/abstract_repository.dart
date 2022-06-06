@@ -92,7 +92,7 @@ abstract class AbstractRepository {
     return get("$url/$id", mapper);
   }
 
-  Future<List<R>> getAll<R>(
+  Future<List<R>> getList<R>(
     String url,
     R Function(Map<String, dynamic>) mapper,
   ) async {

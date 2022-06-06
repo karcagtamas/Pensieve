@@ -1,0 +1,47 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:pensieve/models/memory_maker/file.model.dart';
+import 'package:pensieve/models/model.dart';
+
+class MemoryModel extends AbstractModel {
+  final String title;
+  final int categoryId;
+  final List<FileModel> files;
+  final DateTime dateTime;
+  final FileModel? narration;
+  final String? place;
+  final String? musicLink;
+  final String? tags;
+  final String? emotions;
+  final String? description;
+
+  MemoryModel({
+    required this.title,
+    required this.categoryId,
+    required this.files,
+    required this.dateTime,
+    this.narration,
+    this.place,
+    this.musicLink,
+    this.tags,
+    this.emotions,
+    this.description,
+  });
+
+  @override
+  Map<String, dynamic> toJSONMap() {
+    return {
+      "title": title,
+      "categoryId": categoryId,
+      "files": files.map((e) => e.toJSONMap()).toList(),
+      "dateTime": dateTime,
+      "narration": narration?.toJSONMap(),
+      "place": place,
+      "musicLink": musicLink,
+      "tags": tags,
+      "emotions": emotions,
+      "description": description,
+    };
+  }
+}
