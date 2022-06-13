@@ -209,7 +209,7 @@ abstract class AbstractRepository {
       return HttpResult.empty();
     }
 
-    if (response.data is List) {
+    if (response.data["Result"] is List) {
       return HttpResult.list(buildResultList(response.data, request.mapper!));
     }
 

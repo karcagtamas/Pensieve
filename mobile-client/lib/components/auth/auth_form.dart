@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import '../basic_input.dart';
+import 'package:pensieve/components/common/basic_input.dart';
 
 class AuthForm extends StatefulWidget {
   final String title;

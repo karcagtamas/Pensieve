@@ -25,4 +25,7 @@ public class MemoryModel
 
     [MaxLength(400)]
     public string? Description { get; set; }
+
+    [Required]
+    public bool SaveToFilm { get; set; }
 }

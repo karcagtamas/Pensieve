@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pensieve/blocs/auth/auth_bloc/auth_bloc.dart';
 import 'package:pensieve/repositories/abstract_repository.dart';
 import 'package:pensieve/repositories/auth/auth_repository.dart';
+import 'package:pensieve/repositories/memory_maker/memory_category_repository.dart';
 import 'package:pensieve/repositories/memory_maker/memory_repository.dart';
 import 'package:pensieve/repositories/user_repository.dart';
 import 'package:pensieve/router/routes.dart';
@@ -75,7 +76,9 @@ class MyApp extends StatelessWidget {
           RepositoryProvider(
               create: (ctx) => UserRepository(repositorySettings)),
           RepositoryProvider(
-              create: (ctx) => MemoryRepository(repositorySettings))
+              create: (ctx) => MemoryRepository(repositorySettings)),
+          RepositoryProvider(
+              create: (ctx) => MemoryCategoryRepository(repositorySettings))
         ],
         child: MultiBlocProvider(
           providers: [

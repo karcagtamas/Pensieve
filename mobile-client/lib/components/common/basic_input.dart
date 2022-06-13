@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pensieve/components/common/decoration.dart';
 
 class BasicInput extends StatefulWidget {
   final TextEditingController textEditingController;
@@ -9,6 +10,7 @@ class BasicInput extends StatefulWidget {
   final String? Function(String?)? validator;
   final bool isRequired;
   final bool isEmail;
+  final int lines;
 
   const BasicInput({
     Key? key,
@@ -19,6 +21,7 @@ class BasicInput extends StatefulWidget {
     this.validator,
     this.isRequired = false,
     this.isEmail = false,
+    this.lines = 1,
   }) : super(key: key);
 
   @override
@@ -34,42 +37,14 @@ class _BasicInputState extends State<BasicInput> {
         color: Colors.black54,
         fontWeight: FontWeight.bold,
       ),
-      keyboardType: TextInputType.text,
+      maxLines: widget.lines,
+      keyboardType:
+          widget.lines == 1 ? TextInputType.text : TextInputType.multiline,
       controller: widget.textEditingController,
-      decoration: InputDecoration(
-        prefixIcon: widget.prefixIcon,
-        enabledBorder: OutlineInputBorder(
-          borderSide: const BorderSide(
-            color: Colors.black12,
-          ),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            color: Theme.of(context).primaryColor,
-          ),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderSide: const BorderSide(
-            color: Colors.red,
-          ),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        focusedErrorBorder: const OutlineInputBorder(
-          borderSide: BorderSide(
-            color: Colors.red,
-          ),
-        ),
-        contentPadding: const EdgeInsets.only(
-          left: 10,
-          right: 10,
-        ),
-        labelText: widget.labelText,
-        labelStyle: const TextStyle(
-          fontSize: 12,
-          color: Colors.grey,
-          fontWeight: FontWeight.w500,
-        ),
+      decoration: BasicDecoration.getInputDecoration(
+        context,
+        widget.labelText,
+        widget.prefixIcon,
       ),
       obscureText: widget.isPassword,
       validator: (val) {

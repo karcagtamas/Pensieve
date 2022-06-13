@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pensieve/blocs/auth/register_bloc/register_bloc.dart';
 import 'package:pensieve/blocs/navigator_bloc/navigator_bloc.dart';
 import 'package:pensieve/components/auth/auth_form.dart';
-import 'package:pensieve/components/basic_input.dart';
+import 'package:pensieve/components/common/basic_input.dart';
 
 class RegisterForm extends StatefulWidget {
   const RegisterForm({Key? key}) : super(key: key);
