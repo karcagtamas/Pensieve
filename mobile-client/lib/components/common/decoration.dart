@@ -8,6 +8,8 @@ class BasicDecoration {
   ) {
     return InputDecoration(
       prefixIcon: prefixIcon,
+      fillColor: Colors.white,
+      filled: true,
       enabledBorder: OutlineInputBorder(
         borderSide: const BorderSide(
           color: Colors.black12,

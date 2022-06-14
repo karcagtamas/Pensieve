@@ -4,7 +4,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:pensieve/blocs/memory_maker/maker_bloc/maker_bloc.dart';
+import 'package:pensieve/blocs/memories/memory_maker_bloc/memory_maker_bloc.dart';
 import 'package:pensieve/components/common/basic_checkbox.dart';
 import 'package:pensieve/components/common/basic_input.dart';
 import 'package:pensieve/components/common/basic_select.dart';
@@ -33,21 +33,21 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
   Widget build(BuildContext context) {
     final categoryRepository =
         RepositoryProvider.of<MemoryCategoryRepository>(context);
-    return BlocListener<MakerBloc, MakerState>(
+    return BlocListener<MemoryMakerBloc, MemoryMakerState>(
       listener: (ctx, state) {
-        if (state is MakerFailure) {
+        if (state is MemoryMakerFailure) {
           SnackbarHelper.showError(
             ctx,
             'Error during Memory creating.',
           );
-        } else if (state is MakerSuccess) {
+        } else if (state is MemoryMakerSuccess) {
           SnackbarHelper.showSuccess(
             ctx,
             'Memory persisted.',
           );
 
-          BlocProvider.of<MakerBloc>(ctx).add(MakerReseted());
-        } else if (state is MakerInitial) {
+          BlocProvider.of<MemoryMakerBloc>(ctx).add(MemoryMakerReseted());
+        } else if (state is MemoryMakerInitial) {
           _clear();
         }
       },
@@ -183,7 +183,8 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
         dateTime: DateTime.now(),
         saveToFilm: _saveToFilm,
       );
-      BlocProvider.of<MakerBloc>(ctx).add(MakerSaveButtonPressed(model));
+      BlocProvider.of<MemoryMakerBloc>(ctx)
+          .add(MemoryMakerSaveButtonPressed(model));
     }).onError((error, stackTrace) {
       SnackbarHelper.showError(
         context,

@@ -7,7 +7,7 @@ class MemoryWrapperDTO {
 
   MemoryWrapperDTO.fromJSON(Map<String, dynamic> json) {
     category = MemoryCategoryDTO.fromJSON(json["category"]);
-    memories = (json["userName"] as List)
+    memories = (json["memories"] as List)
         .map((e) => MemoryListDTO.fromJSON(e))
         .toList();
   }

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:pensieve/blocs/memory_maker/maker_bloc/maker_bloc.dart';
+import 'package:pensieve/blocs/memories/memory_maker_bloc/memory_maker_bloc.dart';
 import 'package:pensieve/helpers/screen.helper.dart';
 import 'package:pensieve/helpers/tab.helper.dart';
 import 'package:pensieve/layouts/main_layout.dart';
@@ -37,8 +37,8 @@ class _MainScreenState extends State<MainScreen> {
   final Screen memoryMaker = Screen(
     title: 'Memory Maker',
     key: ScreenKey.MemoryMaker,
-    builder: () => BlocProvider<MakerBloc>(
-      create: (ctx) => MakerBloc(
+    builder: () => BlocProvider<MemoryMakerBloc>(
+      create: (ctx) => MemoryMakerBloc(
         memoryRepository: RepositoryProvider.of<MemoryRepository>(ctx),
       ),
       child: const MemoryMakerScreen(),

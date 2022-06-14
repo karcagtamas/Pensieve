@@ -1,10 +1,60 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pensieve/components/common/basic_input.dart';
+import 'package:pensieve/components/memories/memory_category_row.dart';
+import 'package:pensieve/dtos/memory_maker/memory_wrapper.dto.dart';
+import 'package:pensieve/repositories/memory_maker/memory_repository.dart';
 
-class MemoriesScreen extends StatelessWidget {
+class MemoriesScreen extends StatefulWidget {
   const MemoriesScreen({Key? key}) : super(key: key);
 
   @override
+  State<MemoriesScreen> createState() => _MemoriesScreenState();
+}
+
+class _MemoriesScreenState extends State<MemoriesScreen> {
+  final searchController = TextEditingController();
+
+  @override
   Widget build(BuildContext context) {
-    return const Scaffold();
+    final memoryRepository = RepositoryProvider.of<MemoryRepository>(context);
+
+    return SingleChildScrollView(
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(8),
+        margin: const EdgeInsets.only(bottom: 30),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                vertical: 6,
+                horizontal: 40,
+              ),
+              child: BasicInput(
+                textEditingController: searchController,
+                labelText: "Search",
+                prefixIcon: const Icon(Icons.search),
+              ),
+            ),
+            FutureBuilder<List<MemoryWrapperDTO>>(
+              future: memoryRepository.getMemories(),
+              builder: (ctx, snapshot) {
+                return Column(
+                  children: (snapshot.data ?? List.empty())
+                      .map(
+                        (e) => MemoryCategoryRow(
+                          group: e,
+                        ),
+                      )
+                      .toList(),
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
