@@ -8,6 +8,7 @@ class BasicSelect<T, TKey> extends StatefulWidget {
   final TKey Function(T) idGetter;
   final String Function(T) labelGetter;
   final void Function(TKey?) onChanged;
+  final TKey? value;
 
   const BasicSelect({
     Key? key,
@@ -16,6 +17,7 @@ class BasicSelect<T, TKey> extends StatefulWidget {
     required this.idGetter,
     required this.labelGetter,
     required this.onChanged,
+    this.value,
     this.isRequired = false,
   }) : super(key: key);
 
@@ -27,6 +29,7 @@ class _BasicSelectState<T, TKey> extends State<BasicSelect<T, TKey>> {
   @override
   Widget build(BuildContext context) {
     return DropdownButtonFormField<TKey>(
+      value: widget.value,
       decoration:
           BasicDecoration.getInputDecoration(context, widget.labelText, null),
       items: widget.values
