@@ -5,6 +5,7 @@ import 'package:pensieve/blocs/auth/login_bloc/login_bloc.dart';
 import 'package:pensieve/blocs/navigator_bloc/navigator_bloc.dart';
 import 'package:pensieve/components/auth/auth_form.dart';
 import 'package:pensieve/components/common/basic_input.dart';
+import 'package:pensieve/helpers/snackbar.helper.dart';
 
 class LoginForm extends StatefulWidget {
   const LoginForm({Key? key}) : super(key: key);
@@ -31,11 +32,9 @@ class _LoginFormState extends State<LoginForm> {
     return BlocListener<LoginBloc, LoginState>(
       listener: (context, state) {
         if (state is LoginFailure) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Login Failed.'),
-              backgroundColor: Colors.red,
-            ),
+          SnackbarHelper.showError(
+            context,
+            'Login Failed.',
           );
         }
       },

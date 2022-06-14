@@ -9,6 +9,7 @@ import 'package:pensieve/components/common/basic_input.dart';
 import 'package:pensieve/components/common/basic_select.dart';
 import 'package:pensieve/components/memories/memory_quick_image.dart';
 import 'package:pensieve/dtos/memory_maker/memory_category.dto.dart';
+import 'package:pensieve/helpers/snackbar.helper.dart';
 import 'package:pensieve/models/memory_maker/file.model.dart';
 import 'package:pensieve/models/memory_maker/memory.model.dart';
 import 'package:pensieve/repositories/memory_maker/memory_category_repository.dart';
@@ -38,7 +39,10 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
         final f = res.files.first;
 
         if (f.extension == null || f.path == null) {
-          _showError(ctx, 'Invalid file.');
+          SnackbarHelper.showError(
+            ctx,
+            'Invalid file.',
+          );
           return;
         }
 
@@ -49,7 +53,10 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
     }).onError((error, stackTrace) {
       if (error is PlatformException) {
         if (error.code == "read_external_storage_denied") {
-          _showError(ctx, 'External read denied');
+          SnackbarHelper.showError(
+            ctx,
+            'External read denied.',
+          );
         }
       }
     });
@@ -130,23 +137,31 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
             ElevatedButton(
               onPressed: () async {
                 // TODO: Add bloc
-                // TODO: Add generic snackbar manager (helpers)
-                // TODO: Refresh invalidate destroy
+                // TODO: Refresh token invalidate destroy
                 // TODO: Memory load in
                 // TODO: mimetype overview
                 // TODO: HTTP Error handling
                 if (_file == null) {
-                  _showError(context, "You need to add at least one file.");
+                  SnackbarHelper.showError(
+                    context,
+                    'You need to add at least one file.',
+                  );
                   return;
                 }
 
                 if (_titleController.text.isEmpty) {
-                  _showError(context, "You need to add a title.");
+                  SnackbarHelper.showError(
+                    context,
+                    'You need to add a title.',
+                  );
                   return;
                 }
 
                 if (_category == null) {
-                  _showError(context, "You need to choose a category.");
+                  SnackbarHelper.showError(
+                    context,
+                    'You need to choose a category.',
+                  );
                   return;
                 }
 
@@ -178,40 +193,31 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
 
                   await memoryRepository.createMemory(model).then(
                     (value) {
-                      _showMessage(context, 'Memory persisted');
+                      SnackbarHelper.showSuccess(
+                        context,
+                        'Memory persisted.',
+                      );
                       _clear();
                     },
                   ).onError(
                     (error, stackTrace) {
-                      _showError(context, 'Error during Memory creating.');
+                      SnackbarHelper.showError(
+                        context,
+                        'Error during Memory creating.',
+                      );
                     },
                   );
                 } catch (err) {
-                  _showError(context, 'Error during file reading.');
+                  SnackbarHelper.showError(
+                    context,
+                    'Error during file reading.',
+                  );
                 }
               },
               child: const Text('Save Memory'),
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  void _showMessage(BuildContext ctx, String msg) {
-    ScaffoldMessenger.of(ctx).showSnackBar(
-      SnackBar(
-        content: Text(msg),
-        backgroundColor: Theme.of(ctx).primaryColor,
-      ),
-    );
-  }
-
-  void _showError(BuildContext ctx, String msg) {
-    ScaffoldMessenger.of(ctx).showSnackBar(
-      SnackBar(
-        content: Text(msg),
-        backgroundColor: Theme.of(ctx).errorColor,
       ),
     );
   }

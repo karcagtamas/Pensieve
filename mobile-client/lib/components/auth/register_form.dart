@@ -5,6 +5,7 @@ import 'package:pensieve/blocs/auth/register_bloc/register_bloc.dart';
 import 'package:pensieve/blocs/navigator_bloc/navigator_bloc.dart';
 import 'package:pensieve/components/auth/auth_form.dart';
 import 'package:pensieve/components/common/basic_input.dart';
+import 'package:pensieve/helpers/snackbar.helper.dart';
 
 class RegisterForm extends StatefulWidget {
   const RegisterForm({Key? key}) : super(key: key);
@@ -36,18 +37,14 @@ class _RegisterFormState extends State<RegisterForm> {
     return BlocListener<RegisterBloc, dynamic>(
       listener: (context, state) {
         if (state is RegisterFailure) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Registration Failed.'),
-              backgroundColor: Colors.red,
-            ),
+          SnackbarHelper.showError(
+            context,
+            'Registration Failed.',
           );
         } else if (state is RegisterSuccess) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Registration was successful.'),
-              backgroundColor: Colors.green,
-            ),
+          SnackbarHelper.showSuccess(
+            context,
+            'Registration was successful.',
           );
 
           BlocProvider.of<RegisterBloc>(context).add(RegisterReseted());
