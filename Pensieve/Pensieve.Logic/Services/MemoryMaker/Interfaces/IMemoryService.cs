@@ -11,4 +11,5 @@ public interface IMemoryService : IMapperRepository<Memory, long>
     List<MemoryWrapperDTO> GetUserList();
     List<FileDTO> GetFiles(long id);
     FileDTO GetFile(long id, string contentId);
+    FileDTO GetFile(string id);
 }

@@ -16,4 +16,24 @@ public class MemoryCategory : IEntity<int>
     public int Order { get; set; }
 
     public virtual ICollection<Memory> Memories { get; set; } = default!;
+
+    public override bool Equals(object? obj)
+    {
+        if (obj is null)
+        {
+            return false;
+        }
+        
+        if (obj is MemoryCategory cat)
+        {
+            return cat.Id == Id;
+        }
+
+        return false;
+    }
+
+    public override int GetHashCode()
+    {
+        return base.GetHashCode();
+    }
 }

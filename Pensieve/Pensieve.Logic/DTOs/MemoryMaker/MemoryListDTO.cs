@@ -6,4 +6,5 @@ public class MemoryListDTO
     public string Title { get; set; } = default!;
     public MemoryCategoryDTO Category { get; set; } = default!;
     public DateTime? DateTime { get; set; }
+    public FileLightDTO File { get; set; } = default!;
 }

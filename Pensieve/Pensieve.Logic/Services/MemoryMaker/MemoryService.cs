@@ -36,9 +36,26 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
             throw new ServerException("User not found");
         }
 
-        return GetMappedList<MemoryListDTO>(x => x.OwnerId == user)
-            .GroupBy(m => m.Category)
-            .Select(x => new MemoryWrapperDTO { Category = x.Key, Memories = x.OrderBy(m => m.DateTime).ToList() })
+        var list = GetList(x => x.OwnerId == user).ToList();
+
+        var mappedList = list.Select(x =>
+        {
+            var file = x.Files.Where(x => x.IsMain).Select(x => x.File).First();
+            var mongoFile = fileService.GetById(file.FileStoreId);
+
+            return new MemoryListDTO
+            {
+                Id = x.Id,
+                Title = x.Title,
+                DateTime = x.DateTime,
+                Category = Mapper.Map<MemoryCategoryDTO>(x.Category),
+                File = Mapper.Map<FileLightDTO>(mongoFile)
+            };
+        });
+
+        return mappedList
+            .GroupBy(m => m.Category.Id)
+            .Select(x => new MemoryWrapperDTO { Category = x.First().Category, Memories = x.OrderBy(m => m.DateTime).ToList() })
             .OrderBy(x => x.Category.Order)
             .ToList();
     }
@@ -130,5 +147,24 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
         }
 
         return new FileDTO(mongoFile, file);
+    }
+
+    public FileDTO GetFile(string id)
+    {
+        var header = Context.Set<MemoryFile>().FirstOrDefault(x => x.File.FileStoreId == id);
+
+        if (header is null)
+        {
+            throw new ServerException("File not found.");
+        }
+
+        var mongoFile = fileService.GetById(id);
+
+        if (mongoFile is null)
+        {
+            throw new ServerException("File content not found.");
+        }
+
+        return new FileDTO(mongoFile, Mapper.Map<FileHeaderDTO>(header));
     }
 }

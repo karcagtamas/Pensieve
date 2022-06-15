@@ -34,12 +34,15 @@ class MemoryCategoryRow extends StatelessWidget {
               ),
             ],
           ),
-          Row(
-            children: group.memories
-                .map(
-                  (e) => MemoryRowItem(memory: e),
-                )
-                .toList(),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: group.memories
+                  .map(
+                    (e) => MemoryRowItem(memory: e),
+                  )
+                  .toList(),
+            ),
           ),
         ],
       ),

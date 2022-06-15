@@ -47,4 +47,10 @@ public class MemoryController
     {
         return memoryService.GetFile(id, content);
     }
+
+    [HttpGet("Mongo/File/{id}")]
+    public FileDTO GetFile(string id)
+    {
+        return memoryService.GetFile(id);
+    }
 }

@@ -11,7 +11,8 @@ public class MemoryMapper : Profile
     {
         CreateMap<MemoryModel, Memory>()
             .ForMember(dest => dest.Files, opt => opt.Ignore());
-        CreateMap<Memory, MemoryListDTO>();
+        CreateMap<Memory, MemoryListDTO>()
+            .ForMember(dest => dest.File, opt => opt.Ignore());
         CreateMap<Memory, MemoryDTO>();
         CreateMap<MemoryFile, FileHeaderDTO>()
             .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.FileId))
@@ -22,6 +23,8 @@ public class MemoryMapper : Profile
         CreateMap<MemoryCategory, MemoryCategoryDTO>();
 
         CreateMap<FileModel, FileDataAccess.Entities.File>();
+        CreateMap<FileDataAccess.Entities.File, FileDTO>();
+        CreateMap<FileDataAccess.Entities.File, FileLightDTO>();
 
         CreateMap<FileType, FileTypeDTO>();
         CreateMap<FileType, FileTypeLightDTO>();

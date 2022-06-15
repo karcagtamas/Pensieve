@@ -1,6 +1,4 @@
-﻿using Pensieve.DataAccess.Entities.MemoryMaker;
-
-namespace Pensieve.Logic.DTOs.MemoryMaker;
+﻿namespace Pensieve.Logic.DTOs.MemoryMaker;
 
 public class FileDTO
 {

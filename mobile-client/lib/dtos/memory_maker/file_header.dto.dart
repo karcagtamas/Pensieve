@@ -1,7 +1,7 @@
 import 'package:pensieve/dtos/memory_maker/file_type_light.dto.dart';
 
 class FileHeaderDTO {
-  late int id;
+  late String id;
   late FileTypeLightDTO fileType;
   late bool isNarration;
   late bool isMain;
@@ -13,7 +13,7 @@ class FileHeaderDTO {
     fileType = FileTypeLightDTO.fromJSON(json["fileType"]);
     isNarration = json["isNarration"];
     isMain = json["isMain"];
-    creation = json["creation"];
+    creation = DateTime.parse(json["creation"]);
     fileStoreId = json["fileStoreId"];
   }
 }
