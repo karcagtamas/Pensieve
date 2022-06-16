@@ -223,26 +223,25 @@ abstract class AbstractRepository {
   ) async {
     String? token = await StorageHelper.getAccessToken();
 
+    return RequestOptions(
+      path: buildUrl(url),
+      data: data,
+      method: method.key,
+      headers: getHeaders(token),
+    );
+  }
+
+  Map<String, String> getHeaders(String? token) {
     return token == null || token.trim() == ''
-        ? RequestOptions(
-            path: buildUrl(url),
-            data: data,
-            method: method.key,
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json',
-            },
-          )
-        : RequestOptions(
-            path: buildUrl(url),
-            method: method.key,
-            data: data,
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json',
-              'Authorization': 'Bearer $token',
-            },
-          );
+        ? {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          }
+        : {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'Authorization': 'Bearer $token',
+          };
   }
 
   String buildUrl(String part) {
@@ -280,10 +279,7 @@ abstract class AbstractRepository {
         RequestOptions(
           path: buildUrl('Auth/Refresh'),
           method: "GET",
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-          },
+          headers: getHeaders(null),
           queryParameters: {
             "clientId": await StorageHelper.getClientId(),
             "refreshToken": await StorageHelper.getRefreshToken(),

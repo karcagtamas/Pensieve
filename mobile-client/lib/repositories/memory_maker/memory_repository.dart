@@ -32,4 +32,8 @@ class MemoryRepository extends AbstractRepository {
   Future<FileDTO> getFileById(String id) {
     return get("$segment/Mongo/File/$id", FileDTO.fromJSON);
   }
+
+  String getFileContentUrl(String id) {
+    return "$baseApiHref/$segment/Mongo/File/$id/Content";
+  }
 }

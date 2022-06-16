@@ -150,7 +150,7 @@ if (app.Environment.IsDevelopment())
 app.UseHttpInterceptor(opt =>
 {
     opt.OnlyApi = true;
-    opt.IgnoredPaths = new List<string> { @"/api/editor/[a-zA-Z0-9/]*" };
+    opt.IgnoredPaths = new List<string> { @"\/api\/Memory\/Mongo\/File\/[a-z0-9A-Z]*\/Content",  };
 });
 
 if (bool.TrueString.Equals(builder.Configuration["HttpsRedirect"]))

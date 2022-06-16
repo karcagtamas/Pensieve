@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:pensieve/dtos/memory_maker/file.dto.dart';
 import 'package:pensieve/dtos/memory_maker/memory_list.dto.dart';
+import 'package:pensieve/helpers/storage.helper.dart';
 import 'package:pensieve/repositories/memory_maker/memory_repository.dart';
 
 class MemoryRowItem extends StatelessWidget {
@@ -22,21 +22,24 @@ class MemoryRowItem extends StatelessWidget {
         height: 100,
         width: 140,
         margin: const EdgeInsets.symmetric(horizontal: 4),
-        child: FutureBuilder<FileDTO>(
-          future: memoryRepository.getFileById(memory.file.id),
-          builder: (ctx, snapshot) {
+        child: FutureBuilder<String?>(
+          future: StorageHelper.getAccessToken(),
+          builder: (context, snapshot) {
             if (snapshot.data == null) {
-              return const Center(
-                child: Text('File not loadable'),
+              return CircularProgressIndicator(
+                color: Theme.of(context).primaryColor,
               );
             }
 
             return ClipRRect(
               borderRadius: BorderRadius.circular(8),
-              child: Image.memory(
-                snapshot.data!.content,
+              child: Image.network(
+                memoryRepository.getFileContentUrl(memory.file.id),
                 height: 100,
                 fit: BoxFit.cover,
+                headers: memoryRepository.getHeaders(
+                  snapshot.data,
+                ),
               ),
             );
           },
