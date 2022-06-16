@@ -26,8 +26,10 @@ class MemoryRowItem extends StatelessWidget {
           future: StorageHelper.getAccessToken(),
           builder: (context, snapshot) {
             if (snapshot.data == null) {
-              return CircularProgressIndicator(
-                color: Theme.of(context).primaryColor,
+              return Center(
+                child: CircularProgressIndicator(
+                  color: Theme.of(context).primaryColor,
+                ),
               );
             }
 
@@ -40,6 +42,17 @@ class MemoryRowItem extends StatelessWidget {
                 headers: memoryRepository.getHeaders(
                   snapshot.data,
                 ),
+                loadingBuilder: (ctx, child, loading) {
+                  if (loading == null) {
+                    return child;
+                  }
+
+                  return Center(
+                    child: CircularProgressIndicator(
+                      color: Theme.of(ctx).primaryColor,
+                    ),
+                  );
+                },
               ),
             );
           },
