@@ -68,7 +68,8 @@ public class AuthService : IAuthService
             Email = model.Email,
             LastLogin = DateTime.Now,
             Registration = DateTime.Now,
-            Disabled = false
+            Disabled = false,
+            BirthDay = model.BirthDay
         };
 
         var result = await userManager.CreateAsync(user, model.Password);

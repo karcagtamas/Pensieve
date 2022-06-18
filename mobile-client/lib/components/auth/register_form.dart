@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pensieve/blocs/auth/register_bloc/register_bloc.dart';
 import 'package:pensieve/blocs/navigator_bloc/navigator_bloc.dart';
 import 'package:pensieve/components/auth/auth_form.dart';
+import 'package:pensieve/components/common/basic_date_picker.dart';
 import 'package:pensieve/components/common/basic_input.dart';
 import 'package:pensieve/helpers/snackbar.helper.dart';
 
@@ -20,6 +21,7 @@ class _RegisterFormState extends State<RegisterForm> {
   final _passwordConfirmController = TextEditingController();
   final _emailController = TextEditingController();
   final _fullNameController = TextEditingController();
+  final _birthDayController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -30,6 +32,7 @@ class _RegisterFormState extends State<RegisterForm> {
           password: _passwordController.text,
           email: _emailController.text,
           fullName: _fullNameController.text,
+          birthday: DateTime.parse(_birthDayController.text),
         ),
       );
     }
@@ -94,6 +97,11 @@ class _RegisterFormState extends State<RegisterForm> {
               labelText: 'Full Name',
               isRequired: true,
             ),
+            BasicDatePicker(
+              dateController: _birthDayController,
+              labelText: 'Birthday',
+              isRequired: true,
+            ),
           ],
           onSubmit: _onRegisterButtonPressed,
           buttonText: "Sign Up",
@@ -114,5 +122,6 @@ class _RegisterFormState extends State<RegisterForm> {
     _passwordConfirmController.text = '';
     _emailController.text = '';
     _fullNameController.text = '';
+    _birthDayController.text = '';
   }
 }

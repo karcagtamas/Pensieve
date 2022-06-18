@@ -473,7 +473,7 @@ namespace Pensieve.Migrations
                     b.Property<int>("AccessFailedCount")
                         .HasColumnType("int");
 
-                    b.Property<DateTime?>("BirthDay")
+                    b.Property<DateTime>("BirthDay")
                         .HasColumnType("datetime(6)");
 
                     b.Property<string>("ConcurrencyStamp")

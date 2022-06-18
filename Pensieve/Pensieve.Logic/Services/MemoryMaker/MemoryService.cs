@@ -38,8 +38,6 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
 
         var id = CreateFromModel(model);
         CreateFiles(id, model.Files, model.Narration);
-
-        
     }
 
     public List<MemoryWrapperDTO> GetUserList()

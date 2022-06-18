@@ -13,5 +13,9 @@ public class RegistrationModel
     [Required(ErrorMessage = "Password is required")]
     public string Password { get; set; } = default!;
 
+    [Required(ErrorMessage = "Full Name is required")]
     public string FullName { get; set; } = default!;
+
+    [Required(ErrorMessage = "Birthday is required")]
+    public DateTime BirthDay { get; set; } = default!;
 }

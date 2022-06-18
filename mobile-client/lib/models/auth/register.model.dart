@@ -5,12 +5,14 @@ class RegisterModel extends AbstractModel {
   final String password;
   final String email;
   final String fullName;
+  final DateTime birthday;
 
   RegisterModel({
     required this.userName,
     required this.password,
     required this.email,
     required this.fullName,
+    required this.birthday,
   });
 
   @override
@@ -19,7 +21,8 @@ class RegisterModel extends AbstractModel {
       "userName": userName,
       "password": password,
       "email": email,
-      "fullName": fullName
+      "fullName": fullName,
+      "birthday": birthday.toIso8601String(),
     };
   }
 }

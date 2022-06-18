@@ -11,6 +11,8 @@ class BasicInput extends StatefulWidget {
   final bool isRequired;
   final bool isEmail;
   final int lines;
+  final void Function()? onTap;
+  final bool readOnly;
 
   const BasicInput({
     Key? key,
@@ -22,6 +24,8 @@ class BasicInput extends StatefulWidget {
     this.isRequired = false,
     this.isEmail = false,
     this.lines = 1,
+    this.onTap,
+    this.readOnly = false,
   }) : super(key: key);
 
   @override
@@ -46,6 +50,8 @@ class _BasicInputState extends State<BasicInput> {
         widget.labelText,
         widget.prefixIcon,
       ),
+      readOnly: widget.readOnly,
+      onTap: widget.onTap,
       obscureText: widget.isPassword,
       validator: (val) {
         if (widget.isRequired && (val == null || val.isEmpty)) {

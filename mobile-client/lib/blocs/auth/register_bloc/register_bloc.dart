@@ -20,6 +20,7 @@ class RegisterBloc extends Bloc<RegisterEvent, RegisterState> {
             password: event.password,
             email: event.email,
             fullName: event.fullName,
+            birthday: event.birthday,
           ),
         );
 

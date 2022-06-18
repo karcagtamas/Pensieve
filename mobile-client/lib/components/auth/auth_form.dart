@@ -1,6 +1,5 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:pensieve/components/common/basic_input.dart';
 
 class AuthForm extends StatefulWidget {
   final String title;
@@ -9,7 +8,7 @@ class AuthForm extends StatefulWidget {
   final String buttonText;
   final String redirectText;
   final String redirectTargetName;
-  final List<BasicInput> inputs;
+  final List<Widget> inputs;
   final bool isLoading;
   final Function() onSubmit;
   final Function() onRedirect;
@@ -49,7 +48,10 @@ class _AuthFormState extends State<AuthForm> {
               width: MediaQuery.of(context).size.width > 400
                   ? 400
                   : double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 12,
+              ),
               child: Form(
                 key: _form,
                 child: Column(
@@ -102,7 +104,7 @@ class _AuthFormState extends State<AuthForm> {
                     ...List.generate(
                       widget.inputs.length,
                       ((index) => Padding(
-                            padding: const EdgeInsets.only(bottom: 20),
+                            padding: const EdgeInsets.only(bottom: 16),
                             child: widget.inputs[index],
                           )),
                     ),

@@ -13,10 +13,12 @@ public class User : IdentityUser<string>, IEntity<string>
     [Required]
     public DateTime LastLogin { get; set; }
 
+    [Required]
     [MaxLength(100)]
     public string? FullName { get; set; }
 
-    public DateTime? BirthDay { get; set; }
+    [Required]
+    public DateTime BirthDay { get; set; }
 
     [Required]
     public bool Disabled { get; set; }
