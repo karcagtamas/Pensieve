@@ -31,6 +31,8 @@ public class Memory : IEntity<long>
     [MaxLength(400)]
     public string? Description { get; set; }
 
+    public int? FilmOrder { get; set; }
+
     public virtual User Owner { get; set; } = default!;
     public virtual MemoryCategory Category { get; set; } = default!;
     public virtual ICollection<MemoryFile> Files { get; set; } = default!;

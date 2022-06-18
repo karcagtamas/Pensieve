@@ -3,6 +3,7 @@ using KarcagS.Common.Tools.HttpInterceptor;
 using KarcagS.Common.Tools.Repository;
 using KarcagS.Common.Tools.Services;
 using Pensieve.DataAccess;
+using Pensieve.DataAccess.Entities;
 using Pensieve.DataAccess.Entities.MemoryMaker;
 using Pensieve.Logic.DTOs.MemoryMaker;
 using Pensieve.Logic.Models.MemoryMaker;
@@ -23,8 +24,22 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
 
     public void CreateWithFiles(MemoryModel model)
     {
+        var user = Utils.GetCurrentUser<User>();
+        var lastOrder = user.Memories.Where(x => x.FilmOrder is not null)
+            .OrderBy(x => x.FilmOrder)
+            .LastOrDefault();
+
+        if (model.SaveToFilm)
+        {
+            model.FilmOrder = lastOrder is null 
+                ? 1 
+                : lastOrder.FilmOrder + 1;
+        }
+
         var id = CreateFromModel(model);
         CreateFiles(id, model.Files, model.Narration);
+
+        
     }
 
     public List<MemoryWrapperDTO> GetUserList()
@@ -112,7 +127,7 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
         {
             File = content,
             MemoryId = memoryId,
-            IsNarration = false,
+            IsNarration = isNarration,
             IsMain = isMain
         };
         Context.Set<MemoryFile>().Add(mapping);

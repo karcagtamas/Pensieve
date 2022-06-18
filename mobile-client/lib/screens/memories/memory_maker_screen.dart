@@ -4,6 +4,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mime/mime.dart';
 import 'package:pensieve/blocs/memories/memory_maker_bloc/memory_maker_bloc.dart';
 import 'package:pensieve/components/common/basic_checkbox.dart';
 import 'package:pensieve/components/common/basic_input.dart';
@@ -109,6 +110,7 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
               ),
               BasicCheckbox(
                 label: 'Save to my Film',
+                value: _saveToFilm,
                 onChanged: (v) {
                   if (v != null) {
                     setState(() {
@@ -130,11 +132,6 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
       ),
     );
   }
-
-  // TODO: Refresh token invalidate destroy
-  // TODO: Memory load in
-  // TODO: mimetype overview
-  // TODO: HTTP Error handling
 
   void _savedButtonPressed(BuildContext ctx) async {
     if (_file == null) {
@@ -174,7 +171,7 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
           FileModel(
             name: f.name,
             extension: f.extension as String,
-            mimeType: "image/jpeg", // TODO: MIME TYPE
+            mimeType: lookupMimeType(f.path as String) as String,
             size: f.size,
             typeId: 1, // TODO: DYNAMIC TYPE
             content: value,

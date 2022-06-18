@@ -57,6 +57,7 @@ public class MemoryController
     [HttpGet("Mongo/File/{id}/Content")]
     public IActionResult GetFileContent(string id)
     {
-        return new FileContentResult(memoryService.GetFile(id).Content, "image/jpeg"); // TODO: Mime type
+        var file = memoryService.GetFile(id);
+        return new FileContentResult(file.Content, file.MimeType);
     }
 }

@@ -41,7 +41,7 @@ class MemoryModel extends AbstractModel {
       "tags": tags,
       "emotions": emotions,
       "description": description,
-      "saveToFilem": saveToFilm,
+      "saveToFilm": saveToFilm,
     };
   }
 }

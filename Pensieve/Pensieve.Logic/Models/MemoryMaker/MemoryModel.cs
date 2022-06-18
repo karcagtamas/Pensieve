@@ -28,4 +28,6 @@ public class MemoryModel
 
     [Required]
     public bool SaveToFilm { get; set; }
+
+    public int? FilmOrder { get; set; }
 }

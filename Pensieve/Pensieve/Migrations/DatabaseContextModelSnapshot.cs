@@ -230,6 +230,9 @@ namespace Pensieve.Migrations
                     b.Property<string>("Emotions")
                         .HasColumnType("longtext");
 
+                    b.Property<int?>("FilmOrder")
+                        .HasColumnType("int");
+
                     b.Property<string>("MusicLink")
                         .HasColumnType("longtext");
 

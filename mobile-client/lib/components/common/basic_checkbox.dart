@@ -3,12 +3,14 @@ import 'package:flutter/material.dart';
 class BasicCheckbox extends StatefulWidget {
   final bool isRequired;
   final String label;
+  final bool value;
   final void Function(bool?) onChanged;
 
   const BasicCheckbox({
     Key? key,
     required this.label,
     required this.onChanged,
+    required this.value,
     this.isRequired = false,
   }) : super(key: key);
 
@@ -17,19 +19,14 @@ class BasicCheckbox extends StatefulWidget {
 }
 
 class _BasicCheckboxState extends State<BasicCheckbox> {
-  bool? value = false;
-
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
         Checkbox(
-          value: value,
+          value: widget.value,
           onChanged: (v) {
             final val = widget.isRequired && v == null ? false : v;
-            setState(() {
-              value = val;
-            });
             widget.onChanged(val);
           },
         ),
