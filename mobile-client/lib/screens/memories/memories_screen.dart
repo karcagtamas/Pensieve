@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pensieve/components/common/basic_input.dart';
-import 'package:pensieve/components/memories/memory_category_row.dart';
-import 'package:pensieve/dtos/memory_maker/memory_wrapper.dto.dart';
+import 'package:pensieve/components/memories/memory_viewer/memory_category_row.dart';
+import 'package:pensieve/components/memories/memory_viewer/memory_decade_row.dart';
+import 'package:pensieve/dtos/memory_maker/memory_category_wrapper.dto.dart';
+import 'package:pensieve/dtos/memory_maker/memory_decade_wrapper.dto.dart';
 import 'package:pensieve/repositories/memory_maker/memory_repository.dart';
 
 class MemoriesScreen extends StatefulWidget {
@@ -14,6 +16,7 @@ class MemoriesScreen extends StatefulWidget {
 
 class _MemoriesScreenState extends State<MemoriesScreen> {
   final searchController = TextEditingController();
+  final bool isCategory = false;
 
   @override
   Widget build(BuildContext context) {
@@ -38,20 +41,35 @@ class _MemoriesScreenState extends State<MemoriesScreen> {
                 prefixIcon: const Icon(Icons.search),
               ),
             ),
-            FutureBuilder<List<MemoryWrapperDTO>>(
-              future: memoryRepository.getMemories(),
-              builder: (ctx, snapshot) {
-                return Column(
-                  children: (snapshot.data ?? List.empty())
-                      .map(
-                        (e) => MemoryCategoryRow(
-                          group: e,
-                        ),
-                      )
-                      .toList(),
-                );
-              },
-            ),
+            isCategory
+                ? FutureBuilder<List<MemoryCategoryWrapperDTO>>(
+                    future: memoryRepository.getCategoryList(),
+                    builder: (ctx, snapshot) {
+                      return Column(
+                        children: (snapshot.data ?? List.empty())
+                            .map(
+                              (e) => MemoryCategoryRow(
+                                group: e,
+                              ),
+                            )
+                            .toList(),
+                      );
+                    },
+                  )
+                : FutureBuilder<List<MemoryDecadeWrapperDTO>>(
+                    future: memoryRepository.getDecadeList(),
+                    builder: (ctx, snapshot) {
+                      return Column(
+                        children: (snapshot.data ?? List.empty())
+                            .map(
+                              (e) => MemoryDecadeRow(
+                                group: e,
+                              ),
+                            )
+                            .toList(),
+                      );
+                    },
+                  ),
           ],
         ),
       ),

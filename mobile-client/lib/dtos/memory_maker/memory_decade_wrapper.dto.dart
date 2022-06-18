@@ -1,12 +1,13 @@
 import 'package:pensieve/dtos/memory_maker/memory_category.dto.dart';
+import 'package:pensieve/dtos/memory_maker/memory_decade.dto.dart';
 import 'package:pensieve/dtos/memory_maker/memory_list.dto.dart';
 
-class MemoryWrapperDTO {
-  late MemoryCategoryDTO category;
+class MemoryDecadeWrapperDTO {
+  late MemoryDecadeDTO decade;
   late List<MemoryListDTO> memories;
 
-  MemoryWrapperDTO.fromJSON(Map<String, dynamic> json) {
-    category = MemoryCategoryDTO.fromJSON(json["category"]);
+  MemoryDecadeWrapperDTO.fromJSON(Map<String, dynamic> json) {
+    decade = MemoryDecadeDTO.fromJSON(json["decade"]);
     memories = (json["memories"] as List)
         .map((e) => MemoryListDTO.fromJSON(e))
         .toList();

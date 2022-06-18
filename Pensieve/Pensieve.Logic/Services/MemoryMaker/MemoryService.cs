@@ -40,7 +40,7 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
         CreateFiles(id, model.Files, model.Narration);
     }
 
-    public List<MemoryWrapperDTO> GetUserList()
+    public List<MemoryCategoryWrapperDTO> GetCategoryList()
     {
         var user = Utils.GetCurrentUserId();
 
@@ -68,7 +68,7 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
 
         return mappedList
             .GroupBy(m => m.Category.Id)
-            .Select(x => new MemoryWrapperDTO { Category = x.First().Category, Memories = x.OrderBy(m => m.DateTime).ToList() })
+            .Select(x => new MemoryCategoryWrapperDTO { Category = x.First().Category, Memories = x.OrderBy(m => m.DateTime).ToList() })
             .OrderBy(x => x.Category.Order)
             .ToList();
     }
@@ -179,5 +179,57 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
         }
 
         return new FileDTO(mongoFile, Mapper.Map<FileHeaderDTO>(header));
+    }
+
+    public List<MemoryDecadeWrapperDTO> GetDecadeList()
+    {
+        var user = Utils.GetCurrentUser<User>();
+
+        if (user is null)
+        {
+            throw new ServerException("User not found.");
+        }
+
+        var startYear = user.BirthDay.Year;
+        var endYear = DateTime.Now.Year;
+        var width = endYear - startYear;
+        var result = new List<MemoryDecadeWrapperDTO>();
+
+        int decades = width / 10;
+        int current = 0;
+        do
+        {
+            var list = GetList(x => x.OwnerId == user.Id && (x.DateTime.Year >= startYear + 10 * current && x.DateTime.Year < startYear + 10 * (current + 1))).ToList();
+
+            var mappedList = list.Select(x =>
+            {
+                var file = x.Files.Where(x => x.IsMain).Select(x => x.File).First();
+                var mongoFile = fileService.GetById(file.FileStoreId);
+
+                return new MemoryListDTO
+                {
+                    Id = x.Id,
+                    Title = x.Title,
+                    DateTime = x.DateTime,
+                    Category = Mapper.Map<MemoryCategoryDTO>(x.Category),
+                    File = Mapper.Map<FileLightDTO>(mongoFile)
+                };
+            });
+
+            result.Add(new MemoryDecadeWrapperDTO
+            {
+                Decade = new MemoryDecadeDTO
+                {
+                    Number = current,
+                    Title = $"{current * 10} - {(current + 1) * 10}"
+                },
+                Memories = mappedList.ToList()
+            });
+            current++;
+        } while (current <= decades);
+
+        return result.Where(x => x.Memories.Count > 0)
+            .OrderByDescending(x => x.Decade.Number)
+            .ToList();
     }
 }

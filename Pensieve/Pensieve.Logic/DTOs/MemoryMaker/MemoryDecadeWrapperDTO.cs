@@ -1,7 +1,7 @@
 ﻿namespace Pensieve.Logic.DTOs.MemoryMaker;
 
-public class MemoryWrapperDTO
+public class MemoryDecadeWrapperDTO
 {
-    public MemoryCategoryDTO Category { get; set; } = default!;
+    public MemoryDecadeDTO Decade { get; set; } = default!;
     public List<MemoryListDTO> Memories { get; set; } = default!;
 }

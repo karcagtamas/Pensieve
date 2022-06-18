@@ -1,6 +1,7 @@
 import 'package:pensieve/dtos/memory_maker/file.dto.dart';
 import 'package:pensieve/dtos/memory_maker/memory.dto.dart';
-import 'package:pensieve/dtos/memory_maker/memory_wrapper.dto.dart';
+import 'package:pensieve/dtos/memory_maker/memory_category_wrapper.dto.dart';
+import 'package:pensieve/dtos/memory_maker/memory_decade_wrapper.dto.dart';
 import 'package:pensieve/models/memory_maker/memory.model.dart';
 import 'package:pensieve/repositories/abstract_repository.dart';
 
@@ -9,8 +10,12 @@ class MemoryRepository extends AbstractRepository {
 
   MemoryRepository(RepositorySettings settings) : super(settings);
 
-  Future<List<MemoryWrapperDTO>> getMemories() {
-    return getList(segment, MemoryWrapperDTO.fromJSON);
+  Future<List<MemoryCategoryWrapperDTO>> getCategoryList() {
+    return getList("$segment/Category", MemoryCategoryWrapperDTO.fromJSON);
+  }
+
+  Future<List<MemoryDecadeWrapperDTO>> getDecadeList() {
+    return getList("$segment/Decade", MemoryDecadeWrapperDTO.fromJSON);
   }
 
   Future<MemoryDTO?> getMemory(int id) {

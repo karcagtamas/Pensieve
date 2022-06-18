@@ -18,10 +18,16 @@ public class MemoryController
         this.memoryService = memoryService;
     }
 
-    [HttpGet]
-    public List<MemoryWrapperDTO> GetUserList()
+    [HttpGet("Category")]
+    public List<MemoryCategoryWrapperDTO> GetCategoryList()
     {
-        return memoryService.GetUserList();
+        return memoryService.GetCategoryList();
+    }
+
+    [HttpGet("Decade")]
+    public List<MemoryDecadeWrapperDTO> GetDecadeList()
+    {
+        return memoryService.GetDecadeList();
     }
 
     [HttpGet("{id:long}")]
