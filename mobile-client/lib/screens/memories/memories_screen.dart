@@ -45,6 +45,14 @@ class _MemoriesScreenState extends State<MemoriesScreen> {
                 ? FutureBuilder<List<MemoryCategoryWrapperDTO>>(
                     future: memoryRepository.getCategoryList(),
                     builder: (ctx, snapshot) {
+                      if (snapshot.connectionState != ConnectionState.done) {
+                        return _buildLoading(context);
+                      }
+
+                      if (snapshot.data == null || snapshot.data!.isNotEmpty) {
+                        return _buildNoData();
+                      }
+
                       return Column(
                         children: (snapshot.data ?? List.empty())
                             .map(
@@ -59,6 +67,14 @@ class _MemoriesScreenState extends State<MemoriesScreen> {
                 : FutureBuilder<List<MemoryDecadeWrapperDTO>>(
                     future: memoryRepository.getDecadeList(),
                     builder: (ctx, snapshot) {
+                      if (snapshot.connectionState != ConnectionState.done) {
+                        return _buildLoading(context);
+                      }
+
+                      if (snapshot.data == null || snapshot.data!.isNotEmpty) {
+                        return _buildNoData();
+                      }
+
                       return Column(
                         children: (snapshot.data ?? List.empty())
                             .map(
@@ -73,6 +89,20 @@ class _MemoriesScreenState extends State<MemoriesScreen> {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildLoading(BuildContext ctx) {
+    return Center(
+      child: CircularProgressIndicator(
+        color: Theme.of(ctx).primaryColor,
+      ),
+    );
+  }
+
+  Widget _buildNoData() {
+    return const Center(
+      child: Text('You does not have any data.'),
     );
   }
 }

@@ -17,6 +17,14 @@ class ProfileScreen extends StatelessWidget {
       body: FutureBuilder<UserDTO?>(
         future: userRepository.current(),
         builder: (ctx, snapshot) {
+          if (snapshot.connectionState != ConnectionState.done) {
+            return Center(
+              child: CircularProgressIndicator(
+                color: Theme.of(context).primaryColor,
+              ),
+            );
+          }
+
           if (snapshot.data == null) {
             return const Center(
               child: Text('User cannot be loaded. Try again later'),

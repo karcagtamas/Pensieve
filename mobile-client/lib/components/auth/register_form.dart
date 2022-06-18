@@ -111,6 +111,7 @@ class _RegisterFormState extends State<RegisterForm> {
           redirectText: "Already have an account?",
           redirectTargetName: "Login",
           subTitle: "Register into the Pensieve Application",
+          isLoading: state is RegisterLoading,
         );
       }),
     );

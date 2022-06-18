@@ -122,9 +122,19 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
               const SizedBox(
                 height: 20,
               ),
-              ElevatedButton(
-                onPressed: () => _savedButtonPressed(context),
-                child: const Text('Save Memory'),
+              BlocBuilder<MemoryMakerBloc, MemoryMakerState>(
+                builder: (context, state) {
+                  return state is MemoryMakerLoading
+                      ? Center(
+                          child: CircularProgressIndicator(
+                            color: Theme.of(context).primaryColor,
+                          ),
+                        )
+                      : ElevatedButton(
+                          onPressed: () => _savedButtonPressed(context),
+                          child: const Text('Save Memory'),
+                        );
+                },
               ),
             ],
           ),

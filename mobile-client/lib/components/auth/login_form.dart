@@ -65,6 +65,7 @@ class _LoginFormState extends State<LoginForm> {
           redirectTargetName: "Register",
           subTitle: "Login into the Pensieve Application",
           image: "assets/logo.png",
+          isLoading: state is LoginLoading,
         );
       }),
     );

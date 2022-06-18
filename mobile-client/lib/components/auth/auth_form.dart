@@ -127,15 +127,13 @@ class _AuthFormState extends State<AuthForm> {
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       Center(
-                                        child: Column(
-                                          children: const [
-                                            SizedBox(
-                                              height: 25,
-                                              width: 25,
-                                              child:
-                                                  CupertinoActivityIndicator(),
-                                            )
-                                          ],
+                                        child: SizedBox(
+                                          height: 25,
+                                          width: 25,
+                                          child: CircularProgressIndicator(
+                                            color:
+                                                Theme.of(context).primaryColor,
+                                          ),
                                         ),
                                       )
                                     ],
