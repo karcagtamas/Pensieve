@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pensieve/components/common/basic_input.dart';
+import 'package:pensieve/components/common/icon_switch.dart';
 import 'package:pensieve/components/memories/memory_viewer/memory_category_row.dart';
 import 'package:pensieve/components/memories/memory_viewer/memory_decade_row.dart';
 import 'package:pensieve/dtos/memory_maker/memory_category_wrapper.dto.dart';
@@ -16,7 +17,8 @@ class MemoriesScreen extends StatefulWidget {
 
 class _MemoriesScreenState extends State<MemoriesScreen> {
   final searchController = TextEditingController();
-  final bool isCategory = true;
+
+  bool isCategory = true;
 
   @override
   Widget build(BuildContext context) {
@@ -32,13 +34,42 @@ class _MemoriesScreenState extends State<MemoriesScreen> {
           children: [
             Padding(
               padding: const EdgeInsets.symmetric(
-                vertical: 6,
-                horizontal: 40,
+                vertical: 8,
               ),
-              child: BasicInput(
-                textEditingController: searchController,
-                labelText: "Search",
-                prefixIcon: const Icon(Icons.search),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.only(
+                        left: 8,
+                      ),
+                      child: BasicInput(
+                        textEditingController: searchController,
+                        labelText: "Search",
+                        prefixIcon: const Icon(Icons.search),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(
+                    width: 40,
+                  ),
+                  IconSwitch(
+                      value: isCategory,
+                      active: Icon(
+                        Icons.category,
+                        color: Theme.of(context).primaryColor,
+                      ),
+                      inactive: Icon(
+                        Icons.numbers,
+                        color: Theme.of(context).primaryColor,
+                      ),
+                      onChanged: (val) {
+                        setState(() {
+                          isCategory = val;
+                        });
+                      }),
+                ],
               ),
             ),
             isCategory
