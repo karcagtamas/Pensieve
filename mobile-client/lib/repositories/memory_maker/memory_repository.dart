@@ -10,12 +10,24 @@ class MemoryRepository extends AbstractRepository {
 
   MemoryRepository(RepositorySettings settings) : super(settings);
 
-  Future<List<MemoryCategoryWrapperDTO>> getCategoryList() {
-    return getList("$segment/Category", MemoryCategoryWrapperDTO.fromJSON);
+  Future<List<MemoryCategoryWrapperDTO>> getCategoryList(String? searchText) {
+    return getList(
+      "$segment/Category",
+      MemoryCategoryWrapperDTO.fromJSON,
+      queryParams: {
+        "searchText": searchText,
+      },
+    );
   }
 
-  Future<List<MemoryDecadeWrapperDTO>> getDecadeList() {
-    return getList("$segment/Decade", MemoryDecadeWrapperDTO.fromJSON);
+  Future<List<MemoryDecadeWrapperDTO>> getDecadeList(String? searchText) {
+    return getList(
+      "$segment/Decade",
+      MemoryDecadeWrapperDTO.fromJSON,
+      queryParams: {
+        "searchText": searchText,
+      },
+    );
   }
 
   Future<MemoryDTO?> getMemory(int id) {

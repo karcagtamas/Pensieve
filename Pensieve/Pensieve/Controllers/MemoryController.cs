@@ -19,15 +19,15 @@ public class MemoryController
     }
 
     [HttpGet("Category")]
-    public List<MemoryCategoryWrapperDTO> GetCategoryList()
+    public List<MemoryCategoryWrapperDTO> GetCategoryList([FromQuery] string? searchText)
     {
-        return memoryService.GetCategoryList();
+        return memoryService.GetCategoryList(searchText);
     }
 
     [HttpGet("Decade")]
-    public List<MemoryDecadeWrapperDTO> GetDecadeList()
+    public List<MemoryDecadeWrapperDTO> GetDecadeList([FromQuery] string? searchText)
     {
-        return memoryService.GetDecadeList();
+        return memoryService.GetDecadeList(searchText);
     }
 
     [HttpGet("{id:long}")]

@@ -40,7 +40,7 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
         CreateFiles(id, model.Files, model.Narration);
     }
 
-    public List<MemoryCategoryWrapperDTO> GetCategoryList()
+    public List<MemoryCategoryWrapperDTO> GetCategoryList(string? queryText)
     {
         var user = Utils.GetCurrentUserId();
 
@@ -49,7 +49,7 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
             throw new ServerException("User not found");
         }
 
-        var list = GetList(x => x.OwnerId == user).ToList();
+        var list = GetList(x => x.OwnerId == user && (queryText == null || x.Title.Contains(queryText))).ToList();
 
         var mappedList = list.Select(x =>
         {
@@ -181,7 +181,7 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
         return new FileDTO(mongoFile, Mapper.Map<FileHeaderDTO>(header));
     }
 
-    public List<MemoryDecadeWrapperDTO> GetDecadeList()
+    public List<MemoryDecadeWrapperDTO> GetDecadeList(string? queryText)
     {
         var user = Utils.GetCurrentUser<User>();
 
@@ -199,7 +199,7 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
         int current = 0;
         do
         {
-            var list = GetList(x => x.OwnerId == user.Id && (x.DateTime.Year >= startYear + 10 * current && x.DateTime.Year < startYear + 10 * (current + 1))).ToList();
+            var list = GetList(x => x.OwnerId == user.Id && (queryText == null || x.Title.Contains(queryText)) && x.DateTime.Year >= startYear + 10 * current && x.DateTime.Year < startYear + 10 * (current + 1)).ToList();
 
             var mappedList = list.Select(x =>
             {

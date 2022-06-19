@@ -8,8 +8,8 @@ namespace Pensieve.Logic.Services.MemoryMaker.Interfaces;
 public interface IMemoryService : IMapperRepository<Memory, long>
 {
     void CreateWithFiles(MemoryModel model);
-    List<MemoryCategoryWrapperDTO> GetCategoryList();
-    List<MemoryDecadeWrapperDTO> GetDecadeList();
+    List<MemoryCategoryWrapperDTO> GetCategoryList(string? queryText);
+    List<MemoryDecadeWrapperDTO> GetDecadeList(string? queryText);
     List<FileDTO> GetFiles(long id);
     FileDTO GetFile(long id, string contentId);
     FileDTO GetFile(string id);

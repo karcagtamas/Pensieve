@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pensieve/components/common/basic_input.dart';
@@ -16,7 +18,11 @@ class MemoriesScreen extends StatefulWidget {
 }
 
 class _MemoriesScreenState extends State<MemoriesScreen> {
-  final searchController = TextEditingController();
+  final _searchController = TextEditingController();
+
+  String? _searchText;
+
+  Timer? _debounce;
 
   bool isCategory = true;
 
@@ -45,9 +51,23 @@ class _MemoriesScreenState extends State<MemoriesScreen> {
                         left: 8,
                       ),
                       child: BasicInput(
-                        textEditingController: searchController,
+                        textEditingController: _searchController,
                         labelText: "Search",
                         prefixIcon: const Icon(Icons.search),
+                        onChanged: (val) {
+                          if (_debounce?.isActive ?? false) {
+                            _debounce?.cancel();
+                          }
+
+                          _debounce = Timer(
+                              const Duration(
+                                milliseconds: 500,
+                              ), () {
+                            setState(() {
+                              _searchText = val;
+                            });
+                          });
+                        },
                       ),
                     ),
                   ),
@@ -74,7 +94,7 @@ class _MemoriesScreenState extends State<MemoriesScreen> {
             ),
             isCategory
                 ? FutureBuilder<List<MemoryCategoryWrapperDTO>>(
-                    future: memoryRepository.getCategoryList(),
+                    future: memoryRepository.getCategoryList(_searchText),
                     builder: (ctx, snapshot) {
                       if (snapshot.connectionState != ConnectionState.done) {
                         return _buildLoading(context);
@@ -96,7 +116,7 @@ class _MemoriesScreenState extends State<MemoriesScreen> {
                     },
                   )
                 : FutureBuilder<List<MemoryDecadeWrapperDTO>>(
-                    future: memoryRepository.getDecadeList(),
+                    future: memoryRepository.getDecadeList(_searchText),
                     builder: (ctx, snapshot) {
                       if (snapshot.connectionState != ConnectionState.done) {
                         return _buildLoading(context);

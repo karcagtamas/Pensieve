@@ -21,6 +21,7 @@ class HttpRequest<M extends AbstractModel, R> {
   final String url;
   final HttpMethod method;
   final M? model;
+  final Map<String, dynamic>? queryParams;
   final R Function(Map<String, dynamic>)? mapper;
 
   HttpRequest({
@@ -28,6 +29,7 @@ class HttpRequest<M extends AbstractModel, R> {
     required this.method,
     this.model,
     this.mapper,
+    this.queryParams,
   });
 }
 
@@ -94,13 +96,15 @@ abstract class AbstractRepository {
 
   Future<List<R>> getList<R>(
     String url,
-    R Function(Map<String, dynamic>) mapper,
-  ) async {
+    R Function(Map<String, dynamic>) mapper, {
+    Map<String, dynamic>? queryParams,
+  }) async {
     return (await sendRequest(
       HttpRequest(
         url: url,
         method: HttpMethod.Get,
         mapper: mapper,
+        queryParams: queryParams,
       ),
     ))
         .results;
@@ -177,6 +181,7 @@ abstract class AbstractRepository {
         request.url,
         request.method,
         request.model == null ? null : request.model!.toJSONMap(),
+        request.queryParams,
       ));
     } catch (error) {
       if (error is DioError) {
@@ -220,6 +225,7 @@ abstract class AbstractRepository {
     String url,
     HttpMethod method,
     dynamic data,
+    Map<String, dynamic>? queryParams,
   ) async {
     String? token = await StorageHelper.getAccessToken();
 
@@ -228,6 +234,7 @@ abstract class AbstractRepository {
       data: data,
       method: method.key,
       headers: getHeaders(token),
+      queryParameters: queryParams,
     );
   }
 
