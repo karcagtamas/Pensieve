@@ -17,7 +17,7 @@ class MemoryDTO {
     id = json["id"];
     title = json["title"];
     category = MemoryCategoryDTO.fromJSON(json["category"]);
-    dateTime = json["dateTime"];
+    dateTime = DateTime.parse(json["dateTime"]);
     place = json["place"];
     musicLink = json["musicLink"];
     tags = json["tags"];

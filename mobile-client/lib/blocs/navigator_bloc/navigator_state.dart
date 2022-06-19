@@ -11,9 +11,13 @@ class InitialState extends NavState {}
 
 class NavigatedState extends NavState {
   final RouteKey routeKey;
+  final dynamic args;
 
-  const NavigatedState(this.routeKey);
+  const NavigatedState(
+    this.routeKey,
+    this.args,
+  );
 
   @override
-  List<Object?> get props => [routeKey];
+  List<Object?> get props => [routeKey, args];
 }

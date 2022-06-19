@@ -16,7 +16,7 @@ class MemoriesScreen extends StatefulWidget {
 
 class _MemoriesScreenState extends State<MemoriesScreen> {
   final searchController = TextEditingController();
-  final bool isCategory = false;
+  final bool isCategory = true;
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +49,7 @@ class _MemoriesScreenState extends State<MemoriesScreen> {
                         return _buildLoading(context);
                       }
 
-                      if (snapshot.data == null || snapshot.data!.isNotEmpty) {
+                      if (snapshot.data == null || snapshot.data!.isEmpty) {
                         return _buildNoData();
                       }
 
@@ -71,7 +71,7 @@ class _MemoriesScreenState extends State<MemoriesScreen> {
                         return _buildLoading(context);
                       }
 
-                      if (snapshot.data == null || snapshot.data!.isNotEmpty) {
+                      if (snapshot.data == null || snapshot.data!.isEmpty) {
                         return _buildNoData();
                       }
 

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pensieve/blocs/navigator_bloc/navigator_bloc.dart';
 import 'package:pensieve/components/memories/memory_viewer/memory_row_item.dart';
 import 'package:pensieve/dtos/memory_maker/memory_decade_wrapper.dto.dart';
 
@@ -12,6 +14,8 @@ class MemoryDecadeRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final navigator = BlocProvider.of<NavigatorBloc>(context);
+
     return Container(
       padding: const EdgeInsets.all(6),
       child: Column(
@@ -39,7 +43,14 @@ class MemoryDecadeRow extends StatelessWidget {
             child: Row(
               children: group.memories
                   .map(
-                    (e) => MemoryRowItem(memory: e),
+                    (e) => MemoryRowItem(
+                      memory: e,
+                      onTap: () => navigator.add(
+                        NavigateToMemoryEvent(
+                          e.id,
+                        ),
+                      ),
+                    ),
                   )
                   .toList(),
             ),

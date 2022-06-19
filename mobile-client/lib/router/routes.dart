@@ -8,6 +8,7 @@ import 'package:pensieve/screens/auth/register_screen.dart';
 import 'package:pensieve/screens/main/error/notfound_screen.dart';
 import 'package:pensieve/screens/main/landing_screen.dart';
 import 'package:pensieve/screens/main/main_screen.dart';
+import 'package:pensieve/screens/memories/memory_screen.dart';
 
 class Routes {
   Routes();
@@ -36,6 +37,12 @@ class Routes {
         builder: (ctx) => MainScreen(
           userRepository: RepositoryProvider.of<UserRepository>(ctx),
         ),
+      ),
+      AppRoute(
+        key: RouteKey.Memory,
+        name: MemoryScreen.routeName,
+        title: "Memory",
+        builder: (ctx) => const MemoryScreen(),
       ),
 
       // Others
@@ -134,4 +141,11 @@ class AppRoutePath {
   }
 }
 
-enum RouteKey { Landing, Main, Login, Register, NotFound }
+enum RouteKey {
+  Landing,
+  Main,
+  Login,
+  Register,
+  NotFound,
+  Memory,
+}

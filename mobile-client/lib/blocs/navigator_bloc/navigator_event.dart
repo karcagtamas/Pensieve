@@ -63,3 +63,17 @@ class NavigateToLandingEvent extends NavigatorEvent {
     return "NavigateToLandingEvent";
   }
 }
+
+class NavigateToMemoryEvent extends NavigatorEvent {
+  final int memory;
+
+  const NavigateToMemoryEvent(this.memory);
+
+  @override
+  List<Object?> get props => [memory];
+
+  @override
+  String toString() {
+    return "NavigateToMemoryEvent: {$memory}";
+  }
+}

@@ -24,19 +24,42 @@ class NavigatorBloc extends Bloc<NavigatorEvent, NavState> {
         (event, emit) => _simpleNavigate(RouteKey.NotFound, emit));
     on<NavigateToLandingEvent>(
         (event, emit) => _simpleNavigate(RouteKey.Landing, emit));
+    on<NavigateToMemoryEvent>(
+      (event, emit) => _simpleNavigate(
+        RouteKey.Memory,
+        emit,
+        push: false,
+        args: event.memory,
+      ),
+    );
   }
 
-  void _simpleNavigate(RouteKey routeKey, Emitter<NavState> emit) {
+  void _simpleNavigate(
+    RouteKey routeKey,
+    Emitter<NavState> emit, {
+    bool push = true,
+    dynamic args,
+  }) {
     try {
       final route = routes.findByKey(routeKey);
-      navigator.currentState?.pushReplacementNamed(route.name);
+      if (push) {
+        navigator.currentState?.pushReplacementNamed(
+          route.name,
+          arguments: args,
+        );
+      } else {
+        navigator.currentState?.pushNamed(
+          route.name,
+          arguments: args,
+        );
+      }
       print('Navigated to ${route.name}');
-      emit(NavigatedState(routeKey));
+      emit(NavigatedState(routeKey, args));
     } catch (error) {
       final route = routes.findByKey(RouteKey.NotFound);
       navigator.currentState?.pushReplacementNamed(route.name);
       print('Navigated to ${route.name}');
-      emit(const NavigatedState(RouteKey.NotFound));
+      emit(NavigatedState(RouteKey.NotFound, args));
     }
   }
 }

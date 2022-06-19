@@ -6,10 +6,12 @@ import 'package:pensieve/repositories/memory_maker/memory_repository.dart';
 
 class MemoryRowItem extends StatelessWidget {
   final MemoryListDTO memory;
+  final void Function() onTap;
 
   const MemoryRowItem({
     Key? key,
     required this.memory,
+    required this.onTap,
   }) : super(key: key);
 
   @override
@@ -17,7 +19,7 @@ class MemoryRowItem extends StatelessWidget {
     final memoryRepository = RepositoryProvider.of<MemoryRepository>(context);
 
     return GestureDetector(
-      onTap: () {},
+      onTap: onTap,
       child: Container(
         height: 100,
         width: 140,
