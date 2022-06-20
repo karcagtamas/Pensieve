@@ -1,32 +1,22 @@
 // ignore_for_file: constant_identifier_names
 
 import 'package:flutter/cupertino.dart';
-
-enum TabKey {
-  Memories,
-  Profile,
-  ProfileSettings,
-  Trophies,
-  Other,
-}
+import 'package:pensieve/helpers/screen.helper.dart';
 
 enum TabSide {
   Left,
   Right,
 }
 
-class TabScreen {
-  final String title;
-  final TabKey key;
+class TabScreen extends Screen {
   final IconData icon;
-  final Widget Function() builder;
   final TabSide side;
 
   const TabScreen({
-    required this.title,
-    required this.key,
+    required super.title,
+    required super.key,
+    required super.builder,
     required this.icon,
-    required this.builder,
     required this.side,
   });
 

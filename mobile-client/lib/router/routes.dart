@@ -31,13 +31,16 @@ class Routes {
 
       // Authenticated
       AppRoute.authenticated(
-        key: RouteKey.Main,
-        name: MainScreen.routeName,
-        title: 'Main',
-        builder: (ctx) => MainScreen(
-          userRepository: RepositoryProvider.of<UserRepository>(ctx),
-        ),
-      ),
+          key: RouteKey.Main,
+          name: MainScreen.routeName,
+          title: 'Main',
+          builder: (ctx) {
+            return MainScreen(
+              userRepository: RepositoryProvider.of<UserRepository>(ctx),
+              routeKey: ModalRoute.of(ctx)?.settings.arguments as RouteKey? ??
+                  RouteKey.Dashboard,
+            );
+          }),
       AppRoute(
         key: RouteKey.Memory,
         name: MemoryScreen.routeName,
@@ -143,9 +146,18 @@ class AppRoutePath {
 
 enum RouteKey {
   Landing,
-  Main,
+
+  NotFound,
+
   Login,
   Register,
-  NotFound,
+
+  Main,
+  Dashboard,
+  Profile,
+  ProfileSettings,
+  Memories,
+  MemoryMaker,
+  Trophies,
   Memory,
 }

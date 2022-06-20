@@ -15,7 +15,12 @@ class NavigatorBloc extends Bloc<NavigatorEvent, NavState> {
     required this.navigator,
   }) : super(InitialState()) {
     on<NavigateToMainEvent>(
-        (event, emit) => _simpleNavigate(RouteKey.Main, emit));
+      (event, emit) => _simpleNavigate(
+        RouteKey.Main,
+        emit,
+        args: event.route,
+      ),
+    );
     on<NavigateToLoginEvent>(
         (event, emit) => _simpleNavigate(RouteKey.Login, emit));
     on<NavigateToRegisterEvent>(

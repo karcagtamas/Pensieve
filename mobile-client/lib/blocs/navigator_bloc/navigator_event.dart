@@ -15,12 +15,16 @@ class InitialEvent extends NavigatorEvent {
 }
 
 class NavigateToMainEvent extends NavigatorEvent {
+  final RouteKey route;
+
+  const NavigateToMainEvent({this.route = RouteKey.Dashboard});
+
   @override
-  List<Object?> get props => [];
+  List<Object?> get props => [route];
 
   @override
   String toString() {
-    return "NavigateToMainEvent";
+    return "NavigateToMainEvent: {$route}";
   }
 }
 

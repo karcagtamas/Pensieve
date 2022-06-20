@@ -1,14 +1,10 @@
 // ignore_for_file: constant_identifier_names
 
 import 'package:flutter/material.dart';
-
-enum ScreenKey {
-  Dashboard,
-  MemoryMaker,
-}
+import 'package:pensieve/router/routes.dart';
 
 class Screen {
-  final ScreenKey key;
+  final RouteKey key;
   final String title;
   final Widget Function() builder;
 

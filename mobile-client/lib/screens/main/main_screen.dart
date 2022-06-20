@@ -6,6 +6,7 @@ import 'package:pensieve/helpers/tab.helper.dart';
 import 'package:pensieve/layouts/main_layout.dart';
 import 'package:pensieve/repositories/memory_maker/memory_repository.dart';
 import 'package:pensieve/repositories/user_repository.dart';
+import 'package:pensieve/router/routes.dart';
 import 'package:pensieve/screens/main/dashboard_screen.dart';
 import 'package:pensieve/screens/memories/memories_screen.dart';
 import 'package:pensieve/screens/memories/memory_maker_screen.dart';
@@ -16,11 +17,14 @@ import 'package:pensieve/screens/trophies/trophies_screen.dart';
 class MainScreen extends StatefulWidget {
   static const String routeName = "/main";
 
+  final RouteKey routeKey;
+
   final UserRepository userRepository;
 
   const MainScreen({
     Key? key,
     required this.userRepository,
+    required this.routeKey,
   }) : super(key: key);
 
   @override
@@ -28,58 +32,26 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> {
-  TabKey currentTab = TabKey.Other;
-  final Screen dashboard = Screen(
-    title: 'Dashboard',
-    key: ScreenKey.Dashboard,
-    builder: () => const DashboardScreen(),
-  );
-  final Screen memoryMaker = Screen(
-    title: 'Memory Maker',
-    key: ScreenKey.MemoryMaker,
-    builder: () => BlocProvider<MemoryMakerBloc>(
-      create: (ctx) => MemoryMakerBloc(
-        memoryRepository: RepositoryProvider.of<MemoryRepository>(ctx),
-      ),
-      child: const MemoryMakerScreen(),
-    ),
-  );
-  final List<TabScreen> tabScreens = [
-    TabScreen(
-      title: 'Profile',
-      key: TabKey.Profile,
-      icon: Icons.person,
-      builder: () => const ProfileScreen(),
-      side: TabSide.Left,
-    ),
-    TabScreen(
-      title: 'Memories',
-      key: TabKey.Memories,
-      icon: Icons.dashboard,
-      builder: () => const MemoriesScreen(),
-      side: TabSide.Left,
-    ),
-    TabScreen(
-      title: 'Settings',
-      key: TabKey.ProfileSettings,
-      icon: Icons.settings,
-      builder: () => const ProfileSettingsScreen(),
-      side: TabSide.Right,
-    ),
-    TabScreen(
-      title: 'Trophies',
-      key: TabKey.Trophies,
-      icon: Icons.flag,
-      builder: () => const TrophiesScreen(),
-      side: TabSide.Right,
-    ),
-  ];
+  RouteKey currentTab = RouteKey.Dashboard;
+  bool initialValueSet = false;
 
   final PageStorageBucket bucket = PageStorageBucket();
   Widget currentScreen = const DashboardScreen();
 
   @override
   Widget build(BuildContext context) {
+    // RouteKey key = ModalRoute.of(context)?.settings.arguments as RouteKey;
+
+    if (!initialValueSet) {
+      setState(() {
+        currentTab = widget.routeKey;
+        currentScreen = screens
+            .firstWhere((element) => element.key == currentTab)
+            .builder();
+        initialValueSet = true;
+      });
+    }
+
     return MainLayout(
       userRepository: widget.userRepository,
       floatingActionButton: FloatingActionButton(
@@ -87,15 +59,19 @@ class _MainScreenState extends State<MainScreen> {
         child: const Icon(Icons.add),
         onPressed: () {
           setState(() {
-            currentScreen = memoryMaker.builder();
-            currentTab = TabKey.Other;
+            currentScreen = screens
+                .firstWhere((element) => element.key == RouteKey.MemoryMaker)
+                .builder();
+            currentTab = RouteKey.MemoryMaker;
           });
         },
       ),
       onIconTap: () {
         setState(() {
-          currentScreen = dashboard.builder();
-          currentTab = TabKey.Other;
+          currentScreen = screens
+              .firstWhere((element) => element.key == RouteKey.Dashboard)
+              .builder();
+          currentTab = RouteKey.Dashboard;
         });
       },
       bottomNavigationBar: BottomAppBar(
@@ -109,14 +85,20 @@ class _MainScreenState extends State<MainScreen> {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: _buildNavigatorButtons(
-                  tabScreens.where((e) => e.side == TabSide.Left).toList(),
+                  screens
+                      .whereType<TabScreen>()
+                      .where((e) => e.side == TabSide.Left)
+                      .toList(),
                   context,
                 ),
               ),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: _buildNavigatorButtons(
-                  tabScreens.where((e) => e.side == TabSide.Right).toList(),
+                  screens
+                      .whereType<TabScreen>()
+                      .where((e) => e.side == TabSide.Right)
+                      .toList(),
                   context,
                 ),
               ),
@@ -166,4 +148,50 @@ class _MainScreenState extends State<MainScreen> {
       ),
     ];
   }
+
+  static List<Screen> screens = [
+    Screen(
+      title: 'Dashboard',
+      key: RouteKey.Dashboard,
+      builder: () => const DashboardScreen(),
+    ),
+    Screen(
+      title: 'Memory Maker',
+      key: RouteKey.MemoryMaker,
+      builder: () => BlocProvider<MemoryMakerBloc>(
+        create: (ctx) => MemoryMakerBloc(
+          memoryRepository: RepositoryProvider.of<MemoryRepository>(ctx),
+        ),
+        child: const MemoryMakerScreen(),
+      ),
+    ),
+    TabScreen(
+      title: 'Profile',
+      key: RouteKey.Profile,
+      icon: Icons.person,
+      builder: () => const ProfileScreen(),
+      side: TabSide.Left,
+    ),
+    TabScreen(
+      title: 'Memories',
+      key: RouteKey.Memories,
+      icon: Icons.dashboard,
+      builder: () => const MemoriesScreen(),
+      side: TabSide.Left,
+    ),
+    TabScreen(
+      title: 'Settings',
+      key: RouteKey.ProfileSettings,
+      icon: Icons.settings,
+      builder: () => const ProfileSettingsScreen(),
+      side: TabSide.Right,
+    ),
+    TabScreen(
+      title: 'Trophies',
+      key: RouteKey.Trophies,
+      icon: Icons.flag,
+      builder: () => const TrophiesScreen(),
+      side: TabSide.Right,
+    ),
+  ];
 }
