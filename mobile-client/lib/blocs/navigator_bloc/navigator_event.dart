@@ -81,3 +81,13 @@ class NavigateToMemoryEvent extends NavigatorEvent {
     return "NavigateToMemoryEvent: {$memory}";
   }
 }
+
+class NavigatorPop extends NavigatorEvent {
+  @override
+  List<Object?> get props => [];
+
+  @override
+  String toString() {
+    return "NavigatorPop";
+  }
+}

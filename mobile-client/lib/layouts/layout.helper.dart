@@ -3,6 +3,7 @@ import 'package:eva_icons_flutter/eva_icons_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pensieve/blocs/auth/auth_bloc/auth_bloc.dart';
+import 'package:pensieve/blocs/navigator_bloc/navigator_bloc.dart';
 
 class LayoutHelper {
   static PreferredSizeWidget buildAppBar(
@@ -14,8 +15,7 @@ class LayoutHelper {
       leading: enablePop
           ? IconButton(
               onPressed: () {
-                // TODO: Move to navigator-bloc - state management
-                Navigator.of(ctx).pop();
+                BlocProvider.of<NavigatorBloc>(ctx).add(NavigatorPop());
               },
               icon: const Icon(
                 Icons.arrow_back,

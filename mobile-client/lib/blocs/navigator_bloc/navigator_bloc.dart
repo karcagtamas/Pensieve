@@ -37,6 +37,33 @@ class NavigatorBloc extends Bloc<NavigatorEvent, NavState> {
         args: event.memory,
       ),
     );
+
+    on<NavigatorPop>(
+      (event, emit) {
+        // Splice prevs array
+        List<RouteKey> prevs = [];
+        RouteKey? last;
+
+        if (state is NavigatedState) {
+          final navState = state as NavigatedState;
+          prevs = [...navState.prevs.take(navState.prevs.length - 1)];
+          last = navState.prevs.last;
+        }
+
+        navigator.currentState?.pop();
+
+        // Refresh Navigated state
+        if (last != null) {
+          emit(
+            NavigatedState(
+              last,
+              null,
+              prevs: prevs,
+            ),
+          );
+        }
+      },
+    );
   }
 
   void _simpleNavigate(
@@ -58,8 +85,22 @@ class NavigatorBloc extends Bloc<NavigatorEvent, NavState> {
           arguments: args,
         );
       }
+
+      List<RouteKey> prevs = [];
+
+      if (!push) {
+        if (state is NavigatedState) {
+          final navState = state as NavigatedState;
+          prevs = [...navState.prevs, navState.routeKey];
+        }
+      }
+
       print('Navigated to ${route.name}');
-      emit(NavigatedState(routeKey, args));
+      emit(NavigatedState(
+        routeKey,
+        args,
+        prevs: prevs,
+      ));
     } catch (error) {
       final route = routes.findByKey(RouteKey.NotFound);
       navigator.currentState?.pushReplacementNamed(route.name);
