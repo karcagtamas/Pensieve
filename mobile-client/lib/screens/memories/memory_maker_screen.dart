@@ -10,10 +10,13 @@ import 'package:pensieve/components/common/basic_checkbox.dart';
 import 'package:pensieve/components/common/basic_input.dart';
 import 'package:pensieve/components/common/basic_select.dart';
 import 'package:pensieve/components/memories/memory_quick_image.dart';
+import 'package:pensieve/dtos/memory_maker/file_type.dto.dart';
 import 'package:pensieve/dtos/memory_maker/memory_category.dto.dart';
+import 'package:pensieve/helpers/mime.helper.dart';
 import 'package:pensieve/helpers/snackbar.helper.dart';
 import 'package:pensieve/models/memory_maker/file.model.dart';
 import 'package:pensieve/models/memory_maker/memory.model.dart';
+import 'package:pensieve/repositories/memory_maker/file_type_repository.dart';
 import 'package:pensieve/repositories/memory_maker/memory_category_repository.dart';
 
 class MemoryMakerScreen extends StatefulWidget {
@@ -27,6 +30,7 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
   PlatformFile? _file;
   int? _category;
   bool _saveToFilm = false;
+  FileTypeDTO? _fileType;
   final _titleController = TextEditingController();
   final _descriptionController = TextEditingController();
 
@@ -61,7 +65,7 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               MemoryQuickImage(
-                onTap: () => _addImage(context),
+                onTap: () => _openAddImage(context),
                 imagePath: _file?.path,
               ),
               const SizedBox(
@@ -171,6 +175,7 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
     final PlatformFile f = _file as PlatformFile;
 
     final File file = File(f.path as String);
+    final FileTypeDTO type = _fileType as FileTypeDTO;
 
     file.readAsBytes().then((value) {
       final model = MemoryModel(
@@ -183,13 +188,14 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
             extension: f.extension as String,
             mimeType: lookupMimeType(f.path as String) as String,
             size: f.size,
-            typeId: 1, // TODO: DYNAMIC TYPE
+            typeId: type.id,
             content: value,
           ),
         ],
         dateTime: DateTime.now(),
         saveToFilm: _saveToFilm,
       );
+
       BlocProvider.of<MemoryMakerBloc>(ctx)
           .add(MemoryMakerSaveButtonPressed(model));
     }).onError((error, stackTrace) {
@@ -200,10 +206,56 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
     });
   }
 
-  void _addImage(BuildContext ctx) {
+  void _openAddImage(BuildContext ctx) async {
+    showModalBottomSheet<FileTypeDTO>(
+      context: ctx,
+      builder: (ctx) {
+        final fileTypeRepository =
+            RepositoryProvider.of<FileTypeRepository>(ctx);
+
+        return FutureBuilder<List<FileTypeDTO>>(
+          future: fileTypeRepository.getAllType(),
+          builder: (ctx, snapshot) {
+            final list = snapshot.data ?? List.empty();
+            return Padding(
+              padding: const EdgeInsets.all(4.0),
+              child: Wrap(
+                children: [
+                  ...list.map((e) {
+                    return ListTile(
+                      title: Text(
+                        e.title,
+                        style: TextStyle(
+                          color: Theme.of(context).primaryColor,
+                        ),
+                      ),
+                      onTap: () {
+                        Navigator.of(ctx).pop(e);
+                      },
+                    );
+                  }),
+                ],
+              ),
+            );
+          },
+        );
+      },
+      isDismissible: false,
+    ).then((value) {
+      if (value != null) {
+        _addImage(ctx, value);
+      }
+    });
+  }
+
+  void _addImage(
+    BuildContext ctx,
+    FileTypeDTO dto,
+  ) {
     FilePicker.platform
         .pickFiles(
-      type: FileType.image,
+      type: FileType.custom,
+      allowedExtensions: MimeHelper.getExtensions(dto),
     )
         .then((res) {
       if (res != null) {
@@ -218,6 +270,7 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
         }
 
         setState(() {
+          _fileType = dto;
           _file = f;
         });
       }
