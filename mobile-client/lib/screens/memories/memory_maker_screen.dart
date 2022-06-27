@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -27,12 +27,11 @@ class MemoryMakerScreen extends StatefulWidget {
 }
 
 class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
-  PlatformFile? _file;
   int? _category;
   bool _saveToFilm = false;
-  FileTypeDTO? _fileType;
   final _titleController = TextEditingController();
   final _descriptionController = TextEditingController();
+  List<AddedFile> _files = [];
 
   @override
   Widget build(BuildContext context) {
@@ -64,9 +63,24 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              MemoryQuickImage(
-                onTap: () => _openAddImage(context),
-                imagePath: _file?.path,
+              GridView.count(
+                shrinkWrap: true,
+                crossAxisCount: 3,
+                primary: false,
+                padding: const EdgeInsets.all(8),
+                crossAxisSpacing: 8,
+                mainAxisSpacing: 8,
+                children: [
+                  ..._files.map(
+                    (x) => MemoryQuickImage(
+                      onTap: () => _openAddImage(context),
+                      imagePath: x.file.path,
+                    ),
+                  ),
+                  MemoryQuickImage(
+                    onTap: () => _openAddImage(context),
+                  ),
+                ],
               ),
               const SizedBox(
                 height: 20,
@@ -148,7 +162,7 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
   }
 
   void _savedButtonPressed(BuildContext ctx) async {
-    if (_file == null) {
+    if (_files.isEmpty) {
       SnackbarHelper.showError(
         context,
         'You need to add at least one file.',
@@ -172,38 +186,26 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
       return;
     }
 
-    final PlatformFile f = _file as PlatformFile;
+    final model = MemoryModel(
+      title: _titleController.text,
+      categoryId: _category as int,
+      description: _descriptionController.text,
+      files: _files
+          .map((x) => FileModel(
+                name: x.file.name,
+                extension: x.file.extension as String,
+                mimeType: lookupMimeType(x.file.path as String) as String,
+                size: x.file.size,
+                typeId: x.fileType.id,
+                content: x.file.bytes as Uint8List,
+              ))
+          .toList(),
+      dateTime: DateTime.now(),
+      saveToFilm: _saveToFilm,
+    );
 
-    final File file = File(f.path as String);
-    final FileTypeDTO type = _fileType as FileTypeDTO;
-
-    file.readAsBytes().then((value) {
-      final model = MemoryModel(
-        title: _titleController.text,
-        categoryId: _category as int,
-        description: _descriptionController.text,
-        files: [
-          FileModel(
-            name: f.name,
-            extension: f.extension as String,
-            mimeType: lookupMimeType(f.path as String) as String,
-            size: f.size,
-            typeId: type.id,
-            content: value,
-          ),
-        ],
-        dateTime: DateTime.now(),
-        saveToFilm: _saveToFilm,
-      );
-
-      BlocProvider.of<MemoryMakerBloc>(ctx)
-          .add(MemoryMakerSaveButtonPressed(model));
-    }).onError((error, stackTrace) {
-      SnackbarHelper.showError(
-        context,
-        'Error during file reading.',
-      );
-    });
+    BlocProvider.of<MemoryMakerBloc>(ctx)
+        .add(MemoryMakerSaveButtonPressed(model));
   }
 
   void _openAddImage(BuildContext ctx) async {
@@ -256,6 +258,7 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
         .pickFiles(
       type: FileType.custom,
       allowedExtensions: MimeHelper.getExtensions(dto),
+      withData: true,
     )
         .then((res) {
       if (res != null) {
@@ -270,8 +273,7 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
         }
 
         setState(() {
-          _fileType = dto;
-          _file = f;
+          _files = [..._files, AddedFile(file: f, fileType: dto)];
         });
       }
     }).onError((error, stackTrace) {
@@ -288,7 +290,7 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
 
   void _clear() {
     setState(() {
-      _file = null;
+      _files = [];
       _category = null;
       _saveToFilm = false;
       _titleController.clear();
@@ -333,4 +335,11 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
       ],
     );
   }
+}
+
+class AddedFile {
+  final PlatformFile file;
+  final FileTypeDTO fileType;
+
+  const AddedFile({required this.file, required this.fileType});
 }

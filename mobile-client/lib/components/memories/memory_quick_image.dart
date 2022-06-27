@@ -17,8 +17,8 @@ class MemoryQuickImage extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: 180,
-        height: 180,
+        width: 60,
+        height: 60,
         decoration: BoxDecoration(
           color: Colors.blue.shade50,
           borderRadius: BorderRadius.circular(
@@ -26,8 +26,9 @@ class MemoryQuickImage extends StatelessWidget {
           ),
         ),
         child: imagePath == null
-            ? const Center(
-                child: Text('Tap to add a memory'),
+            ? const Icon(
+                Icons.add,
+                size: 40,
               )
             : ClipRRect(
                 borderRadius: BorderRadius.circular(
