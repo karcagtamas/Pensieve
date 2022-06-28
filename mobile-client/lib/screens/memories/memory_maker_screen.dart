@@ -189,7 +189,9 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
     final model = MemoryModel(
       title: _titleController.text,
       categoryId: _category as int,
-      description: _descriptionController.text,
+      description: _descriptionController.text.trim().isEmpty
+          ? null
+          : _descriptionController.text.trim(),
       files: _files
           .map((x) => FileModel(
                 name: x.file.name,

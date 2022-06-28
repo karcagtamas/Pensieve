@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pensieve/components/memories/memory_data_image.dart';
 import 'package:pensieve/dtos/memory_maker/memory.dto.dart';
 import 'package:pensieve/layouts/layout.helper.dart';
 import 'package:pensieve/repositories/memory_maker/memory_repository.dart';
@@ -19,14 +20,114 @@ class MemoryScreen extends StatelessWidget {
         context,
         enablePop: true,
       ),
-      body: FutureBuilder<MemoryDTO?>(
-        future: memoryRepository.getMemory(id),
-        builder: (context, snapshot) {
-          return Center(
-            child: Text(snapshot.data?.title ?? ''),
-          );
-        },
+      body: SingleChildScrollView(
+        child: FutureBuilder<MemoryDTO?>(
+          future: memoryRepository.getMemory(id),
+          builder: (context, snapshot) {
+            return Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.only(
+                          left: 8,
+                        ),
+                        child: Text(
+                          snapshot.data?.title ?? '',
+                          textAlign: TextAlign.left,
+                          style: TextStyle(
+                            color: Theme.of(context).primaryColor,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 20,
+                          ),
+                        ),
+                      ),
+                      IconButton(
+                        onPressed: () {},
+                        icon: Icon(
+                          Icons.remove_red_eye,
+                          color: Theme.of(context).primaryColor,
+                        ),
+                        padding: const EdgeInsets.all(4),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 20,
+                  ),
+                  getDataBoxWidget(
+                    context,
+                    'Description',
+                    snapshot.data?.description,
+                  ),
+                  getDataBoxWidget(
+                    context,
+                    'Creation',
+                    snapshot.data?.dateTime?.toString(),
+                  ),
+                  getDataBoxWidget(
+                    context,
+                    'Category',
+                    snapshot.data?.category.name,
+                  ),
+                  Container(
+                    child: getTitleWidget(context, 'Files'),
+                  ),
+                  ...(snapshot.data?.files ?? []).map(
+                    (x) => Container(
+                      margin: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 16,
+                      ),
+                      child: MemoryDataImage(
+                        file: x,
+                        width: double.infinity,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
       ),
+    );
+  }
+
+  Widget getDataBoxWidget(BuildContext ctx, String title, String? value) {
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          getTitleWidget(ctx, title),
+          const SizedBox(
+            height: 4,
+          ),
+          Container(
+            padding: const EdgeInsets.only(left: 12),
+            child: Text(value ?? 'N/A'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget getTitleWidget(BuildContext ctx, String title) {
+    return Text(
+      '$title:',
+      style: TextStyle(
+        fontSize: 16,
+        fontWeight: FontWeight.bold,
+        color: Theme.of(ctx).primaryColor,
+      ),
+      textAlign: TextAlign.left,
     );
   }
 }
