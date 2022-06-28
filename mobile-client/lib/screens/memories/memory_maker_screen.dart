@@ -260,22 +260,31 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
         .pickFiles(
       type: FileType.custom,
       allowedExtensions: MimeHelper.getExtensions(dto),
+      allowMultiple: true,
       withData: true,
     )
         .then((res) {
       if (res != null) {
-        final f = res.files.first;
+        final files = res.files
+            .where(
+                (element) => element.extension != null && element.path != null)
+            .map(
+              (e) => AddedFile(
+                file: e,
+                fileType: dto,
+              ),
+            );
 
-        if (f.extension == null || f.path == null) {
+        if (files.length != res.files.length) {
           SnackbarHelper.showError(
             ctx,
-            'Invalid file.',
+            'Some file cannot be added.',
           );
           return;
         }
 
         setState(() {
-          _files = [..._files, AddedFile(file: f, fileType: dto)];
+          _files = [..._files, ...files];
         });
       }
     }).onError((error, stackTrace) {
@@ -284,6 +293,11 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
           SnackbarHelper.showError(
             ctx,
             'External read denied.',
+          );
+        } else {
+          SnackbarHelper.showError(
+            ctx,
+            'Error during file reading.',
           );
         }
       }

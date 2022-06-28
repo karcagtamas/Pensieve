@@ -5,7 +5,7 @@ class MemoryDTO {
   late int id;
   late String title;
   late MemoryCategoryDTO category;
-  late DateTime? dateTime;
+  late DateTime dateTime;
   late String? place;
   late String? musicLink;
   late String? tags;

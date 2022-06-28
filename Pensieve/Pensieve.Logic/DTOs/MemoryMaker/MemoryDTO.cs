@@ -5,7 +5,7 @@ public class MemoryDTO
     public long Id { get; set; }
     public string Title { get; set; } = default!;
     public MemoryCategoryDTO Category { get; set; } = default!;
-    public DateTime? DateTime { get; set; }
+    public DateTime DateTime { get; set; }
     public string? Place { get; set; }
     public string? MusicLink { get; set; }
     public string? Tags { get; set; }

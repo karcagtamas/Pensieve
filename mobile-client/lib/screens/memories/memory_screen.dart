@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
 import 'package:pensieve/components/memories/memory_data_image.dart';
 import 'package:pensieve/dtos/memory_maker/memory.dto.dart';
 import 'package:pensieve/layouts/layout.helper.dart';
@@ -68,7 +69,10 @@ class MemoryScreen extends StatelessWidget {
                   getDataBoxWidget(
                     context,
                     'Creation',
-                    snapshot.data?.dateTime?.toString(),
+                    snapshot.data == null
+                        ? null
+                        : DateFormat("yyyy-MM-dd hh:mm:ss")
+                            .format(snapshot.data!.dateTime),
                   ),
                   getDataBoxWidget(
                     context,
