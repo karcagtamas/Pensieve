@@ -1,7 +1,9 @@
 ﻿using AutoMapper;
+using KarcagS.Common.Helpers;
 using KarcagS.Common.Tools.HttpInterceptor;
 using KarcagS.Common.Tools.Repository;
 using KarcagS.Common.Tools.Services;
+using KarcagS.Shared.Helpers;
 using Pensieve.DataAccess;
 using Pensieve.DataAccess.Entities;
 using Pensieve.DataAccess.Entities.MemoryMaker;
@@ -42,12 +44,7 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
 
     public List<MemoryCategoryWrapperDTO> GetCategoryList(string? queryText)
     {
-        var user = Utils.GetCurrentUserId();
-
-        if (user is null)
-        {
-            throw new ServerException("User not found");
-        }
+        var user = ObjectHelper.OrElseThrow(Utils.GetCurrentUserId(), () => new ServerException("User not found"));
 
         var list = GetList(x => x.OwnerId == user && (queryText == null || x.Title.Contains(queryText))).ToList();
 
@@ -75,24 +72,13 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
 
     private void CreateFiles(long id, List<FileModel> files, FileModel? narration)
     {
-        var user = Utils.GetCurrentUserId();
+        var user = ObjectHelper.OrElseThrow(Utils.GetCurrentUserId(), () => new ServerException("User not found"));
 
-        if (user == null)
-        {
-            throw new ServerException("User not found");
-        }
-
-        if (files.Count == 0)
-        {
-            throw new ServerException("At least one file is required");
-        }
+        ExceptionHelper.Check(ObjectHelper.IsNotEmpty(files), "At least one file is required");
 
         var types = fileTypeService.GetAll();
 
-        if (files.Any(f => !types.First(x => x.Id == f.TypeId).Extensions.Select(x => x.MimeType).Contains(f.MimeType)))
-        {
-            throw new ServerException("Wrong file type");
-        }
+        ExceptionHelper.Throw(files.Any(f => !types.First(x => x.Id == f.TypeId).Extensions.Select(x => x.MimeType).Contains(f.MimeType)), "Wrong file type");
 
         for (int i = 0; i < files.Count; i++)
         {
@@ -100,10 +86,7 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
             CreateFile(file, id, user, i == 0);
         }
 
-        if (narration is not null)
-        {
-            CreateFile(narration, id, user, false, true);
-        }
+        ObjectHelper.WhenNotNull(narration, (n) => CreateFile(n, id, user, false, true));
     }
 
     private void CreateFile(FileModel file, long memoryId, string userId, bool isMain = false, bool isNarration = false)
@@ -112,18 +95,14 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
 
         var content = new FileContent
         {
-            Id = Guid.NewGuid().ToString(),
             TypeId = file.TypeId,
-            CreatorId = userId,
-            Creation = DateTime.Now,
             FileStoreId = objId,
         };
-        Context.Set<FileContent>().Add(content);
-
+        var contentId = Persistence.Create<string, FileContent>(content);
 
         var mapping = new MemoryFile
         {
-            File = content,
+            FileId = contentId,
             MemoryId = memoryId,
             IsNarration = isNarration,
             IsMain = isMain
@@ -144,51 +123,26 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
 
     public FileDTO GetFile(long id, string contentId)
     {
-        var content = Context.Set<MemoryFile>().Find(id, contentId);
+        var content = ObjectHelper.OrElseThrow(Context.Set<MemoryFile>().Find(id, contentId), () => new ServerException("Memory file not found"));
         var file = Mapper.Map<FileHeaderDTO>(content);
 
-        if (content is null)
-        {
-            throw new ServerException("Memory file not found.");
-        }
-
-        var mongoFile = fileService.GetById(file.FileStoreId);
-
-        if (mongoFile is null)
-        {
-            throw new ServerException("File not found.");
-        }
+        var mongoFile = ObjectHelper.OrElseThrow(fileService.GetById(file.FileStoreId), () => new ServerException("File not found"));
 
         return new FileDTO(mongoFile, file);
     }
 
     public FileDTO GetFile(string id)
     {
-        var header = Context.Set<MemoryFile>().FirstOrDefault(x => x.File.FileStoreId == id);
+        var header = ObjectHelper.OrElseThrow(Context.Set<MemoryFile>().FirstOrDefault(x => x.File.FileStoreId == id), () => new ServerException("File not found"));
 
-        if (header is null)
-        {
-            throw new ServerException("File not found.");
-        }
-
-        var mongoFile = fileService.GetById(id);
-
-        if (mongoFile is null)
-        {
-            throw new ServerException("File content not found.");
-        }
+        var mongoFile = ObjectHelper.OrElseThrow(fileService.GetById(id), () => new ServerException("File not found"));
 
         return new FileDTO(mongoFile, Mapper.Map<FileHeaderDTO>(header));
     }
 
     public List<MemoryDecadeWrapperDTO> GetDecadeList(string? queryText)
     {
-        var user = Utils.GetCurrentUser<User>();
-
-        if (user is null)
-        {
-            throw new ServerException("User not found.");
-        }
+        var user = ObjectHelper.OrElseThrow(Utils.GetCurrentUser<User>(), () => new ServerException("User not found"));
 
         var startYear = user.BirthDay.Year;
         var endYear = DateTime.Now.Year;
@@ -233,17 +187,19 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
             .ToList();
     }
 
-    public override void Delete(Memory entity, bool doPersist = true)
+    public override void DeleteById(long id, bool doPersist = true)
     {
+        var entity = ObjectHelper.OrElseThrow(Get(id), () => new ServerException("Memory not found"));
         var files = entity.Files
             .Select(x => x.File)
             .ToList();
+        Context.Set<MemoryFile>().RemoveRange(entity.Files);
 
         base.Delete(entity, doPersist);
 
         fileService.DeleteByIds(files.Select(x => x.FileStoreId).ToArray());
 
-        files.ForEach(x => Context.Set<FileContent>().RemoveRange(files));
+        Context.Set<FileContent>().RemoveRange(files);
         Context.SaveChanges();
     }
 }

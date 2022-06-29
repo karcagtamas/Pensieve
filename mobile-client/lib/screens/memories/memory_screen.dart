@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:pensieve/blocs/navigator_bloc/navigator_bloc.dart';
 import 'package:pensieve/components/memories/memory_data_image.dart';
 import 'package:pensieve/dtos/memory_maker/memory.dto.dart';
+import 'package:pensieve/helpers/confirm.helper.dart';
 import 'package:pensieve/helpers/snackbar.helper.dart';
 import 'package:pensieve/layouts/layout.helper.dart';
 import 'package:pensieve/repositories/memory_maker/memory_repository.dart';
@@ -119,30 +120,37 @@ class _MemoryScreenState extends State<MemoryScreen> {
                     children: [
                       ElevatedButton(
                         onPressed: () {
-                          setState(() {
-                            deleteInProgress = true;
-                          });
-                          memoryRepository.deleteMemory(id).then((value) {
-                            final navigator =
-                                BlocProvider.of<NavigatorBloc>(context);
-                            SnackbarHelper.showSuccess(
-                              context,
-                              "Memory successfully deleted",
-                            );
-                            navigator.add(
-                              const NavigateToMainEvent(
-                                route: RouteKey.Memories,
-                              ),
-                            );
-                          }).catchError((_) {
-                            SnackbarHelper.showError(
-                              context,
-                              "Error during memory deleting",
-                            );
+                          ConfirmHelper.showConfirm(
+                            context,
+                            "Are you sure want to remove this Memory?",
+                          ).then((value) {
+                            if (value != null && value == true) {
+                              setState(() {
+                                deleteInProgress = true;
+                              });
+                              memoryRepository.deleteMemory(id).then((value) {
+                                final navigator =
+                                    BlocProvider.of<NavigatorBloc>(context);
+                                SnackbarHelper.showSuccess(
+                                  context,
+                                  "Memory successfully deleted",
+                                );
+                                navigator.add(
+                                  const NavigateToMainEvent(
+                                    route: RouteKey.Memories,
+                                  ),
+                                );
+                              }).catchError((_) {
+                                SnackbarHelper.showError(
+                                  context,
+                                  "Error during memory deleting",
+                                );
 
-                            setState(() {
-                              deleteInProgress = false;
-                            });
+                                setState(() {
+                                  deleteInProgress = false;
+                                });
+                              });
+                            }
                           });
                         },
                         style: ButtonStyle(

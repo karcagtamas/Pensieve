@@ -313,44 +313,6 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
       _descriptionController.clear();
     });
   }
-
-  Widget _getEditor(
-    BuildContext ctx,
-    IconData icon,
-    String text,
-  ) {
-    return Row(
-      children: [
-        Container(
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: Colors.blue.shade50,
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Icon(
-            icon,
-            color: Theme.of(ctx).primaryColor,
-          ),
-        ),
-        const SizedBox(
-          width: 10,
-        ),
-        Expanded(
-          child: Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: Colors.blue.shade50,
-              borderRadius: BorderRadius.circular(60),
-            ),
-            child: Text(
-              text,
-              textAlign: TextAlign.center,
-            ),
-          ),
-        )
-      ],
-    );
-  }
 }
 
 class AddedFile {
