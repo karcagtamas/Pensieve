@@ -50,6 +50,10 @@ class MemoryRepository extends AbstractRepository {
     return get("$segment/Mongo/File/$id", FileDTO.fromJSON);
   }
 
+  Future<void> deleteMemory(int id) {
+    return delete(segment, id);
+  }
+
   String getFileContentUrl(String id) {
     return "$baseApiHref/$segment/Mongo/File/$id/Content";
   }

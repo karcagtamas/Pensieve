@@ -1,4 +1,6 @@
 ﻿using AutoMapper;
+using MongoDB.Bson;
+using MongoDB.Driver;
 using Pensieve.Logic.Common;
 using Pensieve.Logic.Common.Interfaces;
 using Pensieve.Logic.Models.MemoryMaker;
@@ -25,5 +27,10 @@ public class FileService : MongoCollectionService<FileDataAccess.Entities.File>,
     public List<FileDataAccess.Entities.File> GetByIds(List<string> ids)
     {
         return GetList(x => ids.Contains(x.Id));
+    }
+
+    public void DeleteByIds(params string[] ids)
+    {
+        Collection.DeleteMany(Builders<FileDataAccess.Entities.File>.Filter.In(x => x.Id, ids.ToList()));
     }
 }

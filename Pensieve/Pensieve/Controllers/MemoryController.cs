@@ -66,4 +66,10 @@ public class MemoryController
         var file = memoryService.GetFile(id);
         return new FileContentResult(file.Content, file.MimeType);
     }
+
+    [HttpDelete("{id}")]
+    public void Delete(int id)
+    {
+        memoryService.DeleteById(id);
+    }
 }

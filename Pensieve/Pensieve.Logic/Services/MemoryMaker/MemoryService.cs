@@ -232,4 +232,18 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
             .OrderByDescending(x => x.Decade.Number)
             .ToList();
     }
+
+    public override void Delete(Memory entity, bool doPersist = true)
+    {
+        var files = entity.Files
+            .Select(x => x.File)
+            .ToList();
+
+        base.Delete(entity, doPersist);
+
+        fileService.DeleteByIds(files.Select(x => x.FileStoreId).ToArray());
+
+        files.ForEach(x => Context.Set<FileContent>().RemoveRange(files));
+        Context.SaveChanges();
+    }
 }

@@ -8,4 +8,5 @@ public interface IFileService : IMongoCollectionService<FileDataAccess.Entities.
     FileDataAccess.Entities.File? GetById(string id);
     string StoreFile(FileModel model);
     List<FileDataAccess.Entities.File> GetByIds(List<string> ids);
+    void DeleteByIds(params string[] ids);
 }

@@ -1,15 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:pensieve/blocs/navigator_bloc/navigator_bloc.dart';
 import 'package:pensieve/components/memories/memory_data_image.dart';
 import 'package:pensieve/dtos/memory_maker/memory.dto.dart';
+import 'package:pensieve/helpers/snackbar.helper.dart';
 import 'package:pensieve/layouts/layout.helper.dart';
 import 'package:pensieve/repositories/memory_maker/memory_repository.dart';
+import 'package:pensieve/router/routes.dart';
 
-class MemoryScreen extends StatelessWidget {
+class MemoryScreen extends StatefulWidget {
   static const String routeName = "/memory";
 
   const MemoryScreen({Key? key}) : super(key: key);
+
+  @override
+  State<MemoryScreen> createState() => _MemoryScreenState();
+}
+
+class _MemoryScreenState extends State<MemoryScreen> {
+  bool deleteInProgress = false;
 
   @override
   Widget build(BuildContext context) {
@@ -93,6 +103,63 @@ class MemoryScreen extends StatelessWidget {
                         width: double.infinity,
                       ),
                     ),
+                  ),
+                  const SizedBox(
+                    height: 20,
+                  ),
+                  Divider(
+                    color: Theme.of(context).errorColor,
+                    thickness: 2,
+                  ),
+                  const SizedBox(
+                    height: 20,
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      ElevatedButton(
+                        onPressed: () {
+                          setState(() {
+                            deleteInProgress = true;
+                          });
+                          memoryRepository.deleteMemory(id).then((value) {
+                            final navigator =
+                                BlocProvider.of<NavigatorBloc>(context);
+                            SnackbarHelper.showSuccess(
+                              context,
+                              "Memory successfully deleted",
+                            );
+                            navigator.add(
+                              const NavigateToMainEvent(
+                                route: RouteKey.Memories,
+                              ),
+                            );
+                          }).catchError((_) {
+                            SnackbarHelper.showError(
+                              context,
+                              "Error during memory deleting",
+                            );
+
+                            setState(() {
+                              deleteInProgress = false;
+                            });
+                          });
+                        },
+                        style: ButtonStyle(
+                          backgroundColor: MaterialStateProperty.all(
+                            Theme.of(context).errorColor,
+                          ),
+                          foregroundColor: MaterialStateProperty.all(
+                            Colors.white,
+                          ),
+                        ),
+                        child: deleteInProgress
+                            ? const CircularProgressIndicator(
+                                color: Colors.white,
+                              )
+                            : const Text('Delete'),
+                      ),
+                    ],
                   ),
                 ],
               ),
