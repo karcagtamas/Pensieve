@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using MongoDB.Bson;
 using MongoDB.Driver;
 using Pensieve.Logic.Common;
 using Pensieve.Logic.Common.Interfaces;

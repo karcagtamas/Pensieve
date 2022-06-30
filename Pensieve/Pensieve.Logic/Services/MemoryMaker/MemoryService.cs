@@ -70,48 +70,6 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
             .ToList();
     }
 
-    private void CreateFiles(long id, List<FileModel> files, FileModel? narration)
-    {
-        var user = ObjectHelper.OrElseThrow(Utils.GetCurrentUserId(), () => new ServerException("User not found"));
-
-        ExceptionHelper.Check(ObjectHelper.IsNotEmpty(files), "At least one file is required");
-
-        var types = fileTypeService.GetAll();
-
-        ExceptionHelper.Throw(files.Any(f => !types.First(x => x.Id == f.TypeId).Extensions.Select(x => x.MimeType).Contains(f.MimeType)), "Wrong file type");
-
-        for (int i = 0; i < files.Count; i++)
-        {
-            var file = files[i];
-            CreateFile(file, id, user, i == 0);
-        }
-
-        ObjectHelper.WhenNotNull(narration, (n) => CreateFile(n, id, user, false, true));
-    }
-
-    private void CreateFile(FileModel file, long memoryId, string userId, bool isMain = false, bool isNarration = false)
-    {
-        var objId = fileService.StoreFile(file);
-
-        var content = new FileContent
-        {
-            TypeId = file.TypeId,
-            FileStoreId = objId,
-        };
-        var contentId = Persistence.Create<string, FileContent>(content);
-
-        var mapping = new MemoryFile
-        {
-            FileId = contentId,
-            MemoryId = memoryId,
-            IsNarration = isNarration,
-            IsMain = isMain
-        };
-        Context.Set<MemoryFile>().Add(mapping);
-
-        Persist();
-    }
-
     public List<FileDTO> GetFiles(long id)
     {
         var memory = Get(id);
@@ -201,5 +159,47 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
 
         Context.Set<FileContent>().RemoveRange(files);
         Context.SaveChanges();
+    }
+
+    private void CreateFiles(long id, List<FileModel> files, FileModel? narration)
+    {
+        var user = ObjectHelper.OrElseThrow(Utils.GetCurrentUserId(), () => new ServerException("User not found"));
+
+        ExceptionHelper.Check(ObjectHelper.IsNotEmpty(files), "At least one file is required");
+
+        var types = fileTypeService.GetAll();
+
+        ExceptionHelper.Throw(files.Any(f => !types.First(x => x.Id == f.TypeId).Extensions.Select(x => x.MimeType).Contains(f.MimeType)), "Wrong file type");
+
+        for (int i = 0; i < files.Count; i++)
+        {
+            var file = files[i];
+            CreateFile(file, id, user, i == 0);
+        }
+
+        ObjectHelper.WhenNotNull(narration, (n) => CreateFile(n, id, user, false, true));
+    }
+
+    private void CreateFile(FileModel file, long memoryId, string userId, bool isMain = false, bool isNarration = false)
+    {
+        var objId = fileService.StoreFile(file);
+
+        var content = new FileContent
+        {
+            TypeId = file.TypeId,
+            FileStoreId = objId,
+        };
+        var contentId = Persistence.Create<string, FileContent>(content);
+
+        var mapping = new MemoryFile
+        {
+            FileId = contentId,
+            MemoryId = memoryId,
+            IsNarration = isNarration,
+            IsMain = isMain
+        };
+        Context.Set<MemoryFile>().Add(mapping);
+
+        Persist();
     }
 }

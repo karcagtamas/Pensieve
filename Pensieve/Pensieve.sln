@@ -15,7 +15,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Frontend", "Frontend", "{D6
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Pensieve.Client", "Pensieve.Client\Pensieve.Client.csproj", "{56DBC742-F274-476B-AD91-DBE267617562}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pensieve.FileDataAccess", "Pensieve.FileDataAccess\Pensieve.FileDataAccess.csproj", "{D24A8D77-678A-4D46-8572-6E2A5AFDB306}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Pensieve.FileDataAccess", "Pensieve.FileDataAccess\Pensieve.FileDataAccess.csproj", "{D24A8D77-678A-4D46-8572-6E2A5AFDB306}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pensieve.VideoMaker", "Pensieve.VideoMaker\Pensieve.VideoMaker.csproj", "{EC7E9C1F-F372-48E6-AF7F-236083FEED14}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -45,6 +47,10 @@ Global
 		{D24A8D77-678A-4D46-8572-6E2A5AFDB306}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D24A8D77-678A-4D46-8572-6E2A5AFDB306}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D24A8D77-678A-4D46-8572-6E2A5AFDB306}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EC7E9C1F-F372-48E6-AF7F-236083FEED14}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EC7E9C1F-F372-48E6-AF7F-236083FEED14}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EC7E9C1F-F372-48E6-AF7F-236083FEED14}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EC7E9C1F-F372-48E6-AF7F-236083FEED14}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -55,6 +61,7 @@ Global
 		{AF758B2F-4BAD-43E2-AF3A-52747436C6A2} = {5A52057E-B6B1-4FD1-8DA8-9B452E5FE582}
 		{56DBC742-F274-476B-AD91-DBE267617562} = {D6EAD2C0-B52C-4B27-A9E5-11B24D257CE4}
 		{D24A8D77-678A-4D46-8572-6E2A5AFDB306} = {5A52057E-B6B1-4FD1-8DA8-9B452E5FE582}
+		{EC7E9C1F-F372-48E6-AF7F-236083FEED14} = {5A52057E-B6B1-4FD1-8DA8-9B452E5FE582}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {81826CC3-CAAD-4B59-97CC-560774C18F93}

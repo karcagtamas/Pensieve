@@ -24,6 +24,9 @@ using Pensieve.Logic.Common.Interfaces;
 using Pensieve.Logic.Services.MemoryMaker;
 using Pensieve.Logic.Services.MemoryMaker.Interfaces;
 using Pensieve.Logic.Mappers.MemoryMaker;
+using Pensieve.VideoMaker.Services.Interfaces;
+using Pensieve.VideoMaker.Services;
+using FFMediaToolkit;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -45,6 +48,9 @@ builder.Services.AddScoped<IFileService, FileService>();
 builder.Services.AddScoped<IMemoryService, MemoryService>();
 builder.Services.AddScoped<IMemoryCategoryService, MemoryCategoryService>();
 builder.Services.AddScoped<IFileTypeService, FileTypeService>();
+builder.Services.AddScoped<IFilmService, FilmService>();
+
+builder.Services.AddScoped<IVideoService, VideoService>();
 
 // Add AutoMapper
 var mapperConfig = new MapperConfiguration(conf =>
@@ -137,6 +143,8 @@ builder.Services.AddSwaggerGen(conf =>
         }
     });
 });
+
+FFmpegLoader.FFmpegPath = "./ffmpeg/x86_64/";
 
 var app = builder.Build();
 

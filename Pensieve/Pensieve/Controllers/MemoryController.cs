@@ -12,10 +12,12 @@ namespace Pensieve.Controllers;
 public class MemoryController
 {
     private readonly IMemoryService memoryService;
+    private readonly IFilmService filmService;
 
-    public MemoryController(IMemoryService memoryService)
+    public MemoryController(IMemoryService memoryService, IFilmService filmService)
     {
         this.memoryService = memoryService;
+        this.filmService = filmService;
     }
 
     [HttpGet("Category")]
@@ -39,7 +41,12 @@ public class MemoryController
     [HttpPost]
     public void Create([FromBody] MemoryModel model)
     {
-        memoryService.CreateWithFiles(model);
+        //memoryService.CreateWithFiles(model);
+
+        if (model.SaveToFilm)
+        {
+            filmService.ApplyFilm();
+        }
     }
     
     [HttpGet("{id:long}/File")]
