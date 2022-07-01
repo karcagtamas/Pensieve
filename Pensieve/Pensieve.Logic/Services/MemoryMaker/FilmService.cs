@@ -21,7 +21,7 @@ public class FilmService : IFilmService
 		this.videoService = videoService;
 	}
 
-	public void ApplyFilm()
+	public async Task ApplyFilm()
 	{
 		string userId = utils.GetRequiredCurrentUserId();
 
@@ -35,6 +35,6 @@ public class FilmService : IFilmService
 			.Select(x => ObjectHelper.OrElseThrow(fileService.GetById(x.FileStoreId), () => new ServerException("File not found")))
 			.ToList();
 
-		videoService.VideoFromFiles(files.Select(x => x.Content).ToList());
+		await videoService.VideoFromFiles(files.Select(x => x.Content).ToList());
 	}
 }

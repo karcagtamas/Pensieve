@@ -2,5 +2,5 @@
 
 public interface IFilmService
 {
-    void ApplyFilm();
+    Task ApplyFilm();
 }

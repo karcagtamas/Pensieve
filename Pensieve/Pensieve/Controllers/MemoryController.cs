@@ -12,61 +12,33 @@ namespace Pensieve.Controllers;
 public class MemoryController
 {
     private readonly IMemoryService memoryService;
-    private readonly IFilmService filmService;
 
-    public MemoryController(IMemoryService memoryService, IFilmService filmService)
+    public MemoryController(IMemoryService memoryService)
     {
         this.memoryService = memoryService;
-        this.filmService = filmService;
     }
 
     [HttpGet("Category")]
-    public List<MemoryCategoryWrapperDTO> GetCategoryList([FromQuery] string? searchText)
-    {
-        return memoryService.GetCategoryList(searchText);
-    }
+    public List<MemoryCategoryWrapperDTO> GetCategoryList([FromQuery] string? searchText) => memoryService.GetCategoryList(searchText);
 
     [HttpGet("Decade")]
-    public List<MemoryDecadeWrapperDTO> GetDecadeList([FromQuery] string? searchText)
-    {
-        return memoryService.GetDecadeList(searchText);
-    }
+    public List<MemoryDecadeWrapperDTO> GetDecadeList([FromQuery] string? searchText) => memoryService.GetDecadeList(searchText);
 
     [HttpGet("{id:long}")]
-    public MemoryDTO Get(long id)
-    {
-        return memoryService.GetMapped<MemoryDTO>(id);
-    }
+    public MemoryDTO Get(long id) => memoryService.GetMapped<MemoryDTO>(id);
 
     [HttpPost]
-    public void Create([FromBody] MemoryModel model)
-    {
-        //memoryService.CreateWithFiles(model);
+    public void Create([FromBody] MemoryModel model) => memoryService.CreateWithFiles(model);
 
-        if (model.SaveToFilm)
-        {
-            filmService.ApplyFilm();
-        }
-    }
-    
     [HttpGet("{id:long}/File")]
-    public List<FileDTO> GetFiles(long id)
-    {
-        return memoryService.GetFiles(id);
-    }
-    
+    public List<FileDTO> GetFiles(long id) => memoryService.GetFiles(id);
+
     [HttpGet("{id:long}/File/{content}")]
-    public FileDTO GetFile(long id, string content)
-    {
-        return memoryService.GetFile(id, content);
-    }
+    public FileDTO GetFile(long id, string content) => memoryService.GetFile(id, content);
 
     [HttpGet("Mongo/File/{id}")]
-    public FileDTO GetFile(string id)
-    {
-        return memoryService.GetFile(id);
-    }
-    
+    public FileDTO GetFile(string id) => memoryService.GetFile(id);
+
     [HttpGet("Mongo/File/{id}/Content")]
     public IActionResult GetFileContent(string id)
     {
@@ -75,8 +47,5 @@ public class MemoryController
     }
 
     [HttpDelete("{id}")]
-    public void Delete(int id)
-    {
-        memoryService.DeleteById(id);
-    }
+    public void Delete(int id) => memoryService.DeleteById(id);
 }

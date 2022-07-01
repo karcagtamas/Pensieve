@@ -1,46 +1,79 @@
-﻿using FFMediaToolkit.Encoding;
-using FFMediaToolkit.Graphics;
+﻿using FFMpegCore;
+using FFMpegCore.Enums;
+using FFMpegCore.Extend;
+using FFMpegCore.Pipes;
 using Pensieve.VideoMaker.Services.Interfaces;
 using System.Drawing;
-using System.Drawing.Imaging;
 
 namespace Pensieve.VideoMaker.Services;
 
 public class VideoService : IVideoService
 {
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Interoperability", "CA1416:Validate platform compatibility", Justification = "<Pending>")]
-    public object VideoFromFiles(List<byte[]> images)
+    public async Task<object> VideoFromFiles(List<byte[]> images)
     {
-        var file = MediaBuilder.CreateContainer("W:\\Videos\\test.mp4").WithVideo(GetSettings()).Create();
-
-        images.ForEach(x =>
-        {
-            var memInput = new MemoryStream(x);
-
-            if (Image.FromStream(memInput) is Bitmap bitMap)
+        var frameSource = new RawVideoPipeSource(CreateFrames(images));
+        await FFMpegArguments
+            .FromPipeInput(frameSource)
+            .OutputToFile("W:\\Videos\\test.mp4", true, options =>
             {
-                var rect = new Rectangle(Point.Empty, bitMap.Size);
-                var bitLock = bitMap.LockBits(rect, ImageLockMode.ReadOnly, PixelFormat.Format24bppRgb);
-                var bitmapData = ImageData.FromPointer(bitLock.Scan0, ImagePixelFormat.Bgr24, bitMap.Size);
-                for (int i = 0; i < 90; i++)
-                {
-                    file.Video.AddFrame(bitmapData);
-                }
-                bitMap.UnlockBits(bitLock);
-            }
-        });
-
-        file.Dispose();
+                options
+                    .WithVideoCodec(VideoCodec.LibX265)
+                    .WithVideoFilters(filterOptions =>
+                    {
+                        filterOptions.Scale(VideoSize.Hd);
+                    })
+                    .WithAudioCodec(AudioCodec.Aac)
+                    .WithVariableBitrate(4)
+                    .WithConstantRateFactor(18)
+                    .WithFramerate(10)
+                    .WithFastStart();
+            })
+            .ProcessAsynchronously();
 
         return "";
     }
 
-    private VideoEncoderSettings GetSettings()
+    private IEnumerable<IVideoFrame> CreateFrames(List<byte[]> images)
     {
-        return new VideoEncoderSettings(1280, 720, framerate: 30, codec: VideoCodec.H264)
+        for (int i = 0; i < images.Count; i++)
         {
-            EncoderPreset = EncoderPreset.Fast,
-            CRF = 18,
-        };
+            for (int k = 0; k < 90; k++)
+            {
+                var frame = GetNextFrame(images[i]);
+
+                if (frame is not null)
+                {
+                    yield return frame;
+                }
+            }
+        }
+    }
+
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Interoperability", "CA1416:Validate platform compatibility", Justification = "<Pending>")] // TODO: On linux
+    private IVideoFrame? GetNextFrame(byte[] image)
+    {
+        var memInput = new MemoryStream(image);
+
+        if (Image.FromStream(memInput) is Bitmap bitMap)
+        {
+            float width = 1024;
+            float height = 768;
+            var brush = new SolidBrush(Color.Black);
+
+            float scale = Math.Min(width / bitMap.Width, height / bitMap.Height);
+
+            var bmp = new Bitmap((int)width, (int)height);
+            var graph = Graphics.FromImage(bmp);
+
+            var scaleWidth = (int)(bitMap.Width * scale);
+            var scaleHeight = (int)(bitMap.Height * scale);
+
+            graph.FillRectangle(brush, new RectangleF(0, 0, width, height));
+            graph.DrawImage(bitMap, ((int)width - scaleWidth) / 2, ((int)height - scaleHeight) / 2, scaleWidth, scaleHeight);
+
+            return new BitmapVideoFrameWrapper(bmp);
+        }
+
+        return default;
     }
 }
