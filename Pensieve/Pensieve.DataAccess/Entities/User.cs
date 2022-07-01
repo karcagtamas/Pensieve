@@ -30,6 +30,9 @@ public class User : IdentityUser<string>, IEntity<string>
 
     public string? ParentId { get; set; }
 
+    [Required]
+    public bool HasActualFilm { get; set; }
+
     public virtual User? Parent { get; set; }
     public virtual ICollection<FileContent> CreatedFiles { get; set; } = default!;
     public virtual ICollection<UserSubscription> Subscriptions { get; set; } = default!;

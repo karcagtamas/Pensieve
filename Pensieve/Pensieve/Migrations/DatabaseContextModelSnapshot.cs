@@ -531,6 +531,9 @@ namespace Pensieve.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("varchar(100)");
 
+                    b.Property<bool>("HasActualFilm")
+                        .HasColumnType("tinyint(1)");
+
                     b.Property<byte[]>("ImageData")
                         .HasColumnType("longblob");
 

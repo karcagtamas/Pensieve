@@ -9,6 +9,7 @@ using Pensieve.DataAccess.Entities;
 using Pensieve.DataAccess.Entities.MemoryMaker;
 using Pensieve.Logic.DTOs.MemoryMaker;
 using Pensieve.Logic.Models.MemoryMaker;
+using Pensieve.Logic.Services.Interfaces;
 using Pensieve.Logic.Services.MemoryMaker.Interfaces;
 
 namespace Pensieve.Logic.Services.MemoryMaker;
@@ -17,11 +18,13 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
 {
     private readonly IFileService fileService;
     private readonly IFileTypeService fileTypeService;
+    private readonly IUserService userService;
 
-    public MemoryService(DatabaseContext context, ILoggerService loggerService, IUtilsService<string> utilsService, IMapper mapper, IFileService fileService, IFileTypeService fileTypeService) : base(context, loggerService, utilsService, mapper, "Memory")
+    public MemoryService(DatabaseContext context, ILoggerService loggerService, IUtilsService<string> utilsService, IMapper mapper, IFileService fileService, IFileTypeService fileTypeService, IUserService userService) : base(context, loggerService, utilsService, mapper, "Memory")
     {
         this.fileService = fileService;
         this.fileTypeService = fileTypeService;
+        this.userService = userService;
     }
 
     public void CreateWithFiles(MemoryModel model)
@@ -40,6 +43,12 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
 
         var id = CreateFromModel(model);
         CreateFiles(id, model.Files, model.Narration);
+
+        if (model.SaveToFilm && user.HasActualFilm)
+        {
+            user.HasActualFilm = false;
+            userService.Update(user);
+        }
     }
 
     public List<MemoryCategoryWrapperDTO> GetCategoryList(string? queryText)

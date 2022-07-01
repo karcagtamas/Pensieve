@@ -5,10 +5,12 @@ using KarcagS.Common.Tools.Services;
 using KarcagS.Shared.Helpers;
 using MimeMapping;
 using Pensieve.DataAccess;
+using Pensieve.DataAccess.Entities;
 using Pensieve.DataAccess.Entities.Film;
 using Pensieve.DataAccess.Enums;
 using Pensieve.Logic.Models.MemoryMaker;
 using Pensieve.Logic.Services.Film.Interfaces;
+using Pensieve.Logic.Services.Interfaces;
 using Pensieve.Logic.Services.MemoryMaker.Interfaces;
 using Pensieve.VideoMaker.Services.Interfaces;
 using static Pensieve.VideoMaker.Services.VideoService;
@@ -20,19 +22,26 @@ public class FilmService : MapperRepository<UserFilm, long, string>, IFilmServic
     private readonly IMemoryService memoryService;
     private readonly IFileService fileService;
     private readonly IVideoService videoService;
+    private readonly IUserService userService;
 
-    public FilmService(DatabaseContext dbContext, ILoggerService loggerService, IUtilsService<string> utils, IMapper mapper, IMemoryService memoryService, IFileService fileService, IVideoService videoService) : base(dbContext, loggerService, utils, mapper, "Film")
+    public FilmService(DatabaseContext dbContext, ILoggerService loggerService, IUtilsService<string> utils, IMapper mapper, IMemoryService memoryService, IFileService fileService, IVideoService videoService, IUserService userService) : base(dbContext, loggerService, utils, mapper, "Film")
     {
         this.memoryService = memoryService;
         this.fileService = fileService;
         this.videoService = videoService;
+        this.userService = userService;
     }
 
     public async Task ApplyFilm()
     {
-        string userId = Utils.GetRequiredCurrentUserId();
+        User user = ObjectHelper.OrElseThrow(Utils.GetCurrentUser<User>(), () => new ServerException("User not found"));
 
-        List<DataAccess.Entities.MemoryMaker.Memory> memories = memoryService.GetList(x => x.OwnerId == userId && x.FilmOrder != null)
+        if (user.HasActualFilm)
+        {
+            return;
+        }
+
+        List<DataAccess.Entities.MemoryMaker.Memory> memories = memoryService.GetList(x => x.OwnerId == user.Id && x.FilmOrder != null)
             .OrderBy(x => x.FilmOrder)
             .ToList();
 
@@ -55,7 +64,7 @@ public class FilmService : MapperRepository<UserFilm, long, string>, IFilmServic
             TypeId = (int)FileTypeId.Video
         });
 
-        var prevFilm = GetList(x => x.UserId == userId).FirstOrDefault();
+        var prevFilm = GetList(x => x.UserId == user.Id).FirstOrDefault();
 
         // Clear prev
         if (ObjectHelper.IsNotNull(prevFilm))
@@ -69,5 +78,8 @@ public class FilmService : MapperRepository<UserFilm, long, string>, IFilmServic
         {
             FileStoreId = fileStoreId
         });
+
+        user.HasActualFilm = true;
+        userService.Update(user);
     }
 }
