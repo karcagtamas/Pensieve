@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Pensieve.Logic.DTOs.Film;
 using Pensieve.Logic.Services.Film.Interfaces;
 
 namespace Pensieve.Controllers;
@@ -17,8 +18,18 @@ public class FilmController
     }
 
     [HttpPost("Generate")]
-    public async Task Generate()
+    public async Task Generate() => await filmService.ApplyFilm();
+
+    [HttpGet("Exists")]
+    public bool Exists() => filmService.Exists();
+
+    [HttpGet]
+    public FilmDTO Get() => filmService.GetUserFilm();
+
+    [HttpGet("Content")]
+    public IActionResult GetContent()
     {
-        await filmService.ApplyFilm();
+        var file = filmService.GetUserFilm();
+        return new FileContentResult(file.Content, file.MimeType);
     }
 }

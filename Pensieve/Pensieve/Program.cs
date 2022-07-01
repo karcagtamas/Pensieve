@@ -29,6 +29,7 @@ using Pensieve.VideoMaker.Services;
 using FFMediaToolkit;
 using Pensieve.Logic.Services.Film.Interfaces;
 using Pensieve.Logic.Services.Film;
+using Pensieve.Logic.Mappers.Film;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -59,6 +60,7 @@ var mapperConfig = new MapperConfiguration(conf =>
 {
     conf.AddProfile<UserMapper>();
     conf.AddProfile<MemoryMapper>();
+    conf.AddProfile<FilmMapper>();
 });
 builder.Services.AddSingleton(mapperConfig.CreateMapper());
 
@@ -160,7 +162,7 @@ if (app.Environment.IsDevelopment())
 app.UseHttpInterceptor(opt =>
 {
     opt.OnlyApi = true;
-    opt.IgnoredPaths = new List<string> { @"\/api\/Memory\/Mongo\/File\/[a-z0-9A-Z]*\/Content",  };
+    opt.IgnoredPaths = new List<string> { @"\/api\/Memory\/Mongo\/File\/[a-z0-9A-Z]*\/Content", @"\/api\/Film\/Content"  };
 });
 
 if (bool.TrueString.Equals(builder.Configuration["HttpsRedirect"]))

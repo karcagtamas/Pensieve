@@ -8,6 +8,7 @@ using Pensieve.DataAccess;
 using Pensieve.DataAccess.Entities;
 using Pensieve.DataAccess.Entities.Film;
 using Pensieve.DataAccess.Enums;
+using Pensieve.Logic.DTOs.Film;
 using Pensieve.Logic.Models.MemoryMaker;
 using Pensieve.Logic.Services.Film.Interfaces;
 using Pensieve.Logic.Services.Interfaces;
@@ -81,5 +82,25 @@ public class FilmService : MapperRepository<UserFilm, long, string>, IFilmServic
 
         user.HasActualFilm = true;
         userService.Update(user);
+    }
+
+    public bool Exists()
+    {
+        User user = ObjectHelper.OrElseThrow(Utils.GetCurrentUser<User>(), () => new ServerException("User not found"));
+        var film = GetList(x => x.UserId == user.Id).FirstOrDefault();
+
+        return ObjectHelper.IsNotNull(film);
+    }
+
+    public FilmDTO GetUserFilm()
+    {
+        User user = ObjectHelper.OrElseThrow(Utils.GetCurrentUser<User>(), () => new ServerException("User not found"));
+        UserFilm film = ObjectHelper.OrElseThrow(GetList(x => x.UserId == user.Id).FirstOrDefault(), () => new ServerException("Film not found"));
+
+        var header = Mapper.Map<FilmHeaderDTO>(film);
+
+        var file = ObjectHelper.OrElseThrow(fileService.GetById(film.FileStoreId), () => new ServerException("Video not found"));
+
+        return new FilmDTO(file, header);
     }
 }
