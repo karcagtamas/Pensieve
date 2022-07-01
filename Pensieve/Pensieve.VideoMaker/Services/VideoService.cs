@@ -9,6 +9,9 @@ namespace Pensieve.VideoMaker.Services;
 
 public class VideoService : IVideoService
 {
+    private readonly static float videoWidth = 1024;
+    private readonly static float videoHeight = 768;
+
     public async Task<VideoResult?> VideoFromFiles(List<byte[]> images)
     {
         if (!Directory.Exists("./temp"))
@@ -53,46 +56,47 @@ public class VideoService : IVideoService
 
     private static IEnumerable<IVideoFrame> CreateFrames(List<byte[]> images)
     {
+        var list = new List<IVideoFrame>();
+
         for (int i = 0; i < images.Count; i++)
         {
-            for (int k = 0; k < 90; k++)
-            {
-                var frame = GetNextFrame(images[i]);
-
-                if (frame is not null)
-                {
-                    yield return frame;
-                }
-            }
+            var frames = GetNextFrames(images[i], 90);
+            list.AddRange(frames);
         }
+
+        return list;
     }
 
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Interoperability", "CA1416:Validate platform compatibility", Justification = "<Pending>")] // TODO: On linux
-    private static IVideoFrame? GetNextFrame(byte[] image)
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Interoperability", "CA1416:Validate platform compatibility", Justification = "<Pending>")]
+    private static List<IVideoFrame> GetNextFrames(byte[] image, int count = 1)
     {
         var memInput = new MemoryStream(image);
 
         if (Image.FromStream(memInput) is Bitmap bitMap)
         {
-            float width = 1024;
-            float height = 768;
             var brush = new SolidBrush(Color.Black);
 
-            float scale = Math.Min(width / bitMap.Width, height / bitMap.Height);
+            float scale = Math.Min(videoWidth / bitMap.Width, videoHeight / bitMap.Height);
 
-            var bmp = new Bitmap((int)width, (int)height);
+            var bmp = new Bitmap((int)videoWidth, (int)videoHeight);
             var graph = Graphics.FromImage(bmp);
 
             var scaleWidth = (int)(bitMap.Width * scale);
             var scaleHeight = (int)(bitMap.Height * scale);
 
-            graph.FillRectangle(brush, new RectangleF(0, 0, width, height));
-            graph.DrawImage(bitMap, ((int)width - scaleWidth) / 2, ((int)height - scaleHeight) / 2, scaleWidth, scaleHeight);
+            graph.FillRectangle(brush, new RectangleF(0, 0, videoWidth, videoHeight));
+            graph.DrawImage(bitMap, ((int)videoWidth - scaleWidth) / 2, ((int)videoHeight - scaleHeight) / 2, scaleWidth, scaleHeight);
 
-            return new BitmapVideoFrameWrapper(bmp);
+            var list = new List<IVideoFrame>();
+            for (int i = 0; i < count; i++)
+            {
+                list.Add(new BitmapVideoFrameWrapper(bmp));
+            }
+
+            return list;
         }
 
-        return default;
+        return new List<IVideoFrame>();
     }
 
     public class VideoResult
