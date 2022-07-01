@@ -1,8 +1,9 @@
-﻿using KarcagS.Common.Tools.Entities;
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Pensieve.DataAccess.Entities;
+using Pensieve.DataAccess.Entities.Film;
 using Pensieve.DataAccess.Entities.MemoryMaker;
+using Pensieve.DataAccess.Enums;
 
 namespace Pensieve.DataAccess;
 
@@ -21,6 +22,8 @@ public class DatabaseContext : IdentityDbContext<User, Role, string>
     public DbSet<FileContent> Files { get; set; } = default!;
     public DbSet<FileType> FileTypes { get; set; } = default!;
     public DbSet<EnabledExtension> EnabledExtensions { get; set; } = default!;
+
+    public DbSet<UserFilm> Films { get; set; } = default!;
 
 
     public DatabaseContext(DbContextOptions<DatabaseContext> options) : base(options)
@@ -142,14 +145,22 @@ public class DatabaseContext : IdentityDbContext<User, Role, string>
 
         modelBuilder.Entity<FileType>()
             .HasData(
-                new { Id = 1, Title = "Picture" }
+                new { Id = (int)FileTypeId.Image, Title = "Image" },
+                new { Id = (int)FileTypeId.Video, Title = "Video" }
             );
 
         modelBuilder.Entity<EnabledExtension>()
             .HasData(
-                new { Id = 1, MimeType = "image/png", FileTypeId = 1 },
-                new { Id = 2, MimeType = "image/jpeg", FileTypeId = 1 },
-                new { Id = 3, MimeType = "image/gif", FileTypeId = 1 }
+                new { Id = 1, MimeType = "image/png", FileTypeId = (int)FileTypeId.Image },
+                new { Id = 2, MimeType = "image/jpeg", FileTypeId = (int)FileTypeId.Image },
+                new { Id = 3, MimeType = "image/gif", FileTypeId = (int)FileTypeId.Image },
+                new { Id = 4, MimeType = "video/mp4", FileTypeId = (int)FileTypeId.Video }
             );
+
+        modelBuilder.Entity<UserFilm>()
+            .HasOne(x => x.User)
+            .WithOne(x => x.Film)
+            .IsRequired()
+            .OnDelete(DeleteBehavior.ClientCascade);
     }
 }

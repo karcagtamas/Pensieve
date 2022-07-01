@@ -1,6 +1,7 @@
 ﻿using KarcagS.Common.Tools.Entities;
 using Microsoft.AspNetCore.Identity;
 using Pensieve.DataAccess.Entities.MemoryMaker;
+using Pensieve.DataAccess.Entities.Film;
 using System.ComponentModel.DataAnnotations;
 
 namespace Pensieve.DataAccess.Entities;
@@ -38,5 +39,6 @@ public class User : IdentityUser<string>, IEntity<string>
     public virtual ICollection<User> Children { get; set; } = default!;
     public virtual ICollection<RefreshToken> RefreshTokens { get; set; } = default!;
     public virtual ICollection<Memory> Memories { get; set; } = default!;
+    public virtual UserFilm Film { get; set; } = default!;
 
 }

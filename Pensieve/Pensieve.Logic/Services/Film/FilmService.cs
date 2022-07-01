@@ -1,0 +1,73 @@
+﻿using AutoMapper;
+using KarcagS.Common.Tools.HttpInterceptor;
+using KarcagS.Common.Tools.Repository;
+using KarcagS.Common.Tools.Services;
+using KarcagS.Shared.Helpers;
+using MimeMapping;
+using Pensieve.DataAccess;
+using Pensieve.DataAccess.Entities.Film;
+using Pensieve.DataAccess.Enums;
+using Pensieve.Logic.Models.MemoryMaker;
+using Pensieve.Logic.Services.Film.Interfaces;
+using Pensieve.Logic.Services.MemoryMaker.Interfaces;
+using Pensieve.VideoMaker.Services.Interfaces;
+using static Pensieve.VideoMaker.Services.VideoService;
+
+namespace Pensieve.Logic.Services.Film;
+
+public class FilmService : MapperRepository<UserFilm, long, string>, IFilmService
+{
+    private readonly IMemoryService memoryService;
+    private readonly IFileService fileService;
+    private readonly IVideoService videoService;
+
+    public FilmService(DatabaseContext dbContext, ILoggerService loggerService, IUtilsService<string> utils, IMapper mapper, IMemoryService memoryService, IFileService fileService, IVideoService videoService) : base(dbContext, loggerService, utils, mapper, "Film")
+    {
+        this.memoryService = memoryService;
+        this.fileService = fileService;
+        this.videoService = videoService;
+    }
+
+    public async Task ApplyFilm()
+    {
+        string userId = Utils.GetRequiredCurrentUserId();
+
+        List<DataAccess.Entities.MemoryMaker.Memory> memories = memoryService.GetList(x => x.OwnerId == userId && x.FilmOrder != null)
+            .OrderBy(x => x.FilmOrder)
+            .ToList();
+
+        List<FileDataAccess.Entities.File> files = memories
+            .SelectMany(x => x.Files)
+            .Select(x => x.File)
+            .Select(x => ObjectHelper.OrElseThrow(fileService.GetById(x.FileStoreId), () => new ServerException("File not found")))
+            .ToList();
+
+        VideoResult result = ObjectHelper.OrElseThrow(await videoService.VideoFromFiles(files.Select(x => x.Content).ToList()), () => new ServerException("Error during the film rendering process"));
+
+        // Store new video
+        string fileStoreId = fileService.StoreFile(new FileModel
+        {
+            Name = result.Name,
+            Content = result.Content,
+            Extension = result.Extension,
+            MimeType = MimeUtility.GetMimeMapping(result.Name),
+            Size = result.Size,
+            TypeId = (int)FileTypeId.Video
+        });
+
+        var prevFilm = GetList(x => x.UserId == userId).FirstOrDefault();
+
+        // Clear prev
+        if (ObjectHelper.IsNotNull(prevFilm))
+        {
+            fileService.DeleteByIds(new[] { prevFilm.FileStoreId });
+            Delete(prevFilm);
+        }
+
+        // Add new entity
+        Create(new UserFilm
+        {
+            FileStoreId = fileStoreId
+        });
+    }
+}

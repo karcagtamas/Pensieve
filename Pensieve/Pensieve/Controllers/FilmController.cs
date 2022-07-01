@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Pensieve.Logic.Services.MemoryMaker.Interfaces;
+using Pensieve.Logic.Services.Film.Interfaces;
 
 namespace Pensieve.Controllers;
 

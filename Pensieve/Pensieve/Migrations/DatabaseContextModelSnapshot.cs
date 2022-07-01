@@ -16,7 +16,7 @@ namespace Pensieve.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "6.0.5")
+                .HasAnnotation("ProductVersion", "6.0.6")
                 .HasAnnotation("Relational:MaxIdentifierLength", 64);
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -121,6 +121,31 @@ namespace Pensieve.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("Pensieve.DataAccess.Entities.Film.UserFilm", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("Creation")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("FileStoreId")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("Films");
+                });
+
             modelBuilder.Entity("Pensieve.DataAccess.Entities.MemoryMaker.EnabledExtension", b =>
                 {
                     b.Property<int>("Id")
@@ -158,6 +183,12 @@ namespace Pensieve.Migrations
                             Id = 3,
                             FileTypeId = 1,
                             MimeType = "image/gif"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            FileTypeId = 2,
+                            MimeType = "video/mp4"
                         });
                 });
 
@@ -207,7 +238,12 @@ namespace Pensieve.Migrations
                         new
                         {
                             Id = 1,
-                            Title = "Picture"
+                            Title = "Image"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Title = "Video"
                         });
                 });
 
@@ -491,6 +527,7 @@ namespace Pensieve.Migrations
                         .HasColumnType("tinyint(1)");
 
                     b.Property<string>("FullName")
+                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("varchar(100)");
 
@@ -626,6 +663,17 @@ namespace Pensieve.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Pensieve.DataAccess.Entities.Film.UserFilm", b =>
+                {
+                    b.HasOne("Pensieve.DataAccess.Entities.User", "User")
+                        .WithOne("Film")
+                        .HasForeignKey("Pensieve.DataAccess.Entities.Film.UserFilm", "UserId")
+                        .OnDelete(DeleteBehavior.ClientCascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Pensieve.DataAccess.Entities.MemoryMaker.EnabledExtension", b =>
@@ -810,6 +858,9 @@ namespace Pensieve.Migrations
                     b.Navigation("ConnectedMemories");
 
                     b.Navigation("CreatedFiles");
+
+                    b.Navigation("Film")
+                        .IsRequired();
 
                     b.Navigation("Memories");
 

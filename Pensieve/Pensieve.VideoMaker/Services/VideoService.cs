@@ -9,12 +9,19 @@ namespace Pensieve.VideoMaker.Services;
 
 public class VideoService : IVideoService
 {
-    public async Task<object> VideoFromFiles(List<byte[]> images)
+    public async Task<VideoResult?> VideoFromFiles(List<byte[]> images)
     {
+        if (!Directory.Exists("./temp"))
+        {
+            Directory.CreateDirectory("./temp");
+        }
+        string tempFileName = $"{DateTime.Now:yyyy-MM-dd-HH-mm-ss}-{Guid.NewGuid()}.mp4";
+        string tempPath = $".\\temp\\{tempFileName}";
+
         var frameSource = new RawVideoPipeSource(CreateFrames(images));
-        await FFMpegArguments
+        var result = await FFMpegArguments
             .FromPipeInput(frameSource)
-            .OutputToFile("W:\\Videos\\test.mp4", true, options =>
+            .OutputToFile(tempPath, true, options =>
             {
                 options
                     .WithVideoCodec(VideoCodec.LibX265)
@@ -30,10 +37,21 @@ public class VideoService : IVideoService
             })
             .ProcessAsynchronously();
 
-        return "";
+        if (result)
+        {
+            return new VideoResult
+            {
+                Name = tempFileName,
+                Extension = "mp4",
+                Content = File.ReadAllBytes(tempPath),
+                Size = new FileInfo(tempPath).Length
+            };
+        }
+
+        return null;
     }
 
-    private IEnumerable<IVideoFrame> CreateFrames(List<byte[]> images)
+    private static IEnumerable<IVideoFrame> CreateFrames(List<byte[]> images)
     {
         for (int i = 0; i < images.Count; i++)
         {
@@ -50,7 +68,7 @@ public class VideoService : IVideoService
     }
 
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Interoperability", "CA1416:Validate platform compatibility", Justification = "<Pending>")] // TODO: On linux
-    private IVideoFrame? GetNextFrame(byte[] image)
+    private static IVideoFrame? GetNextFrame(byte[] image)
     {
         var memInput = new MemoryStream(image);
 
@@ -75,5 +93,13 @@ public class VideoService : IVideoService
         }
 
         return default;
+    }
+
+    public class VideoResult
+    {
+        public string Name { get; set; } = default!;
+        public string Extension { get; set; } = default!;
+        public byte[] Content { get; set; } = default!;
+        public long Size { get; set; } = default;
     }
 }

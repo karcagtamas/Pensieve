@@ -11,6 +11,6 @@ public class File : IMongoEntity
     public string Name { get; set; } = default!;
     public string Extension { get; set; } = default!;
     public string MimeType { get; set; } = default!;
-    public int Size { get; set; }
+    public long Size { get; set; }
     public byte[] Content { get; set; } = default!;
 }

@@ -14,7 +14,7 @@ public class FileModel
     public string MimeType { get; set; } = default!;
 
     [Required]
-    public int Size { get; set; } = default!;
+    public long Size { get; set; } = default!;
 
     [Required]
     public int TypeId { get; set; }
