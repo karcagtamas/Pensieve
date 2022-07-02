@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:pensieve/components/common/authenticated_image.dart';
+import 'package:pensieve/components/common/authenticated_video.dart';
 
 class ViewerScreen extends StatefulWidget {
   static const String routeName = "/view";
@@ -51,8 +52,13 @@ class _ViewerScreenState extends State<ViewerScreen> {
         ),
       );
     } else if (type == ViewerType.Video) {
-      return const Center(
-        child: Text('Not implemented viewer type'),
+      return Container(
+        color: Colors.black87,
+        child: Center(
+          child: AuthenticatedVideo(
+            url: url,
+          ),
+        ),
       );
     }
 
