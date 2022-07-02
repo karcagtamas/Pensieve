@@ -91,3 +91,17 @@ class NavigatorPop extends NavigatorEvent {
     return "NavigatorPop";
   }
 }
+
+class NavigateToViewerEvent extends NavigatorEvent {
+  final ViewerInput input;
+
+  const NavigateToViewerEvent(this.input);
+
+  @override
+  List<Object?> get props => [input];
+
+  @override
+  String toString() {
+    return "NavigateToViewerEvent: {$input}";
+  }
+}

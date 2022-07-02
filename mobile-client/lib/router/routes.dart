@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pensieve/repositories/user_repository.dart';
 import 'package:pensieve/screens/auth/login_screen.dart';
 import 'package:pensieve/screens/auth/register_screen.dart';
+import 'package:pensieve/screens/common/viewer_screen.dart';
 import 'package:pensieve/screens/main/error/notfound_screen.dart';
 import 'package:pensieve/screens/main/landing_screen.dart';
 import 'package:pensieve/screens/main/main_screen.dart';
@@ -31,21 +32,28 @@ class Routes {
 
       // Authenticated
       AppRoute.authenticated(
-          key: RouteKey.Main,
-          name: MainScreen.routeName,
-          title: 'Main',
-          builder: (ctx) {
-            return MainScreen(
-              userRepository: RepositoryProvider.of<UserRepository>(ctx),
-              routeKey: ModalRoute.of(ctx)?.settings.arguments as RouteKey? ??
-                  RouteKey.Dashboard,
-            );
-          }),
-      AppRoute(
+        key: RouteKey.Main,
+        name: MainScreen.routeName,
+        title: 'Main',
+        builder: (ctx) {
+          return MainScreen(
+            userRepository: RepositoryProvider.of<UserRepository>(ctx),
+            routeKey: ModalRoute.of(ctx)?.settings.arguments as RouteKey? ??
+                RouteKey.Dashboard,
+          );
+        },
+      ),
+      AppRoute.authenticated(
         key: RouteKey.Memory,
         name: MemoryScreen.routeName,
         title: "Memory",
         builder: (ctx) => const MemoryScreen(),
+      ),
+      AppRoute.authenticated(
+        key: RouteKey.Viewer,
+        name: ViewerScreen.routeName,
+        title: "View",
+        builder: (ctx) => const ViewerScreen(),
       ),
 
       // Others
@@ -155,9 +163,11 @@ enum RouteKey {
   Main,
   Dashboard,
   Profile,
-  ProfileSettings,
+  Film,
   Memories,
   MemoryMaker,
   Trophies,
   Memory,
+
+  Viewer,
 }

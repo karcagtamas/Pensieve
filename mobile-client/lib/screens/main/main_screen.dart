@@ -7,11 +7,11 @@ import 'package:pensieve/layouts/main_layout.dart';
 import 'package:pensieve/repositories/memory_maker/memory_repository.dart';
 import 'package:pensieve/repositories/user_repository.dart';
 import 'package:pensieve/router/routes.dart';
+import 'package:pensieve/screens/film/film_screen.dart';
 import 'package:pensieve/screens/main/dashboard_screen.dart';
 import 'package:pensieve/screens/memories/memories_screen.dart';
 import 'package:pensieve/screens/memories/memory_maker_screen.dart';
 import 'package:pensieve/screens/profile/profile_screen.dart';
-import 'package:pensieve/screens/profile/profile_settings.dart';
 import 'package:pensieve/screens/trophies/trophies_screen.dart';
 
 class MainScreen extends StatefulWidget {
@@ -40,8 +40,6 @@ class _MainScreenState extends State<MainScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // RouteKey key = ModalRoute.of(context)?.settings.arguments as RouteKey;
-
     if (!initialValueSet) {
       setState(() {
         currentTab = widget.routeKey;
@@ -166,13 +164,6 @@ class _MainScreenState extends State<MainScreen> {
       ),
     ),
     TabScreen(
-      title: 'Profile',
-      key: RouteKey.Profile,
-      icon: Icons.person,
-      builder: () => const ProfileScreen(),
-      side: TabSide.Left,
-    ),
-    TabScreen(
       title: 'Memories',
       key: RouteKey.Memories,
       icon: Icons.dashboard,
@@ -180,10 +171,17 @@ class _MainScreenState extends State<MainScreen> {
       side: TabSide.Left,
     ),
     TabScreen(
-      title: 'Settings',
-      key: RouteKey.ProfileSettings,
-      icon: Icons.settings,
-      builder: () => const ProfileSettingsScreen(),
+      title: 'Film',
+      key: RouteKey.Film,
+      icon: Icons.movie,
+      builder: () => const FilmScreen(),
+      side: TabSide.Left,
+    ),
+    TabScreen(
+      title: 'Profile',
+      key: RouteKey.Profile,
+      icon: Icons.person,
+      builder: () => const ProfileScreen(),
       side: TabSide.Right,
     ),
     TabScreen(

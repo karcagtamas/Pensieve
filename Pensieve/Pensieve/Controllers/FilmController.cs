@@ -17,11 +17,14 @@ public class FilmController
         this.filmService = filmService;
     }
 
+    [HttpGet("Status")]
+    public FilmStatusDTO GetFilmStatus() => filmService.GetFilmStatus();
+
     [HttpPost("Generate")]
     public async Task Generate() => await filmService.ApplyFilm();
 
     [HttpGet("Exists")]
-    public bool Exists() => filmService.Exists();
+    public FilmExistStatusDTO Exists() => new FilmExistStatusDTO { Exists = filmService.Exists() };
 
     [HttpGet]
     public FilmDTO Get() => filmService.GetUserFilm();

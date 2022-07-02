@@ -110,6 +110,17 @@ abstract class AbstractRepository {
         .results;
   }
 
+  Future<void> postWithoutBody(
+    String url,
+  ) async {
+    await sendRequest(
+      HttpRequest(
+        url: url,
+        method: HttpMethod.Post,
+      ),
+    );
+  }
+
   Future<void> post<M extends AbstractModel>(
     String url,
     M model,

@@ -6,6 +6,7 @@ namespace Pensieve.Logic.Services.Film.Interfaces;
 
 public interface IFilmService : IMapperRepository<UserFilm, long>
 {
+    FilmStatusDTO GetFilmStatus();
     Task ApplyFilm();
     bool Exists();
     FilmDTO GetUserFilm();

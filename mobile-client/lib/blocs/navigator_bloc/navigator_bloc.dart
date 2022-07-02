@@ -1,7 +1,10 @@
+import 'dart:math';
+
 import 'package:equatable/equatable.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pensieve/router/routes.dart';
+import 'package:pensieve/screens/common/viewer_screen.dart';
 
 part 'navigator_event.dart';
 part 'navigator_state.dart';
@@ -33,8 +36,16 @@ class NavigatorBloc extends Bloc<NavigatorEvent, NavState> {
       (event, emit) => _simpleNavigate(
         RouteKey.Memory,
         emit,
-        push: false,
+        replace: false,
         args: event.memory,
+      ),
+    );
+    on<NavigateToViewerEvent>(
+      (event, emit) => _simpleNavigate(
+        RouteKey.Viewer,
+        emit,
+        replace: false,
+        args: event.input,
       ),
     );
 
@@ -69,12 +80,12 @@ class NavigatorBloc extends Bloc<NavigatorEvent, NavState> {
   void _simpleNavigate(
     RouteKey routeKey,
     Emitter<NavState> emit, {
-    bool push = true,
+    bool replace = true,
     dynamic args,
   }) {
     try {
       final route = routes.findByKey(routeKey);
-      if (push) {
+      if (replace) {
         navigator.currentState?.pushReplacementNamed(
           route.name,
           arguments: args,
@@ -88,7 +99,7 @@ class NavigatorBloc extends Bloc<NavigatorEvent, NavState> {
 
       List<RouteKey> prevs = [];
 
-      if (!push) {
+      if (!replace) {
         if (state is NavigatedState) {
           final navState = state as NavigatedState;
           prevs = [...navState.prevs, navState.routeKey];

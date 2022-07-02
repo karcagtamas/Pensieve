@@ -19,44 +19,26 @@ public class UserController
     }
 
     [HttpGet]
-    public List<UserListDTO> GetAll()
-    {
-        return userService.GetAllMapped<UserListDTO>().ToList();
-    }
+    public List<UserListDTO> GetAll() => userService.GetAllMapped<UserListDTO>().ToList();
 
     [HttpGet("{id}")]
-    public UserDTO Get(string id)
-    {
-        return userService.GetMapped<UserDTO>(id);
-    }
+    public UserDTO Get(string id) => userService.GetMapped<UserDTO>(id);
 
     [HttpPut("{id}")]
-    public void Update(string id, [FromBody] UserModel model)
-    {
-        userService.Update(id, model);
-    }
+    public void Update(string id, [FromBody] UserModel model) => userService.Update(id, model);
 
     [HttpGet("Current")]
-    public UserDTO Current()
-    {
-        return userService.GetCurrent<UserDTO>();
-    }
+    public UserDTO Current() => userService.GetCurrent<UserDTO>();
 
     [HttpGet("Exists")]
-    public bool Exists([FromQuery] string userName, [FromQuery] string email)
-    {
-        return userService.IsExist(userName, email, true);
-    }
+    public bool Exists([FromQuery] string userName, [FromQuery] string email) => userService.IsExist(userName, email, true);
+
+    [HttpGet("HasActualFilm")]
+    public UserActualFilmStatusDTO HasActualFilm() => new UserActualFilmStatusDTO { HasActualFilm = userService.GetCurrent<UserDTO>().HasActualFilm };
 
     [HttpPut("Image")]
-    public void UpdateImage([FromBody] byte[] image)
-    {
-        userService.UpdateImage(image);
-    }
+    public void UpdateImage([FromBody] byte[] image) => userService.UpdateImage(image);
 
     [HttpPut("Password")]
-    public async Task UpdatePassword([FromBody] UserPasswordModel model)
-    {
-        await userService.UpdatePassword(model);
-    }
+    public async Task UpdatePassword([FromBody] UserPasswordModel model) => await userService.UpdatePassword(model);
 }

@@ -42,32 +42,19 @@ class _MemoryScreenState extends State<MemoryScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.only(
-                          left: 8,
-                        ),
-                        child: Text(
-                          snapshot.data?.title ?? '',
-                          textAlign: TextAlign.left,
-                          style: TextStyle(
-                            color: Theme.of(context).primaryColor,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 20,
-                          ),
-                        ),
+                  Container(
+                    padding: const EdgeInsets.only(
+                      left: 8,
+                    ),
+                    child: Text(
+                      snapshot.data?.title ?? '',
+                      textAlign: TextAlign.left,
+                      style: TextStyle(
+                        color: Theme.of(context).primaryColor,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 20,
                       ),
-                      IconButton(
-                        onPressed: () {},
-                        icon: Icon(
-                          Icons.remove_red_eye,
-                          color: Theme.of(context).primaryColor,
-                        ),
-                        padding: const EdgeInsets.all(4),
-                      ),
-                    ],
+                    ),
                   ),
                   const SizedBox(
                     height: 20,
