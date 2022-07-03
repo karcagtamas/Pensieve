@@ -11,6 +11,7 @@ public class VideoService : IVideoService
 {
     private readonly static float videoWidth = 1024;
     private readonly static float videoHeight = 768;
+    private readonly static string extension = "mp4";
 
     public async Task<VideoResult?> VideoFromFiles(List<byte[]> images)
     {
@@ -18,7 +19,7 @@ public class VideoService : IVideoService
         {
             Directory.CreateDirectory("./temp");
         }
-        string tempFileName = $"{DateTime.Now:yyyy-MM-dd-HH-mm-ss}-{Guid.NewGuid()}.mp4";
+        string tempFileName = $"{DateTime.Now:yyyy-MM-dd-HH-mm-ss}-{Guid.NewGuid()}.{extension}";
         string tempPath = $".\\temp\\{tempFileName}";
 
         var frameSource = new RawVideoPipeSource(CreateFrames(images));
@@ -27,12 +28,11 @@ public class VideoService : IVideoService
             .OutputToFile(tempPath, true, options =>
             {
                 options
-                    .WithVideoCodec(VideoCodec.LibX265)
+                    .WithVideoCodec("vp9")
                     .WithVideoFilters(filterOptions =>
                     {
                         filterOptions.Scale(VideoSize.Hd);
                     })
-                    .WithAudioCodec(AudioCodec.Aac)
                     .WithVariableBitrate(4)
                     .WithConstantRateFactor(18)
                     .WithFramerate(10)
@@ -45,7 +45,7 @@ public class VideoService : IVideoService
             return new VideoResult
             {
                 Name = tempFileName,
-                Extension = "mp4",
+                Extension = extension,
                 Content = File.ReadAllBytes(tempPath),
                 Size = new FileInfo(tempPath).Length
             };

@@ -10,4 +10,5 @@ public interface IFilmService : IMapperRepository<UserFilm, long>
     Task ApplyFilm();
     bool Exists();
     FilmDTO GetUserFilm();
+    FilmDTO GetFilm(string id);
 }

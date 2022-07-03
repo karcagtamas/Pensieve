@@ -8,7 +8,7 @@ namespace Pensieve.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [Authorize]
-public class MemoryCategoryController
+public class MemoryCategoryController : ControllerBase
 {
     private readonly IMemoryCategoryService memoryCategoryService;
 

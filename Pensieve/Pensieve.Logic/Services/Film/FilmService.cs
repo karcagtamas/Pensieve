@@ -92,6 +92,17 @@ public class FilmService : MapperRepository<UserFilm, long, string>, IFilmServic
         return ObjectHelper.IsNotNull(film);
     }
 
+    public FilmDTO GetFilm(string id)
+    {
+        UserFilm film = ObjectHelper.OrElseThrow(GetList(x => x.FileStoreId == id).FirstOrDefault(), () => new ServerException("Film not found"));
+
+        var header = Mapper.Map<FilmHeaderDTO>(film);
+
+        var file = ObjectHelper.OrElseThrow(fileService.GetById(id), () => new ServerException("Video not found"));
+
+        return new FilmDTO(file, header);
+    }
+
     public FilmStatusDTO GetFilmStatus()
     {
         User user = ObjectHelper.OrElseThrow(Utils.GetCurrentUser<User>(), () => new ServerException("User not found"));

@@ -8,7 +8,7 @@ namespace Pensieve.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [Authorize]
-public class FilmController
+public class FilmController : ControllerBase
 {
     private readonly IFilmService filmService;
 

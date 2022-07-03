@@ -162,7 +162,12 @@ if (app.Environment.IsDevelopment())
 app.UseHttpInterceptor(opt =>
 {
     opt.OnlyApi = true;
-    opt.IgnoredPaths = new List<string> { @"\/api\/Memory\/Mongo\/File\/[a-z0-9A-Z]*\/Content", @"\/api\/Film\/Content"  };
+    opt.IgnoredPaths = new List<string> 
+    { 
+        @"\/api\/Memory\/Mongo\/File\/[a-z0-9A-Z]*\/Content", 
+        @"\/api\/Film\/Content", 
+        @"\/api\/Film\/Mongo\/[a-z0-9A-Z]*\/Content" 
+    };
 });
 
 if (bool.TrueString.Equals(builder.Configuration["HttpsRedirect"]))

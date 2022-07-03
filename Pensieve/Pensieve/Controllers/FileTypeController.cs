@@ -8,7 +8,7 @@ namespace Pensieve.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [Authorize]
-public class FileTypeController
+public class FileTypeController : ControllerBase
 {
     private readonly IFileTypeService fileTypeService;
 

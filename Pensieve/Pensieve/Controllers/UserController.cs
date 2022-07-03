@@ -9,7 +9,7 @@ namespace Pensieve.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [Authorize]
-public class UserController
+public class UserController : ControllerBase
 {
     private readonly IUserService userService;
 
