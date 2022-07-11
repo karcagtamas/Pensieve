@@ -1,0 +1,37 @@
+{
+  "Kestrel": {
+    "Endpoints": {
+      "Http": {
+        "Url": "http://0.0.0.0:8080"
+      },
+      "Https": {
+        "Url": "http://0.0.0.0:8081"
+      }
+    }
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "ConnectionStrings": {
+    "Default": "server=localhost;port=3306;database=pensieve;user=root;password=root"
+  },
+  "Jwt": {
+    "Key": "KarcagS.Pensieve0123456789",
+    "Issuer": "KarcagS",
+    "ExpirationInMinutes": 60
+  },
+  "Migration": true,
+  "HttpsRedirect": false,
+  "Utils": {
+  },
+  "Mongo": {
+    "ConnectionString": "mongodb://localhost:27017",
+    "DatabaseName": "Pensieve",
+    "CollectionNames": {
+      "Files": "Files"
+    }
+  }
+}

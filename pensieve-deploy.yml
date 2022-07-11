@@ -1,0 +1,16 @@
+trigger:
+  - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: Docker@2
+    displayName: "Dockerizing API"
+    inputs:
+      containerRegistry: "DockerHub"
+      repository: "karcagtamas/pensieve"
+      command: "buildAndPush"
+      Dockerfile: "./Dockerfile"
+      buildContext: "."
+      tags: "latest"
