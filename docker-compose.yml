@@ -2,6 +2,8 @@ version: '3.4'
 
 volumes:
   db:
+  mdb:
+  mconf:
 
 networks:
   app:
@@ -20,11 +22,21 @@ services:
       - app
     container_name: pensieve-database
 
+  mongodb:
+    image: mongo
+    volumes:
+      - mdb:/data/db
+      - mconf:/data/configdb
+    networks:
+      - app
+    container_name: pensieve-mongodb
+
   backend:
     image: karcagtamas/pensieve
     container_name: pensieve
     depends_on:
       - database
+      - mongodb
     ports:
       - "0.0.0.0:9888:8080"
       - "0.0.0.0:9889:8081"
