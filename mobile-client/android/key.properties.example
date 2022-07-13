@@ -1,0 +1,4 @@
+storePassword=<key password>
+keyPassword=<key password>
+keyAlias=upload
+storeFile=<path of store file>
