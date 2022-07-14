@@ -49,3 +49,13 @@ services:
       - DBHOST=database
     networks:
       - app
+
+  adminer:
+    image: adminer
+    container_name: pensieve-adminer
+    ports:
+      - "0.0.0.0:82:8080"
+    networks:
+      - app
+    depends_on:
+      - database

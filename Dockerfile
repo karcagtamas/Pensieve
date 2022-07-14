@@ -3,6 +3,8 @@ WORKDIR /app
 EXPOSE 8080
 EXPOSE 8081
 
+RUN apt-get update && apt-get install -y libgdiplus && apt-get install -y ffmpeg
+
 FROM mcr.microsoft.com/dotnet/sdk:6.0 as build
 WORKDIR /src
 
