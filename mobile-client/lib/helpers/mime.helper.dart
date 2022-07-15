@@ -1,5 +1,5 @@
 import 'package:file_picker/file_picker.dart';
-import 'package:pensieve/dtos/memory_maker/file_type.dto.dart';
+import 'package:pensieve/dtos/memories/file_type.dto.dart';
 
 class MimeHelper {
   static Map<String, List<String>> fileTypes = {

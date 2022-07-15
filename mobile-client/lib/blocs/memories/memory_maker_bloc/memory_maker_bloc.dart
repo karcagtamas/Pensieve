@@ -1,7 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:pensieve/models/memory_maker/memory.model.dart';
-import 'package:pensieve/repositories/memory_maker/memory_repository.dart';
+import 'package:pensieve/repositories/memories/memory_repository.dart';
 
 part 'memory_maker_event.dart';
 part 'memory_maker_state.dart';

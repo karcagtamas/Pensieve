@@ -1,6 +1,5 @@
-import 'package:pensieve/dtos/memory_maker/memory_category.dto.dart';
-import 'package:pensieve/dtos/memory_maker/memory_decade.dto.dart';
-import 'package:pensieve/dtos/memory_maker/memory_list.dto.dart';
+import 'package:pensieve/dtos/memories/memory_decade.dto.dart';
+import 'package:pensieve/dtos/memories/memory_list.dto.dart';
 
 class MemoryDecadeWrapperDTO {
   late MemoryDecadeDTO decade;

@@ -6,9 +6,9 @@ import 'package:pensieve/components/common/basic_input.dart';
 import 'package:pensieve/components/common/icon_switch.dart';
 import 'package:pensieve/components/memories/memory_viewer/memory_category_row.dart';
 import 'package:pensieve/components/memories/memory_viewer/memory_decade_row.dart';
-import 'package:pensieve/dtos/memory_maker/memory_category_wrapper.dto.dart';
-import 'package:pensieve/dtos/memory_maker/memory_decade_wrapper.dto.dart';
-import 'package:pensieve/repositories/memory_maker/memory_repository.dart';
+import 'package:pensieve/dtos/memories/memory_category_wrapper.dto.dart';
+import 'package:pensieve/dtos/memories/memory_decade_wrapper.dto.dart';
+import 'package:pensieve/repositories/memories/memory_repository.dart';
 
 class MemoriesScreen extends StatefulWidget {
   const MemoriesScreen({Key? key}) : super(key: key);

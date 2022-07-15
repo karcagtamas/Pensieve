@@ -1,4 +1,4 @@
-import 'package:pensieve/dtos/memory_maker/file_type_light.dto.dart';
+import 'package:pensieve/dtos/memories/file_type_light.dto.dart';
 
 class FileHeaderDTO {
   late String id;

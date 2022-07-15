@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Pensieve.DataAccess.Enums;
 using Pensieve.Logic.DTOs.MemoryMaker;
 using Pensieve.Logic.Services.MemoryMaker.Interfaces;
 
@@ -18,14 +19,8 @@ public class FileTypeController : ControllerBase
     }
 
     [HttpGet]
-    public List<FileTypeDTO> GetAll()
-    {
-        return fileTypeService.GetAllMapped<FileTypeDTO>().ToList();
-    }
+    public List<FileTypeDTO> GetAll([FromQuery] bool available) => fileTypeService.GetMappedList<FileTypeDTO>(x => !available || x.Id == (int)FileTypeId.Image).ToList();
 
     [HttpGet("{id:int}")]
-    public FileTypeDTO Get(int id)
-    {
-        return fileTypeService.GetMapped<FileTypeDTO>(id);
-    }
+    public FileTypeDTO Get(int id) => fileTypeService.GetMapped<FileTypeDTO>(id);
 }

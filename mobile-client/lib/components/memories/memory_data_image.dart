@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pensieve/blocs/navigator_bloc/navigator_bloc.dart';
 import 'package:pensieve/components/memories/memory_image.dart' as mimg;
-import 'package:pensieve/dtos/memory_maker/file_header.dto.dart';
-import 'package:pensieve/repositories/memory_maker/memory_repository.dart';
+import 'package:pensieve/dtos/memories/file_header.dto.dart';
+import 'package:pensieve/repositories/memories/memory_repository.dart';
 import 'package:pensieve/screens/common/viewer_screen.dart';
 
 class MemoryDataImage extends StatelessWidget {

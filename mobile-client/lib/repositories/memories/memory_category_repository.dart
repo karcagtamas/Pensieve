@@ -1,4 +1,4 @@
-import 'package:pensieve/dtos/memory_maker/memory_category.dto.dart';
+import 'package:pensieve/dtos/memories/memory_category.dto.dart';
 import 'package:pensieve/repositories/abstract_repository.dart';
 
 class MemoryCategoryRepository extends AbstractRepository {

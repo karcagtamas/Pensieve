@@ -1,5 +1,5 @@
-import 'package:pensieve/dtos/memory_maker/memory_category.dto.dart';
-import 'package:pensieve/dtos/memory_maker/memory_list.dto.dart';
+import 'package:pensieve/dtos/memories/memory_category.dto.dart';
+import 'package:pensieve/dtos/memories/memory_list.dto.dart';
 
 class MemoryCategoryWrapperDTO {
   late MemoryCategoryDTO category;

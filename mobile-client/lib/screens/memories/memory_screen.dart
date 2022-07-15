@@ -3,11 +3,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:pensieve/blocs/navigator_bloc/navigator_bloc.dart';
 import 'package:pensieve/components/memories/memory_data_image.dart';
-import 'package:pensieve/dtos/memory_maker/memory.dto.dart';
+import 'package:pensieve/dtos/memories/memory.dto.dart';
 import 'package:pensieve/helpers/confirm.helper.dart';
 import 'package:pensieve/helpers/snackbar.helper.dart';
 import 'package:pensieve/layouts/layout.helper.dart';
-import 'package:pensieve/repositories/memory_maker/memory_repository.dart';
+import 'package:pensieve/repositories/memories/memory_repository.dart';
 import 'package:pensieve/router/routes.dart';
 
 class MemoryScreen extends StatefulWidget {

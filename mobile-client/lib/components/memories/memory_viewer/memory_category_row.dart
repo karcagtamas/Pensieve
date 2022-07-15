@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pensieve/blocs/navigator_bloc/navigator_bloc.dart';
 import 'package:pensieve/components/memories/memory_viewer/memory_row_item.dart';
-import 'package:pensieve/dtos/memory_maker/memory_category_wrapper.dto.dart';
+import 'package:pensieve/dtos/memories/memory_category_wrapper.dto.dart';
 
 class MemoryCategoryRow extends StatelessWidget {
   final MemoryCategoryWrapperDTO group;

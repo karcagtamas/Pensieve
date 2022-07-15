@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:pensieve/dtos/memory_maker/memory_list.dto.dart';
+import 'package:pensieve/dtos/memories/memory_list.dto.dart';
 import 'package:pensieve/helpers/storage.helper.dart';
-import 'package:pensieve/repositories/memory_maker/memory_repository.dart';
+import 'package:pensieve/repositories/memories/memory_repository.dart';
 
 class MemoryRowItem extends StatefulWidget {
   final MemoryListDTO memory;

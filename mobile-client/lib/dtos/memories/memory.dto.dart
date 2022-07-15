@@ -1,5 +1,5 @@
-import 'package:pensieve/dtos/memory_maker/file_header.dto.dart';
-import 'package:pensieve/dtos/memory_maker/memory_category.dto.dart';
+import 'package:pensieve/dtos/memories/file_header.dto.dart';
+import 'package:pensieve/dtos/memories/memory_category.dto.dart';
 
 class MemoryDTO {
   late int id;

@@ -1,4 +1,4 @@
-import 'package:pensieve/dtos/memory_maker/extension.dto.dart';
+import 'package:pensieve/dtos/memories/extension.dto.dart';
 
 class FileTypeDTO {
   late int id;

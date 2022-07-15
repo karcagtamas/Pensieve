@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pensieve/components/common/authenticated_image.dart';
-import 'package:pensieve/repositories/memory_maker/memory_repository.dart';
+import 'package:pensieve/repositories/memories/memory_repository.dart';
 
 class MemoryImage extends StatelessWidget {
   final String id;

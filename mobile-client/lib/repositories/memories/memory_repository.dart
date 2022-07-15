@@ -1,7 +1,7 @@
-import 'package:pensieve/dtos/memory_maker/file.dto.dart';
-import 'package:pensieve/dtos/memory_maker/memory.dto.dart';
-import 'package:pensieve/dtos/memory_maker/memory_category_wrapper.dto.dart';
-import 'package:pensieve/dtos/memory_maker/memory_decade_wrapper.dto.dart';
+import 'package:pensieve/dtos/memories/file.dto.dart';
+import 'package:pensieve/dtos/memories/memory.dto.dart';
+import 'package:pensieve/dtos/memories/memory_category_wrapper.dto.dart';
+import 'package:pensieve/dtos/memories/memory_decade_wrapper.dto.dart';
 import 'package:pensieve/models/memory_maker/memory.model.dart';
 import 'package:pensieve/repositories/abstract_repository.dart';
 

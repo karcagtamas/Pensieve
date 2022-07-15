@@ -4,7 +4,7 @@ import 'package:pensieve/blocs/memories/memory_maker_bloc/memory_maker_bloc.dart
 import 'package:pensieve/helpers/screen.helper.dart';
 import 'package:pensieve/helpers/tab.helper.dart';
 import 'package:pensieve/layouts/main_layout.dart';
-import 'package:pensieve/repositories/memory_maker/memory_repository.dart';
+import 'package:pensieve/repositories/memories/memory_repository.dart';
 import 'package:pensieve/repositories/user_repository.dart';
 import 'package:pensieve/router/routes.dart';
 import 'package:pensieve/screens/film/film_screen.dart';

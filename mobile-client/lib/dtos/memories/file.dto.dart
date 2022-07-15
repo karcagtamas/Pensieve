@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:pensieve/dtos/memory_maker/file_header.dto.dart';
+import 'package:pensieve/dtos/memories/file_header.dto.dart';
 
 class FileDTO {
   late FileHeaderDTO header;

@@ -1,23 +1,18 @@
 import 'dart:typed_data';
 
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mime/mime.dart';
 import 'package:pensieve/blocs/memories/memory_maker_bloc/memory_maker_bloc.dart';
 import 'package:pensieve/components/common/basic_checkbox.dart';
 import 'package:pensieve/components/common/basic_input.dart';
 import 'package:pensieve/components/common/basic_select.dart';
-import 'package:pensieve/components/memories/memory_quick_image.dart';
-import 'package:pensieve/dtos/memory_maker/file_type.dto.dart';
-import 'package:pensieve/dtos/memory_maker/memory_category.dto.dart';
-import 'package:pensieve/helpers/mime.helper.dart';
+import 'package:pensieve/components/memories/file_handler.dart';
+import 'package:pensieve/dtos/memories/memory_category.dto.dart';
 import 'package:pensieve/helpers/snackbar.helper.dart';
 import 'package:pensieve/models/memory_maker/file.model.dart';
 import 'package:pensieve/models/memory_maker/memory.model.dart';
-import 'package:pensieve/repositories/memory_maker/file_type_repository.dart';
-import 'package:pensieve/repositories/memory_maker/memory_category_repository.dart';
+import 'package:pensieve/repositories/memories/memory_category_repository.dart';
 
 class MemoryMakerScreen extends StatefulWidget {
   const MemoryMakerScreen({Key? key}) : super(key: key);
@@ -63,24 +58,13 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              GridView.count(
-                shrinkWrap: true,
-                crossAxisCount: 3,
-                primary: false,
-                padding: const EdgeInsets.all(8),
-                crossAxisSpacing: 8,
-                mainAxisSpacing: 8,
-                children: [
-                  ..._files.map(
-                    (x) => MemoryQuickImage(
-                      onTap: () => _openAddImage(context),
-                      imagePath: x.file.path,
-                    ),
-                  ),
-                  MemoryQuickImage(
-                    onTap: () => _openAddImage(context),
-                  ),
-                ],
+              FileHandler(
+                files: _files,
+                onUpdate: (files) {
+                  setState(() {
+                    _files = files;
+                  });
+                },
               ),
               const SizedBox(
                 height: 20,
@@ -210,100 +194,6 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
         .add(MemoryMakerSaveButtonPressed(model));
   }
 
-  void _openAddImage(BuildContext ctx) async {
-    showModalBottomSheet<FileTypeDTO>(
-      context: ctx,
-      builder: (ctx) {
-        final fileTypeRepository =
-            RepositoryProvider.of<FileTypeRepository>(ctx);
-
-        return FutureBuilder<List<FileTypeDTO>>(
-          future: fileTypeRepository.getAllType(),
-          builder: (ctx, snapshot) {
-            final list = snapshot.data ?? List.empty();
-            return Padding(
-              padding: const EdgeInsets.all(4.0),
-              child: Wrap(
-                children: [
-                  ...list.map((e) {
-                    return ListTile(
-                      title: Text(
-                        e.title,
-                        style: TextStyle(
-                          color: Theme.of(context).primaryColor,
-                        ),
-                      ),
-                      onTap: () {
-                        Navigator.of(ctx).pop(e);
-                      },
-                    );
-                  }),
-                ],
-              ),
-            );
-          },
-        );
-      },
-      isDismissible: false,
-    ).then((value) {
-      if (value != null) {
-        _addImage(ctx, value);
-      }
-    });
-  }
-
-  void _addImage(
-    BuildContext ctx,
-    FileTypeDTO dto,
-  ) {
-    FilePicker.platform
-        .pickFiles(
-      type: FileType.custom,
-      allowedExtensions: MimeHelper.getExtensions(dto),
-      allowMultiple: true,
-      withData: true,
-    )
-        .then((res) {
-      if (res != null) {
-        final files = res.files
-            .where(
-                (element) => element.extension != null && element.path != null)
-            .map(
-              (e) => AddedFile(
-                file: e,
-                fileType: dto,
-              ),
-            );
-
-        if (files.length != res.files.length) {
-          SnackbarHelper.showError(
-            ctx,
-            'Some file cannot be added.',
-          );
-          return;
-        }
-
-        setState(() {
-          _files = [..._files, ...files];
-        });
-      }
-    }).onError((error, stackTrace) {
-      if (error is PlatformException) {
-        if (error.code == "read_external_storage_denied") {
-          SnackbarHelper.showError(
-            ctx,
-            'External read denied.',
-          );
-        } else {
-          SnackbarHelper.showError(
-            ctx,
-            'Error during file reading.',
-          );
-        }
-      }
-    });
-  }
-
   void _clear() {
     setState(() {
       _files = [];
@@ -313,11 +203,4 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
       _descriptionController.clear();
     });
   }
-}
-
-class AddedFile {
-  final PlatformFile file;
-  final FileTypeDTO fileType;
-
-  const AddedFile({required this.file, required this.fileType});
 }

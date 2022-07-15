@@ -1,4 +1,4 @@
-import 'package:pensieve/dtos/memory_maker/file_type.dto.dart';
+import 'package:pensieve/dtos/memories/file_type.dto.dart';
 import 'package:pensieve/repositories/abstract_repository.dart';
 
 class FileTypeRepository extends AbstractRepository {
@@ -6,8 +6,14 @@ class FileTypeRepository extends AbstractRepository {
 
   FileTypeRepository(RepositorySettings settings) : super(settings);
 
-  Future<List<FileTypeDTO>> getAllType() {
-    return getList(segment, FileTypeDTO.fromJSON);
+  Future<List<FileTypeDTO>> getAllType(bool available) {
+    return getList(
+      segment,
+      FileTypeDTO.fromJSON,
+      queryParams: {
+        "available": available,
+      },
+    );
   }
 
   Future<FileTypeDTO?> getType(int id) {
