@@ -70,6 +70,14 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         primarySwatch: AppColors.main,
         useMaterial3: true,
+        sliderTheme: const SliderThemeData(
+          trackHeight: 2,
+          trackShape: RoundedRectSliderTrackShape(),
+          thumbShape: RoundSliderThumbShape(enabledThumbRadius: 8),
+          overlayShape: RoundSliderOverlayShape(overlayRadius: 18),
+          tickMarkShape: RoundSliderTickMarkShape(),
+          valueIndicatorShape: PaddleSliderValueIndicatorShape(),
+        ),
       ),
       navigatorKey: navigatorStateKey,
       builder: (ctx, widget) => MultiRepositoryProvider(

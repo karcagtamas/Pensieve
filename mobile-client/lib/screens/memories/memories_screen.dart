@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:pensieve/components/common/basic_input.dart';
+import 'package:pensieve/components/common/inputs/basic_input.dart';
 import 'package:pensieve/components/common/icon_switch.dart';
 import 'package:pensieve/components/memories/memory_viewer/memory_category_row.dart';
 import 'package:pensieve/components/memories/memory_viewer/memory_decade_row.dart';

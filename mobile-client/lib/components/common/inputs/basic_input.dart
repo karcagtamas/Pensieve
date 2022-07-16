@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:pensieve/components/common/decoration.dart';
+import 'package:pensieve/components/common/inputs/decoration.dart';
 
 class BasicInput extends StatefulWidget {
   final TextEditingController textEditingController;

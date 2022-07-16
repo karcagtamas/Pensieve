@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:pensieve/components/common/decoration.dart';
+import 'package:pensieve/components/common/inputs/decoration.dart';
 
 class BasicSelect<T, TKey> extends StatefulWidget {
   final String labelText;

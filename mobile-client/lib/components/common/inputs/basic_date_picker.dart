@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:pensieve/components/common/basic_input.dart';
+import 'package:pensieve/components/common/inputs/basic_input.dart';
 
 class BasicDatePicker extends StatefulWidget {
   final TextEditingController dateController;
