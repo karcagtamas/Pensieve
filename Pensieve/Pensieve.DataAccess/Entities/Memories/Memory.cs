@@ -15,13 +15,16 @@ public class Memory : IEntity<long>
 
     [Required]
     [User(onlyInit: true)]
-    public string OwnerId { get; set; } = default!;
+    public string CreatorId { get; set; } = default!;
 
     [Required]
     public int CategoryId { get; set; }
 
     [Required]
     public DateTime DateTime { get; set; }
+
+    [Required]
+    public int TimelineId { get; set; }
 
     public string? Place { get; set; }
     public string? MusicLink { get; set; }
@@ -33,9 +36,8 @@ public class Memory : IEntity<long>
 
     public int? FilmOrder { get; set; }
 
-    public virtual User Owner { get; set; } = default!;
+    public virtual User Creator { get; set; } = default!;
     public virtual MemoryCategory Category { get; set; } = default!;
+    public virtual Timeline Timeline { get; set; } = default!;
     public virtual ICollection<MemoryFile> Files { get; set; } = default!;
-    public virtual ICollection<MemoryPerson> People { get; set; } = default!;
-
 }

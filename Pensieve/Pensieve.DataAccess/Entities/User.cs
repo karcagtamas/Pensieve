@@ -35,13 +35,11 @@ public class User : IdentityUser<string>, IEntity<string>
 
     public virtual User? Parent { get; set; }
     public virtual ICollection<FileContent> CreatedFiles { get; set; } = default!;
-    public virtual ICollection<UserSubscription> Subscriptions { get; set; } = default!;
-    public virtual ICollection<MemoryShareFlow> SentMemories { get; set; } = default!;
-    public virtual ICollection<MemoryShareFlow> ReceivedMemories { get; set; } = default!;
-    public virtual ICollection<MemoryPerson> ConnectedMemories { get; set; } = default!;
     public virtual ICollection<User> Children { get; set; } = default!;
     public virtual ICollection<RefreshToken> RefreshTokens { get; set; } = default!;
-    public virtual ICollection<Memory> Memories { get; set; } = default!;
+    public virtual ICollection<Memory> CreatedMemories { get; set; } = default!;
+    public virtual ICollection<UserTimeline> Timelines { get; set; } = default!;
+    public virtual ICollection<Timeline> CreatedTimelines { get; set; } = default!;
     public virtual UserFilm Film { get; set; } = default!;
 
 }

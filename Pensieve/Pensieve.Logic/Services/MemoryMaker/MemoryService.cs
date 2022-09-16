@@ -30,7 +30,7 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
     public void CreateWithFiles(MemoryModel model)
     {
         var user = Utils.GetCurrentUser<User>();
-        var lastOrder = user.Memories.Where(x => x.FilmOrder is not null)
+        var lastOrder = user.CreatedMemories.Where(x => x.FilmOrder is not null)
             .OrderBy(x => x.FilmOrder)
             .LastOrDefault();
 
@@ -55,7 +55,7 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
     {
         var user = ObjectHelper.OrElseThrow(Utils.GetCurrentUserId(), () => new ServerException("User not found"));
 
-        var list = GetList(x => x.OwnerId == user && (queryText == null || x.Title.Contains(queryText))).ToList();
+        var list = GetList(x => x.CreatorId == user && (queryText == null || x.Title.Contains(queryText))).ToList();
 
         var mappedList = list.Select(x =>
         {
@@ -120,7 +120,7 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
         int current = 0;
         do
         {
-            var list = GetList(x => x.OwnerId == user.Id && (queryText == null || x.Title.Contains(queryText)) && x.DateTime.Year >= startYear + 10 * current && x.DateTime.Year < startYear + 10 * (current + 1)).ToList();
+            var list = GetList(x => x.CreatorId == user.Id && (queryText == null || x.Title.Contains(queryText)) && x.DateTime.Year >= startYear + 10 * current && x.DateTime.Year < startYear + 10 * (current + 1)).ToList();
 
             var mappedList = list.Select(x =>
             {

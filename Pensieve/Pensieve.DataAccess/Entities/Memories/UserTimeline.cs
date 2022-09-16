@@ -1,15 +1,15 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
 namespace Pensieve.DataAccess.Entities.Memories;
 
-public class MemoryPerson
+public class UserTimeline
 {
     [Required]
-    public long MemoryId { get; set; }
+    public int TimelineId { get; set; }
 
     [Required]
     public string UserId { get; set; } = default!;
 
-    public virtual Memory Memory { get; set; } = default!;
+    public virtual Timeline Timeline { get; set; } = default!;
     public virtual User User { get; set; } = default!;
 }

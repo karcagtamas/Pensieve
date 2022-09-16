@@ -9,19 +9,17 @@ namespace Pensieve.DataAccess;
 
 public class DatabaseContext : IdentityDbContext<User, Role, string>
 {
-    public DbSet<UserSubscription> UserSubscriptions { get; set; } = default!;
-    public DbSet<Subscription> Subscriptions { get; set; } = default!;
     public DbSet<RefreshToken> RefreshTokens { get; set; } = default!;
 
 
     public DbSet<Memory> Memories { get; set; } = default!;
     public DbSet<MemoryCategory> MemoryCategories { get; set; } = default!;
     public DbSet<MemoryFile> MemoryFiles { get; set; } = default!;
-    public DbSet<MemoryPerson> MemoryPeople { get; set; } = default!;
-    public DbSet<MemoryShareFlow> MemoryShareFlows { get; set; } = default!;
     public DbSet<FileContent> Files { get; set; } = default!;
     public DbSet<FileType> FileTypes { get; set; } = default!;
     public DbSet<EnabledExtension> EnabledExtensions { get; set; } = default!;
+    public DbSet<Timeline> Timelines { get; set; } = default!;
+    public DbSet<UserTimeline> UserTimelines { get; set; } = default!;
 
     public DbSet<UserFilm> Films { get; set; } = default!;
 
@@ -44,7 +42,7 @@ public class DatabaseContext : IdentityDbContext<User, Role, string>
         modelBuilder.Entity<User>()
             .HasOne(x => x.Parent)
             .WithMany(x => x.Children)
-            .OnDelete(DeleteBehavior.ClientCascade);
+            .OnDelete(DeleteBehavior.Cascade);
 
         // Refresh token
         modelBuilder.Entity<RefreshToken>()
@@ -54,67 +52,63 @@ public class DatabaseContext : IdentityDbContext<User, Role, string>
             .HasOne(x => x.User)
             .WithMany(x => x.RefreshTokens)
             .IsRequired()
-            .OnDelete(DeleteBehavior.ClientCascade);
-
-        // Subscriptions
-        modelBuilder.Entity<UserSubscription>()
-            .HasKey(x => new { x.UserId, x.SubscriptionId });
-        modelBuilder.Entity<UserSubscription>()
-            .HasOne(x => x.Subscription)
-            .WithMany(x => x.Users)
-            .IsRequired()
-            .OnDelete(DeleteBehavior.ClientCascade);
-        modelBuilder.Entity<UserSubscription>()
-            .HasOne(x => x.User)
-            .WithMany(x => x.Subscriptions)
-            .IsRequired()
-            .OnDelete(DeleteBehavior.ClientCascade);
+            .OnDelete(DeleteBehavior.Cascade);
 
         // Memories
-        modelBuilder.Entity<Memory>()
-            .HasOne(x => x.Owner)
-            .WithMany(x => x.Memories)
-            .IsRequired()
-            .OnDelete(DeleteBehavior.ClientCascade);
-        modelBuilder.Entity<Memory>()
-            .HasOne(x => x.Category)
-            .WithMany(x => x.Memories)
-            .IsRequired()
-            .OnDelete(DeleteBehavior.Restrict);
-        modelBuilder.Entity<MemoryPerson>()
-            .HasKey(x => new { x.UserId, x.MemoryId });
-        modelBuilder.Entity<MemoryPerson>()
-            .HasOne(x => x.User)
-            .WithMany(x => x.ConnectedMemories)
-            .IsRequired()
-            .OnDelete(DeleteBehavior.ClientCascade);
-        modelBuilder.Entity<MemoryPerson>()
-            .HasOne(x => x.Memory)
-            .WithMany(x => x.People)
-            .IsRequired()
-            .OnDelete(DeleteBehavior.ClientCascade);
+        modelBuilder.Entity<Memory>(memory =>
+        {
+            memory
+                .HasOne(x => x.Creator)
+                .WithMany(x => x.CreatedMemories)
+                .IsRequired()
+                .OnDelete(DeleteBehavior.Cascade);
+            memory
+                .HasOne(x => x.Category)
+                .WithMany(x => x.Memories)
+                .IsRequired()
+                .OnDelete(DeleteBehavior.Restrict);
+            memory
+                .HasOne(x => x.Timeline)
+                .WithMany(x => x.Memories)
+                .IsRequired()
+                .OnDelete(DeleteBehavior.Cascade);
+        });
         modelBuilder.Entity<MemoryFile>()
             .HasKey(x => new { x.FileId, x.MemoryId });
         modelBuilder.Entity<MemoryFile>()
             .HasOne(x => x.Memory)
             .WithMany(x => x.Files)
             .IsRequired()
-            .OnDelete(DeleteBehavior.ClientCascade);
+            .OnDelete(DeleteBehavior.Cascade);
         modelBuilder.Entity<MemoryFile>()
             .HasOne(x => x.File)
             .WithMany(x => x.Memories)
             .IsRequired()
-            .OnDelete(DeleteBehavior.ClientCascade);
-        modelBuilder.Entity<MemoryShareFlow>()
-            .HasOne(x => x.Sender)
-            .WithMany(x => x.SentMemories)
-            .IsRequired()
-            .OnDelete(DeleteBehavior.ClientCascade);
-        modelBuilder.Entity<MemoryShareFlow>()
-            .HasOne(x => x.Receiver)
-            .WithMany(x => x.ReceivedMemories)
-            .IsRequired()
-            .OnDelete(DeleteBehavior.ClientCascade);
+            .OnDelete(DeleteBehavior.Cascade);
+
+        // Timelines
+        modelBuilder.Entity<Timeline>(timeline =>
+        {
+            timeline
+                .HasOne(x => x.Creator)
+                .WithMany(x => x.CreatedTimelines)
+                .IsRequired()
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+        modelBuilder.Entity<UserTimeline>(userTimeline =>
+        {
+            userTimeline.HasKey(x => new { x.UserId, x.TimelineId });
+            userTimeline
+                .HasOne(x => x.User)
+                .WithMany(x => x.Timelines)
+                .IsRequired()
+                .OnDelete(DeleteBehavior.Cascade);
+            userTimeline
+                .HasOne(x => x.Timeline)
+                .WithMany(x => x.Users)
+                .IsRequired()
+                .OnDelete(DeleteBehavior.Cascade);
+        });
 
         // Files
         modelBuilder.Entity<FileContent>()
@@ -131,7 +125,7 @@ public class DatabaseContext : IdentityDbContext<User, Role, string>
             .HasOne(x => x.FileType)
             .WithMany(x => x.Extensions)
             .IsRequired()
-            .OnDelete(DeleteBehavior.ClientCascade);
+            .OnDelete(DeleteBehavior.Cascade);
 
 
         modelBuilder.Entity<MemoryCategory>()
@@ -161,6 +155,6 @@ public class DatabaseContext : IdentityDbContext<User, Role, string>
             .HasOne(x => x.User)
             .WithOne(x => x.Film)
             .IsRequired()
-            .OnDelete(DeleteBehavior.ClientCascade);
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }

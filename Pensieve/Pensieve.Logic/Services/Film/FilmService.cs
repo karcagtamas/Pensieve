@@ -42,7 +42,7 @@ public class FilmService : MapperRepository<UserFilm, long, string>, IFilmServic
             return;
         }
 
-        List<DataAccess.Entities.Memories.Memory> memories = memoryService.GetList(x => x.OwnerId == user.Id && x.FilmOrder != null)
+        List<DataAccess.Entities.Memories.Memory> memories = memoryService.GetList(x => x.CreatorId == user.Id && x.FilmOrder != null)
             .OrderBy(x => x.FilmOrder)
             .ToList();
 
@@ -106,7 +106,7 @@ public class FilmService : MapperRepository<UserFilm, long, string>, IFilmServic
     public FilmStatusDTO GetFilmStatus()
     {
         User user = ObjectHelper.OrElseThrow(Utils.GetCurrentUser<User>(), () => new ServerException("User not found"));
-        var hasFilmMemory = memoryService.GetList(x => x.OwnerId == user.Id && x.FilmOrder != null).Any();
+        var hasFilmMemory = memoryService.GetList(x => x.CreatorId == user.Id && x.FilmOrder != null).Any();
 
         var exists = Exists();
 

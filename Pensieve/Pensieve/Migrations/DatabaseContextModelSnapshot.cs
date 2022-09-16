@@ -16,7 +16,7 @@ namespace Pensieve.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "6.0.6")
+                .HasAnnotation("ProductVersion", "6.0.9")
                 .HasAnnotation("Relational:MaxIdentifierLength", 64);
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -146,7 +146,7 @@ namespace Pensieve.Migrations
                     b.ToTable("Films");
                 });
 
-            modelBuilder.Entity("Pensieve.DataAccess.Entities.MemoryMaker.EnabledExtension", b =>
+            modelBuilder.Entity("Pensieve.DataAccess.Entities.Memories.EnabledExtension", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -192,7 +192,7 @@ namespace Pensieve.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Pensieve.DataAccess.Entities.MemoryMaker.FileContent", b =>
+            modelBuilder.Entity("Pensieve.DataAccess.Entities.Memories.FileContent", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("varchar(255)");
@@ -220,7 +220,7 @@ namespace Pensieve.Migrations
                     b.ToTable("Files");
                 });
 
-            modelBuilder.Entity("Pensieve.DataAccess.Entities.MemoryMaker.FileType", b =>
+            modelBuilder.Entity("Pensieve.DataAccess.Entities.Memories.FileType", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -247,7 +247,7 @@ namespace Pensieve.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Pensieve.DataAccess.Entities.MemoryMaker.Memory", b =>
+            modelBuilder.Entity("Pensieve.DataAccess.Entities.Memories.Memory", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -255,6 +255,10 @@ namespace Pensieve.Migrations
 
                     b.Property<int>("CategoryId")
                         .HasColumnType("int");
+
+                    b.Property<string>("CreatorId")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
 
                     b.Property<DateTime>("DateTime")
                         .HasColumnType("datetime(6)");
@@ -272,15 +276,14 @@ namespace Pensieve.Migrations
                     b.Property<string>("MusicLink")
                         .HasColumnType("longtext");
 
-                    b.Property<string>("OwnerId")
-                        .IsRequired()
-                        .HasColumnType("varchar(255)");
-
                     b.Property<string>("Place")
                         .HasColumnType("longtext");
 
                     b.Property<string>("Tags")
                         .HasColumnType("longtext");
+
+                    b.Property<int>("TimelineId")
+                        .HasColumnType("int");
 
                     b.Property<string>("Title")
                         .IsRequired()
@@ -291,12 +294,14 @@ namespace Pensieve.Migrations
 
                     b.HasIndex("CategoryId");
 
-                    b.HasIndex("OwnerId");
+                    b.HasIndex("CreatorId");
+
+                    b.HasIndex("TimelineId");
 
                     b.ToTable("Memories");
                 });
 
-            modelBuilder.Entity("Pensieve.DataAccess.Entities.MemoryMaker.MemoryCategory", b =>
+            modelBuilder.Entity("Pensieve.DataAccess.Entities.Memories.MemoryCategory", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -347,7 +352,7 @@ namespace Pensieve.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Pensieve.DataAccess.Entities.MemoryMaker.MemoryFile", b =>
+            modelBuilder.Entity("Pensieve.DataAccess.Entities.Memories.MemoryFile", b =>
                 {
                     b.Property<string>("FileId")
                         .HasColumnType("varchar(255)");
@@ -368,50 +373,42 @@ namespace Pensieve.Migrations
                     b.ToTable("MemoryFiles");
                 });
 
-            modelBuilder.Entity("Pensieve.DataAccess.Entities.MemoryMaker.MemoryPerson", b =>
+            modelBuilder.Entity("Pensieve.DataAccess.Entities.Memories.Timeline", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("Creation")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("CreatorId")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<bool>("Private")
+                        .HasColumnType("tinyint(1)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatorId");
+
+                    b.ToTable("Timelines");
+                });
+
+            modelBuilder.Entity("Pensieve.DataAccess.Entities.Memories.UserTimeline", b =>
                 {
                     b.Property<string>("UserId")
                         .HasColumnType("varchar(255)");
 
-                    b.Property<long>("MemoryId")
-                        .HasColumnType("bigint");
+                    b.Property<int>("TimelineId")
+                        .HasColumnType("int");
 
-                    b.HasKey("UserId", "MemoryId");
+                    b.HasKey("UserId", "TimelineId");
 
-                    b.HasIndex("MemoryId");
+                    b.HasIndex("TimelineId");
 
-                    b.ToTable("MemoryPeople");
-                });
-
-            modelBuilder.Entity("Pensieve.DataAccess.Entities.MemoryMaker.MemoryShareFlow", b =>
-                {
-                    b.Property<string>("Id")
-                        .HasColumnType("varchar(255)");
-
-                    b.Property<bool?>("Answer")
-                        .HasColumnType("tinyint(1)");
-
-                    b.Property<DateTime?>("Answered")
-                        .HasColumnType("datetime(6)");
-
-                    b.Property<string>("ReceiverId")
-                        .IsRequired()
-                        .HasColumnType("varchar(255)");
-
-                    b.Property<string>("SenderId")
-                        .IsRequired()
-                        .HasColumnType("varchar(255)");
-
-                    b.Property<DateTime>("SentData")
-                        .HasColumnType("datetime(6)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ReceiverId");
-
-                    b.HasIndex("SenderId");
-
-                    b.ToTable("MemoryShareFlows");
+                    b.ToTable("UserTimelines");
                 });
 
             modelBuilder.Entity("Pensieve.DataAccess.Entities.RefreshToken", b =>
@@ -475,30 +472,6 @@ namespace Pensieve.Migrations
                         .HasDatabaseName("RoleNameIndex");
 
                     b.ToTable("AspNetRoles", (string)null);
-                });
-
-            modelBuilder.Entity("Pensieve.DataAccess.Entities.Subscription", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    b.Property<decimal>("Cost")
-                        .HasColumnType("decimal(65,30)");
-
-                    b.Property<bool>("IsFree")
-                        .HasColumnType("tinyint(1)");
-
-                    b.Property<int>("MaxMemoryFileContent")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("longtext");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Subscriptions");
                 });
 
             modelBuilder.Entity("Pensieve.DataAccess.Entities.User", b =>
@@ -602,21 +575,6 @@ namespace Pensieve.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
-            modelBuilder.Entity("Pensieve.DataAccess.Entities.UserSubscription", b =>
-                {
-                    b.Property<string>("UserId")
-                        .HasColumnType("varchar(255)");
-
-                    b.Property<long>("SubscriptionId")
-                        .HasColumnType("bigint");
-
-                    b.HasKey("UserId", "SubscriptionId");
-
-                    b.HasIndex("SubscriptionId");
-
-                    b.ToTable("UserSubscriptions");
-                });
-
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Pensieve.DataAccess.Entities.Role", null)
@@ -673,24 +631,24 @@ namespace Pensieve.Migrations
                     b.HasOne("Pensieve.DataAccess.Entities.User", "User")
                         .WithOne("Film")
                         .HasForeignKey("Pensieve.DataAccess.Entities.Film.UserFilm", "UserId")
-                        .OnDelete(DeleteBehavior.ClientCascade)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("Pensieve.DataAccess.Entities.MemoryMaker.EnabledExtension", b =>
+            modelBuilder.Entity("Pensieve.DataAccess.Entities.Memories.EnabledExtension", b =>
                 {
-                    b.HasOne("Pensieve.DataAccess.Entities.MemoryMaker.FileType", "FileType")
+                    b.HasOne("Pensieve.DataAccess.Entities.Memories.FileType", "FileType")
                         .WithMany("Extensions")
                         .HasForeignKey("FileTypeId")
-                        .OnDelete(DeleteBehavior.ClientCascade)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("FileType");
                 });
 
-            modelBuilder.Entity("Pensieve.DataAccess.Entities.MemoryMaker.FileContent", b =>
+            modelBuilder.Entity("Pensieve.DataAccess.Entities.Memories.FileContent", b =>
                 {
                     b.HasOne("Pensieve.DataAccess.Entities.User", "Creator")
                         .WithMany("CreatedFiles")
@@ -698,7 +656,7 @@ namespace Pensieve.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Pensieve.DataAccess.Entities.MemoryMaker.FileType", "Type")
+                    b.HasOne("Pensieve.DataAccess.Entities.Memories.FileType", "Type")
                         .WithMany("Files")
                         .HasForeignKey("TypeId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -709,37 +667,45 @@ namespace Pensieve.Migrations
                     b.Navigation("Type");
                 });
 
-            modelBuilder.Entity("Pensieve.DataAccess.Entities.MemoryMaker.Memory", b =>
+            modelBuilder.Entity("Pensieve.DataAccess.Entities.Memories.Memory", b =>
                 {
-                    b.HasOne("Pensieve.DataAccess.Entities.MemoryMaker.MemoryCategory", "Category")
+                    b.HasOne("Pensieve.DataAccess.Entities.Memories.MemoryCategory", "Category")
                         .WithMany("Memories")
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Pensieve.DataAccess.Entities.User", "Owner")
+                    b.HasOne("Pensieve.DataAccess.Entities.User", "Creator")
+                        .WithMany("CreatedMemories")
+                        .HasForeignKey("CreatorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Pensieve.DataAccess.Entities.Memories.Timeline", "Timeline")
                         .WithMany("Memories")
-                        .HasForeignKey("OwnerId")
-                        .OnDelete(DeleteBehavior.ClientCascade)
+                        .HasForeignKey("TimelineId")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Category");
 
-                    b.Navigation("Owner");
+                    b.Navigation("Creator");
+
+                    b.Navigation("Timeline");
                 });
 
-            modelBuilder.Entity("Pensieve.DataAccess.Entities.MemoryMaker.MemoryFile", b =>
+            modelBuilder.Entity("Pensieve.DataAccess.Entities.Memories.MemoryFile", b =>
                 {
-                    b.HasOne("Pensieve.DataAccess.Entities.MemoryMaker.FileContent", "File")
+                    b.HasOne("Pensieve.DataAccess.Entities.Memories.FileContent", "File")
                         .WithMany("Memories")
                         .HasForeignKey("FileId")
-                        .OnDelete(DeleteBehavior.ClientCascade)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Pensieve.DataAccess.Entities.MemoryMaker.Memory", "Memory")
+                    b.HasOne("Pensieve.DataAccess.Entities.Memories.Memory", "Memory")
                         .WithMany("Files")
                         .HasForeignKey("MemoryId")
-                        .OnDelete(DeleteBehavior.ClientCascade)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("File");
@@ -747,42 +713,34 @@ namespace Pensieve.Migrations
                     b.Navigation("Memory");
                 });
 
-            modelBuilder.Entity("Pensieve.DataAccess.Entities.MemoryMaker.MemoryPerson", b =>
+            modelBuilder.Entity("Pensieve.DataAccess.Entities.Memories.Timeline", b =>
                 {
-                    b.HasOne("Pensieve.DataAccess.Entities.MemoryMaker.Memory", "Memory")
-                        .WithMany("People")
-                        .HasForeignKey("MemoryId")
-                        .OnDelete(DeleteBehavior.ClientCascade)
+                    b.HasOne("Pensieve.DataAccess.Entities.User", "Creator")
+                        .WithMany("CreatedTimelines")
+                        .HasForeignKey("CreatorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Creator");
+                });
+
+            modelBuilder.Entity("Pensieve.DataAccess.Entities.Memories.UserTimeline", b =>
+                {
+                    b.HasOne("Pensieve.DataAccess.Entities.Memories.Timeline", "Timeline")
+                        .WithMany("Users")
+                        .HasForeignKey("TimelineId")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("Pensieve.DataAccess.Entities.User", "User")
-                        .WithMany("ConnectedMemories")
+                        .WithMany("Timelines")
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.ClientCascade)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Memory");
+                    b.Navigation("Timeline");
 
                     b.Navigation("User");
-                });
-
-            modelBuilder.Entity("Pensieve.DataAccess.Entities.MemoryMaker.MemoryShareFlow", b =>
-                {
-                    b.HasOne("Pensieve.DataAccess.Entities.User", "Receiver")
-                        .WithMany("ReceivedMemories")
-                        .HasForeignKey("ReceiverId")
-                        .OnDelete(DeleteBehavior.ClientCascade)
-                        .IsRequired();
-
-                    b.HasOne("Pensieve.DataAccess.Entities.User", "Sender")
-                        .WithMany("SentMemories")
-                        .HasForeignKey("SenderId")
-                        .OnDelete(DeleteBehavior.ClientCascade)
-                        .IsRequired();
-
-                    b.Navigation("Receiver");
-
-                    b.Navigation("Sender");
                 });
 
             modelBuilder.Entity("Pensieve.DataAccess.Entities.RefreshToken", b =>
@@ -790,7 +748,7 @@ namespace Pensieve.Migrations
                     b.HasOne("Pensieve.DataAccess.Entities.User", "User")
                         .WithMany("RefreshTokens")
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.ClientCascade)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("User");
@@ -801,56 +759,37 @@ namespace Pensieve.Migrations
                     b.HasOne("Pensieve.DataAccess.Entities.User", "Parent")
                         .WithMany("Children")
                         .HasForeignKey("ParentId")
-                        .OnDelete(DeleteBehavior.ClientCascade);
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.Navigation("Parent");
                 });
 
-            modelBuilder.Entity("Pensieve.DataAccess.Entities.UserSubscription", b =>
-                {
-                    b.HasOne("Pensieve.DataAccess.Entities.Subscription", "Subscription")
-                        .WithMany("Users")
-                        .HasForeignKey("SubscriptionId")
-                        .OnDelete(DeleteBehavior.ClientCascade)
-                        .IsRequired();
-
-                    b.HasOne("Pensieve.DataAccess.Entities.User", "User")
-                        .WithMany("Subscriptions")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.ClientCascade)
-                        .IsRequired();
-
-                    b.Navigation("Subscription");
-
-                    b.Navigation("User");
-                });
-
-            modelBuilder.Entity("Pensieve.DataAccess.Entities.MemoryMaker.FileContent", b =>
+            modelBuilder.Entity("Pensieve.DataAccess.Entities.Memories.FileContent", b =>
                 {
                     b.Navigation("Memories");
                 });
 
-            modelBuilder.Entity("Pensieve.DataAccess.Entities.MemoryMaker.FileType", b =>
+            modelBuilder.Entity("Pensieve.DataAccess.Entities.Memories.FileType", b =>
                 {
                     b.Navigation("Extensions");
 
                     b.Navigation("Files");
                 });
 
-            modelBuilder.Entity("Pensieve.DataAccess.Entities.MemoryMaker.Memory", b =>
+            modelBuilder.Entity("Pensieve.DataAccess.Entities.Memories.Memory", b =>
                 {
                     b.Navigation("Files");
-
-                    b.Navigation("People");
                 });
 
-            modelBuilder.Entity("Pensieve.DataAccess.Entities.MemoryMaker.MemoryCategory", b =>
+            modelBuilder.Entity("Pensieve.DataAccess.Entities.Memories.MemoryCategory", b =>
                 {
                     b.Navigation("Memories");
                 });
 
-            modelBuilder.Entity("Pensieve.DataAccess.Entities.Subscription", b =>
+            modelBuilder.Entity("Pensieve.DataAccess.Entities.Memories.Timeline", b =>
                 {
+                    b.Navigation("Memories");
+
                     b.Navigation("Users");
                 });
 
@@ -858,22 +797,18 @@ namespace Pensieve.Migrations
                 {
                     b.Navigation("Children");
 
-                    b.Navigation("ConnectedMemories");
-
                     b.Navigation("CreatedFiles");
+
+                    b.Navigation("CreatedMemories");
+
+                    b.Navigation("CreatedTimelines");
 
                     b.Navigation("Film")
                         .IsRequired();
 
-                    b.Navigation("Memories");
-
-                    b.Navigation("ReceivedMemories");
-
                     b.Navigation("RefreshTokens");
 
-                    b.Navigation("SentMemories");
-
-                    b.Navigation("Subscriptions");
+                    b.Navigation("Timelines");
                 });
 #pragma warning restore 612, 618
         }
