@@ -19,8 +19,6 @@ using Pensieve.Logic.Services.Interfaces;
 using Pensieve.Middlewares;
 using System.Text;
 using Pensieve.FileDataAccess.Configurations;
-using Pensieve.Logic.Common;
-using Pensieve.Logic.Common.Interfaces;
 using Pensieve.Logic.Services.MemoryMaker;
 using Pensieve.Logic.Services.MemoryMaker.Interfaces;
 using Pensieve.Logic.Mappers.MemoryMaker;
@@ -30,13 +28,20 @@ using FFMediaToolkit;
 using Pensieve.Logic.Services.Film.Interfaces;
 using Pensieve.Logic.Services.Film;
 using Pensieve.Logic.Mappers.Film;
+using KarcagS.Common.Tools.Mongo;
+using KarcagS.Common.Tools.HttpInterceptor.Converters;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddLogging();
+builder.Services.AddHttpLogging(opt => { });
 
 // Config
 builder.Services.Configure<JWTConfiguration>(builder.Configuration.GetSection("Jwt"));
 builder.Services.Configure<UtilsSettings>(builder.Configuration.GetSection("Utils"));
-builder.Services.Configure<MongoConfiguration>(builder.Configuration.GetSection("Mongo"));
+
+// Add Mongo
+builder.AddMongo<CollectionConfiguration>((conf) => conf.GetSection("Mongo"));
 
 // Add services to the container.
 builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
@@ -46,14 +51,17 @@ builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IUserService, UserService>();
 
-builder.Services.AddSingleton<IMongoService, MongoService>();
 builder.Services.AddScoped<IFileService, FileService>();
 builder.Services.AddScoped<IMemoryService, MemoryService>();
 builder.Services.AddScoped<IMemoryCategoryService, MemoryCategoryService>();
 builder.Services.AddScoped<IFileTypeService, FileTypeService>();
 builder.Services.AddScoped<IFilmService, FilmService>();
+builder.Services.AddScoped<ITimelineService, TimelineService>();
 
 builder.Services.AddScoped<IVideoService, VideoService>();
+
+// Mandatory for HTTP Interceptor
+builder.Services.AddErrorConverter((conf) => { });
 
 // Add AutoMapper
 var mapperConfig = new MapperConfiguration(conf =>
@@ -61,6 +69,7 @@ var mapperConfig = new MapperConfiguration(conf =>
     conf.AddProfile<UserMapper>();
     conf.AddProfile<MemoryMapper>();
     conf.AddProfile<FilmMapper>();
+    conf.AddProfile<TimelineMapper>();
 });
 builder.Services.AddSingleton(mapperConfig.CreateMapper());
 
@@ -84,13 +93,13 @@ builder.Services.AddDbContextPool<DatabaseContext>(opt =>
 
 // Add Identity
 builder.Services.AddIdentity<User, Role>(options =>
-{
-    options.Password.RequiredLength = 8;
-    options.Password.RequireNonAlphanumeric = true;
-    options.Password.RequireUppercase = true;
-    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(1d);
-    options.Lockout.MaxFailedAccessAttempts = 5;
-})
+    {
+        options.Password.RequiredLength = 8;
+        options.Password.RequireNonAlphanumeric = true;
+        options.Password.RequireUppercase = true;
+        options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(1d);
+        options.Lockout.MaxFailedAccessAttempts = 5;
+    })
     .AddRoles<Role>()
     .AddEntityFrameworkStores<DatabaseContext>()
     .AddDefaultTokenProviders();
@@ -162,11 +171,11 @@ if (app.Environment.IsDevelopment())
 app.UseHttpInterceptor(opt =>
 {
     opt.OnlyApi = true;
-    opt.IgnoredPaths = new List<string> 
-    { 
-        @"\/api\/Memory\/Mongo\/File\/[a-z0-9A-Z]*\/Content", 
-        @"\/api\/Film\/Content", 
-        @"\/api\/Film\/Mongo\/[a-z0-9A-Z]*\/Content" 
+    opt.IgnoredPaths = new List<string>
+    {
+        @"\/api\/Memory\/Mongo\/File\/[a-z0-9A-Z]*\/Content",
+        @"\/api\/Film\/Content",
+        @"\/api\/Film\/Mongo\/[a-z0-9A-Z]*\/Content"
     };
 });
 

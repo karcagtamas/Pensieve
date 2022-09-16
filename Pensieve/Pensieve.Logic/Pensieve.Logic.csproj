@@ -1,20 +1,16 @@
 <Project Sdk="Microsoft.NET.Sdk">
-
   <PropertyGroup>
     <TargetFramework>net6.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
-
   <ItemGroup>
     <PackageReference Include="MimeMapping" Version="1.0.1.37" />
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="6.23.1" />
   </ItemGroup>
-
   <ItemGroup>
     <ProjectReference Include="..\Pensieve.DataAccess\Pensieve.DataAccess.csproj" />
     <ProjectReference Include="..\Pensieve.FileDataAccess\Pensieve.FileDataAccess.csproj" />
     <ProjectReference Include="..\Pensieve.VideoMaker\Pensieve.VideoMaker.csproj" />
   </ItemGroup>
-
 </Project>

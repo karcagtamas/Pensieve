@@ -1,4 +1,5 @@
-﻿using MongoDB.Bson;
+﻿using KarcagS.Common.Tools.Entities;
+using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
 
 namespace Pensieve.FileDataAccess.Entities;

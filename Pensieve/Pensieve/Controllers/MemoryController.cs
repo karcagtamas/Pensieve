@@ -12,9 +12,11 @@ namespace Pensieve.Controllers;
 public class MemoryController : ControllerBase
 {
     private readonly IMemoryService memoryService;
+    private readonly ITimelineService timelineService;
 
-    public MemoryController(IMemoryService memoryService)
+    public MemoryController(IMemoryService memoryService, ITimelineService timelineService)
     {
+        this.timelineService = timelineService;
         this.memoryService = memoryService;
     }
 
@@ -28,7 +30,7 @@ public class MemoryController : ControllerBase
     public MemoryDTO Get(long id) => memoryService.GetMapped<MemoryDTO>(id);
 
     [HttpPost]
-    public void Create([FromBody] MemoryModel model) => memoryService.CreateWithFiles(model);
+    public void Create([FromBody] MemoryModel model) => timelineService.AddMemory(model);
 
     [HttpGet("{id:long}/File")]
     public List<FileDTO> GetFiles(long id) => memoryService.GetFiles(id);

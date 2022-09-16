@@ -1,15 +1,14 @@
 ﻿using AutoMapper;
-using MongoDB.Driver;
-using Pensieve.Logic.Common;
-using Pensieve.Logic.Common.Interfaces;
+using KarcagS.Common.Tools.Mongo;
+using Pensieve.FileDataAccess.Configurations;
 using Pensieve.Logic.Models.MemoryMaker;
 using Pensieve.Logic.Services.MemoryMaker.Interfaces;
 
 namespace Pensieve.Logic.Services.MemoryMaker;
 
-public class FileService : MongoCollectionService<FileDataAccess.Entities.File>, IFileService
+public class FileService : MongoCollectionService<FileDataAccess.Entities.File, CollectionConfiguration>, IFileService
 {
-    public FileService(IMongoService mongoService, IMapper mapper) : base(mongoService, mapper, (c) => c.Files)
+    public FileService(IMongoService<CollectionConfiguration> mongoService, IMapper mapper) : base(mongoService, mapper, (conf) => conf.Files)
     {
     }
 
@@ -26,10 +25,5 @@ public class FileService : MongoCollectionService<FileDataAccess.Entities.File>,
     public List<FileDataAccess.Entities.File> GetByIds(List<string> ids)
     {
         return GetList(x => ids.Contains(x.Id));
-    }
-
-    public void DeleteByIds(params string[] ids)
-    {
-        Collection.DeleteMany(Builders<FileDataAccess.Entities.File>.Filter.In(x => x.Id, ids.ToList()));
     }
 }

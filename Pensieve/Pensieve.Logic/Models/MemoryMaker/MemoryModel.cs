@@ -5,6 +5,9 @@ namespace Pensieve.Logic.Models.MemoryMaker;
 public class MemoryModel
 {
     [Required]
+    public int TimelineId { get; set; }
+
+    [Required]
     [MaxLength(40)]
     public string Title { get; set; } = default!;
 
