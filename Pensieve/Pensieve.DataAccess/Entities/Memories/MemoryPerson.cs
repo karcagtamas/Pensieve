@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Pensieve.DataAccess.Entities.MemoryMaker;
+namespace Pensieve.DataAccess.Entities.Memories;
 
 public class MemoryPerson
 {

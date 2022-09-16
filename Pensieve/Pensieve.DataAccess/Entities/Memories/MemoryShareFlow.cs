@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Pensieve.DataAccess.Entities.MemoryMaker;
+namespace Pensieve.DataAccess.Entities.Memories;
 
 public class MemoryShareFlow : IEntity<string>
 {

@@ -42,7 +42,7 @@ public class FilmService : MapperRepository<UserFilm, long, string>, IFilmServic
             return;
         }
 
-        List<DataAccess.Entities.MemoryMaker.Memory> memories = memoryService.GetList(x => x.OwnerId == user.Id && x.FilmOrder != null)
+        List<DataAccess.Entities.Memories.Memory> memories = memoryService.GetList(x => x.OwnerId == user.Id && x.FilmOrder != null)
             .OrderBy(x => x.FilmOrder)
             .ToList();
 

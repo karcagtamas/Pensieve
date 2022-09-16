@@ -1,7 +1,7 @@
 ﻿using KarcagS.Common.Tools.Entities;
 using System.ComponentModel.DataAnnotations;
 
-namespace Pensieve.DataAccess.Entities.MemoryMaker;
+namespace Pensieve.DataAccess.Entities.Memories;
 
 public class EnabledExtension : IEntity<int>
 {

@@ -1,6 +1,6 @@
 ﻿using KarcagS.Common.Tools.Entities;
 using Microsoft.AspNetCore.Identity;
-using Pensieve.DataAccess.Entities.MemoryMaker;
+using Pensieve.DataAccess.Entities.Memories;
 using Pensieve.DataAccess.Entities.Film;
 using System.ComponentModel.DataAnnotations;
 

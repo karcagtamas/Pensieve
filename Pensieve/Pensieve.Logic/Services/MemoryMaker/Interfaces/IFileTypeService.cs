@@ -1,5 +1,5 @@
 ﻿using KarcagS.Common.Tools.Repository;
-using Pensieve.DataAccess.Entities.MemoryMaker;
+using Pensieve.DataAccess.Entities.Memories;
 
 namespace Pensieve.Logic.Services.MemoryMaker.Interfaces;
 

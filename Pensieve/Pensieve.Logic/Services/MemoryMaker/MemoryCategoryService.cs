@@ -2,7 +2,7 @@
 using KarcagS.Common.Tools.Repository;
 using KarcagS.Common.Tools.Services;
 using Pensieve.DataAccess;
-using Pensieve.DataAccess.Entities.MemoryMaker;
+using Pensieve.DataAccess.Entities.Memories;
 using Pensieve.Logic.Services.MemoryMaker.Interfaces;
 
 namespace Pensieve.Logic.Services.MemoryMaker;

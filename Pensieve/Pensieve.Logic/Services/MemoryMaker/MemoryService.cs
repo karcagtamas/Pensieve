@@ -6,7 +6,7 @@ using KarcagS.Common.Tools.Services;
 using KarcagS.Shared.Helpers;
 using Pensieve.DataAccess;
 using Pensieve.DataAccess.Entities;
-using Pensieve.DataAccess.Entities.MemoryMaker;
+using Pensieve.DataAccess.Entities.Memories;
 using Pensieve.Logic.DTOs.MemoryMaker;
 using Pensieve.Logic.Models.MemoryMaker;
 using Pensieve.Logic.Services.Interfaces;
@@ -36,8 +36,8 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
 
         if (model.SaveToFilm)
         {
-            model.FilmOrder = lastOrder is null 
-                ? 1 
+            model.FilmOrder = lastOrder is null
+                ? 1
                 : lastOrder.FilmOrder + 1;
         }
 

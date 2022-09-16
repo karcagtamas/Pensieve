@@ -1,7 +1,7 @@
 ﻿using KarcagS.Common.Tools.Entities;
 using System.ComponentModel.DataAnnotations;
 
-namespace Pensieve.DataAccess.Entities.MemoryMaker;
+namespace Pensieve.DataAccess.Entities.Memories;
 
 public class MemoryCategory : IEntity<int>
 {
@@ -23,7 +23,7 @@ public class MemoryCategory : IEntity<int>
         {
             return false;
         }
-        
+
         if (obj is MemoryCategory cat)
         {
             return cat.Id == Id;

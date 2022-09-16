@@ -1,5 +1,5 @@
 ﻿using KarcagS.Common.Tools.Entities;
-using Pensieve.DataAccess.Entities.MemoryMaker;
+using Pensieve.DataAccess.Entities.Memories;
 using System.ComponentModel.DataAnnotations;
 
 namespace Pensieve.DataAccess.Entities;

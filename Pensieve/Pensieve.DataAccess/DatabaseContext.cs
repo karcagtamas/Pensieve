@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Pensieve.DataAccess.Entities;
 using Pensieve.DataAccess.Entities.Film;
-using Pensieve.DataAccess.Entities.MemoryMaker;
+using Pensieve.DataAccess.Entities.Memories;
 using Pensieve.DataAccess.Enums;
 
 namespace Pensieve.DataAccess;
