@@ -14,7 +14,7 @@ public class MemoryMapper : Profile
         CreateMap<Memory, MemoryListDTO>()
             .ForMember(dest => dest.File, opt => opt.Ignore());
         CreateMap<Memory, MemoryDTO>()
-            .ForMember(dest => dest.Files, opt => opt.MapFrom(src => src.Files.OrderByDescending(x => x.IsMain).ThenBy(x => x.File.Creation).ToList()));
+            .ForMember(dest => dest.Files, opt => opt.MapFrom(src => src.Files.OrderBy(x => x.File.Creation).ToList()));
         CreateMap<MemoryFile, FileHeaderDTO>()
             .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.FileId))
             .ForMember(dest => dest.FileType, opt => opt.MapFrom(src => src.File.Type))

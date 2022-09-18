@@ -63,28 +63,32 @@ class _MemoryRowItemState extends State<MemoryRowItem> {
                 children: [
                   Positioned(
                     key: _imageKey,
-                    child: Image.network(
-                      memoryRepository.getFileContentUrl(widget.memory.file.id),
-                      height: 100,
-                      fit: BoxFit.cover,
-                      headers: memoryRepository.getHeaders(
-                        snapshot.data,
-                      ),
-                      loadingBuilder: (ctx, child, loading) {
-                        if (loading == null) {
-                          return child;
-                        }
-
-                        return SizedBox(
-                          width: 100,
-                          child: Center(
-                            child: CircularProgressIndicator(
-                              color: Theme.of(ctx).primaryColor,
+                    child: widget.memory.file == null
+                        ? Image.asset("assets/image-placeholder.png")
+                        : Image.network(
+                            memoryRepository.getFileContentUrl(
+                              widget.memory.file?.id ?? "",
                             ),
+                            height: 100,
+                            fit: BoxFit.cover,
+                            headers: memoryRepository.getHeaders(
+                              snapshot.data,
+                            ),
+                            loadingBuilder: (ctx, child, loading) {
+                              if (loading == null) {
+                                return child;
+                              }
+
+                              return SizedBox(
+                                width: 100,
+                                child: Center(
+                                  child: CircularProgressIndicator(
+                                    color: Theme.of(ctx).primaryColor,
+                                  ),
+                                ),
+                              );
+                            },
                           ),
-                        );
-                      },
-                    ),
                   ),
                   ConstrainedBox(
                     constraints: BoxConstraints(

@@ -19,7 +19,7 @@ public class TimelineController : ControllerBase
     }
 
     [HttpGet("{id}")]
-    public TimelineDTO Get(int id) => timelineService.GetMapped<TimelineDTO>(id);
+    public TimelineDTO Get(int id) => timelineService.GetWithFiles(id);
 
     [HttpGet]
     public List<TimelineLightDTO> GetList() => timelineService.GetByUser();

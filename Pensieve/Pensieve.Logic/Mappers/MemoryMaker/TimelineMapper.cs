@@ -12,6 +12,6 @@ public class TimelineMapper : Profile
             .ForMember(dest => dest.Creator, opt => opt.MapFrom(src => src.Creator.UserName));
         CreateMap<Timeline, TimelineDTO>()
             .ForMember(dest => dest.Creator, opt => opt.MapFrom(src => src.Creator.UserName))
-            .ForMember(dest => dest.Memories, opt => opt.MapFrom(src => src.Memories));
+            .ForMember(dest => dest.Memories, opt => opt.Ignore());
     }
 }

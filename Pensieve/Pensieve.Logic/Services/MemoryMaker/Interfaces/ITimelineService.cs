@@ -8,6 +8,7 @@ namespace Pensieve.Logic.Services.MemoryMaker.Interfaces;
 
 public interface ITimelineService : IMapperRepository<Timeline, int>
 {
+    TimelineDTO GetWithFiles(int id);
     void AddMemory(MemoryModel model);
     List<TimelineLightDTO> GetByUser();
     void CreateInitialUserTimeline(User user);

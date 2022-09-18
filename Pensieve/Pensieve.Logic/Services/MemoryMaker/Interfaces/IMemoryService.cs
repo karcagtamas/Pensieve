@@ -13,4 +13,5 @@ public interface IMemoryService : IMapperRepository<Memory, long>
     List<FileDTO> GetFiles(long id);
     FileDTO GetFile(long id, string contentId);
     FileDTO GetFile(string id);
+    IEnumerable<MemoryListDTO> ExtractMemoryList(IEnumerable<Memory> memories);
 }

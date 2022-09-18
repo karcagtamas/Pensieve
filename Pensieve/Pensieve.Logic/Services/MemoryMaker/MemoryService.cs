@@ -56,21 +56,7 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
         var user = ObjectHelper.OrElseThrow(Utils.GetCurrentUserId(), () => new ServerException("User not found"));
 
         var list = GetList(x => x.CreatorId == user && (queryText == null || x.Title.Contains(queryText))).ToList();
-
-        var mappedList = list.Select(x =>
-        {
-            var file = x.Files.Where(x => x.IsMain).Select(x => x.File).First();
-            var mongoFile = fileService.GetById(file.FileStoreId);
-
-            return new MemoryListDTO
-            {
-                Id = x.Id,
-                Title = x.Title,
-                DateTime = x.DateTime,
-                Category = Mapper.Map<MemoryCategoryDTO>(x.Category),
-                File = Mapper.Map<FileLightDTO>(mongoFile)
-            };
-        });
+        var mappedList = ExtractMemoryList(list);
 
         return mappedList
             .GroupBy(m => m.Category.Id)
@@ -121,21 +107,7 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
         do
         {
             var list = GetList(x => x.CreatorId == user.Id && (queryText == null || x.Title.Contains(queryText)) && x.DateTime.Year >= startYear + 10 * current && x.DateTime.Year < startYear + 10 * (current + 1)).ToList();
-
-            var mappedList = list.Select(x =>
-            {
-                var file = x.Files.Where(x => x.IsMain).Select(x => x.File).First();
-                var mongoFile = fileService.GetById(file.FileStoreId);
-
-                return new MemoryListDTO
-                {
-                    Id = x.Id,
-                    Title = x.Title,
-                    DateTime = x.DateTime,
-                    Category = Mapper.Map<MemoryCategoryDTO>(x.Category),
-                    File = Mapper.Map<FileLightDTO>(mongoFile)
-                };
-            });
+            var mappedList = ExtractMemoryList(list);
 
             result.Add(new MemoryDecadeWrapperDTO
             {
@@ -183,13 +155,13 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
         for (int i = 0; i < files.Count; i++)
         {
             var file = files[i];
-            CreateFile(file, id, user, i == 0);
+            CreateFile(file, id, user);
         }
 
-        ObjectHelper.WhenNotNull(narration, (n) => CreateFile(n, id, user, false, true));
+        ObjectHelper.WhenNotNull(narration, (n) => CreateFile(n, id, user, true));
     }
 
-    private void CreateFile(FileModel file, long memoryId, string userId, bool isMain = false, bool isNarration = false)
+    private void CreateFile(FileModel file, long memoryId, string userId, bool isNarration = false)
     {
         var objId = fileService.StoreFile(file);
 
@@ -204,11 +176,28 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
         {
             FileId = contentId,
             MemoryId = memoryId,
-            IsNarration = isNarration,
-            IsMain = isMain
+            IsNarration = isNarration
         };
         Context.Set<MemoryFile>().Add(mapping);
 
         Persist();
+    }
+
+    public IEnumerable<MemoryListDTO> ExtractMemoryList(IEnumerable<Memory> memories)
+    {
+        return memories.Select(x =>
+        {
+            var file = x.Files.Select(x => x.File).FirstOrDefault();
+            var mongoFile = ObjectHelper.MapOrDefault(file, f => fileService.GetById(f.FileStoreId));
+
+            return new MemoryListDTO
+            {
+                Id = x.Id,
+                Title = x.Title,
+                DateTime = x.DateTime,
+                Category = Mapper.Map<MemoryCategoryDTO>(x.Category),
+                File = ObjectHelper.MapOrDefault(mongoFile, mf => Mapper.Map<FileLightDTO>(mf))
+            };
+        });
     }
 }

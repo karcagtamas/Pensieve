@@ -360,9 +360,6 @@ namespace Pensieve.Migrations
                     b.Property<long>("MemoryId")
                         .HasColumnType("bigint");
 
-                    b.Property<bool>("IsMain")
-                        .HasColumnType("tinyint(1)");
-
                     b.Property<bool>("IsNarration")
                         .HasColumnType("tinyint(1)");
 

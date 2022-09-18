@@ -5,8 +5,8 @@ class MemoryListDTO {
   late int id;
   late String title;
   late MemoryCategoryDTO category;
-  late DateTime? dateTime;
-  late FileLightDTO file;
+  late DateTime dateTime;
+  late FileLightDTO? file;
 
   MemoryListDTO.fromJSON(Map<String, dynamic> json) {
     id = json["id"];

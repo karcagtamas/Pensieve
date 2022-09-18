@@ -77,4 +77,14 @@ public class TimelineService : MapperRepository<Timeline, int, string>, ITimelin
             .Include(x => x.Memories)
             .ToList());
     }
+
+    public TimelineDTO GetWithFiles(int id)
+    {
+        var timeline = Get(id);
+        var dto = Mapper.Map<TimelineDTO>(timeline);
+
+        dto.Memories = memoryService.ExtractMemoryList(timeline.Memories).ToList();
+
+        return dto;
+    }
 }
