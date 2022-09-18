@@ -2,6 +2,7 @@ import 'package:pensieve/models/memory_maker/file.model.dart';
 import 'package:pensieve/models/model.dart';
 
 class MemoryModel extends AbstractModel {
+  final int timelineId;
   final String title;
   final int categoryId;
   final List<FileModel> files;
@@ -15,6 +16,7 @@ class MemoryModel extends AbstractModel {
   final bool saveToFilm;
 
   MemoryModel({
+    required this.timelineId,
     required this.title,
     required this.categoryId,
     required this.files,
@@ -31,6 +33,7 @@ class MemoryModel extends AbstractModel {
   @override
   Map<String, dynamic> toJSONMap() {
     return {
+      "timelineId": timelineId,
       "title": title,
       "categoryId": categoryId,
       "files": files.map((e) => e.toJSONMap()).toList(),

@@ -2,6 +2,8 @@
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pensieve/blocs/memories/memory_maker_bloc/memory_maker_bloc.dart';
+import 'package:pensieve/repositories/memories/memory_repository.dart';
 import 'package:pensieve/repositories/user_repository.dart';
 import 'package:pensieve/screens/auth/login_screen.dart';
 import 'package:pensieve/screens/auth/register_screen.dart';
@@ -9,6 +11,7 @@ import 'package:pensieve/screens/common/viewer_screen.dart';
 import 'package:pensieve/screens/main/error/notfound_screen.dart';
 import 'package:pensieve/screens/main/landing_screen.dart';
 import 'package:pensieve/screens/main/main_screen.dart';
+import 'package:pensieve/screens/memories/memory_maker_screen.dart';
 import 'package:pensieve/screens/memories/memory_screen.dart';
 
 class Routes {
@@ -54,6 +57,17 @@ class Routes {
         name: ViewerScreen.routeName,
         title: "View",
         builder: (ctx) => const ViewerScreen(),
+      ),
+      AppRoute(
+        key: RouteKey.MemoryMaker,
+        name: MemoryMakerScreen.routeName,
+        title: 'Memory Maker',
+        builder: (ctx) => BlocProvider<MemoryMakerBloc>(
+          create: (ctx) => MemoryMakerBloc(
+            memoryRepository: RepositoryProvider.of<MemoryRepository>(ctx),
+          ),
+          child: const MemoryMakerScreen(),
+        ),
       ),
 
       // Others

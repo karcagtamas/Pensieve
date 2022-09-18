@@ -10,11 +10,14 @@ import 'package:pensieve/components/common/inputs/basic_select.dart';
 import 'package:pensieve/components/memories/file_handler.dart';
 import 'package:pensieve/dtos/memories/memory_category.dto.dart';
 import 'package:pensieve/helpers/snackbar.helper.dart';
+import 'package:pensieve/layouts/layout.helper.dart';
 import 'package:pensieve/models/memory_maker/file.model.dart';
 import 'package:pensieve/models/memory_maker/memory.model.dart';
 import 'package:pensieve/repositories/memories/memory_category_repository.dart';
 
 class MemoryMakerScreen extends StatefulWidget {
+  static const String routeName = "/memory-maker";
+
   const MemoryMakerScreen({Key? key}) : super(key: key);
 
   @override
@@ -32,120 +35,128 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
   Widget build(BuildContext context) {
     final categoryRepository =
         RepositoryProvider.of<MemoryCategoryRepository>(context);
-    return BlocListener<MemoryMakerBloc, MemoryMakerState>(
-      listener: (ctx, state) {
-        if (state is MemoryMakerFailure) {
-          SnackbarHelper.showError(
-            ctx,
-            'Error during Memory creating.',
-          );
-        } else if (state is MemoryMakerSuccess) {
-          SnackbarHelper.showSuccess(
-            ctx,
-            'Memory persisted.',
-          );
+    final timelineId = ModalRoute.of(context)?.settings.arguments as int;
 
-          BlocProvider.of<MemoryMakerBloc>(ctx).add(MemoryMakerReseted());
-        } else if (state is MemoryMakerInitial) {
-          _clear();
-        }
-      },
-      child: SingleChildScrollView(
-        child: Container(
-          width: double.infinity,
-          padding: const EdgeInsets.all(8),
-          margin: const EdgeInsets.only(bottom: 30),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              FileHandler(
-                files: _files,
-                onUpdate: (files) {
-                  setState(() {
-                    _files = files;
-                  });
-                },
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              BasicInput(
-                textEditingController: _titleController,
-                labelText: 'Title',
-                isRequired: true,
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              BasicInput(
-                textEditingController: _descriptionController,
-                labelText: 'Description',
-                lines: 3,
-              ),
-              /*const SizedBox(
-                  height: 20,
-                ),
-                _getEditor(context, Icons.mic, "Add your voice to it"),*/
-              const SizedBox(
-                height: 20,
-              ),
-              FutureBuilder<List<MemoryCategoryDTO>>(
-                future: categoryRepository.getAllCategory(),
-                builder: (context, snapshot) {
-                  return BasicSelect<MemoryCategoryDTO, int>(
-                    labelText: "Category",
-                    values: snapshot.data ?? List.empty(),
-                    idGetter: (e) => e.id,
-                    labelGetter: (e) => e.name,
-                    onChanged: (o) {
+    return Scaffold(
+      appBar: LayoutHelper.buildAppBar(context, enablePop: true),
+      body: SingleChildScrollView(
+        child: BlocListener<MemoryMakerBloc, MemoryMakerState>(
+          listener: (ctx, state) {
+            if (state is MemoryMakerFailure) {
+              SnackbarHelper.showError(
+                ctx,
+                'Error during Memory creating.',
+              );
+            } else if (state is MemoryMakerSuccess) {
+              SnackbarHelper.showSuccess(
+                ctx,
+                'Memory persisted.',
+              );
+
+              BlocProvider.of<MemoryMakerBloc>(ctx).add(MemoryMakerReseted());
+            } else if (state is MemoryMakerInitial) {
+              _clear();
+            }
+          },
+          child: SingleChildScrollView(
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(8),
+              margin: const EdgeInsets.only(bottom: 30),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  FileHandler(
+                    files: _files,
+                    onUpdate: (files) {
                       setState(() {
-                        _category = o;
+                        _files = files;
                       });
                     },
+                  ),
+                  const SizedBox(
+                    height: 20,
+                  ),
+                  BasicInput(
+                    textEditingController: _titleController,
+                    labelText: 'Title',
                     isRequired: true,
-                    value: _category,
-                  );
-                },
+                  ),
+                  const SizedBox(
+                    height: 20,
+                  ),
+                  BasicInput(
+                    textEditingController: _descriptionController,
+                    labelText: 'Description',
+                    lines: 3,
+                  ),
+                  /*const SizedBox(
+                      height: 20,
+                    ),
+                    _getEditor(context, Icons.mic, "Add your voice to it"),*/
+                  const SizedBox(
+                    height: 20,
+                  ),
+                  FutureBuilder<List<MemoryCategoryDTO>>(
+                    future: categoryRepository.getAllCategory(),
+                    builder: (context, snapshot) {
+                      return BasicSelect<MemoryCategoryDTO, int>(
+                        labelText: "Category",
+                        values: snapshot.data ?? List.empty(),
+                        idGetter: (e) => e.id,
+                        labelGetter: (e) => e.name,
+                        onChanged: (o) {
+                          setState(() {
+                            _category = o;
+                          });
+                        },
+                        isRequired: true,
+                        value: _category,
+                      );
+                    },
+                  ),
+                  const SizedBox(
+                    height: 20,
+                  ),
+                  BasicCheckbox(
+                    label: 'Save to my Film',
+                    value: _saveToFilm,
+                    onChanged: (v) {
+                      if (v != null) {
+                        setState(() {
+                          _saveToFilm = v;
+                        });
+                      }
+                    },
+                  ),
+                  const SizedBox(
+                    height: 20,
+                  ),
+                  BlocBuilder<MemoryMakerBloc, MemoryMakerState>(
+                    builder: (context, state) {
+                      return state is MemoryMakerLoading
+                          ? Center(
+                              child: CircularProgressIndicator(
+                                color: Theme.of(context).primaryColor,
+                              ),
+                            )
+                          : ElevatedButton(
+                              onPressed: () =>
+                                  _savedButtonPressed(context, timelineId),
+                              child: const Text('Save Memory'),
+                            );
+                    },
+                  ),
+                ],
               ),
-              const SizedBox(
-                height: 20,
-              ),
-              BasicCheckbox(
-                label: 'Save to my Film',
-                value: _saveToFilm,
-                onChanged: (v) {
-                  if (v != null) {
-                    setState(() {
-                      _saveToFilm = v;
-                    });
-                  }
-                },
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              BlocBuilder<MemoryMakerBloc, MemoryMakerState>(
-                builder: (context, state) {
-                  return state is MemoryMakerLoading
-                      ? Center(
-                          child: CircularProgressIndicator(
-                            color: Theme.of(context).primaryColor,
-                          ),
-                        )
-                      : ElevatedButton(
-                          onPressed: () => _savedButtonPressed(context),
-                          child: const Text('Save Memory'),
-                        );
-                },
-              ),
-            ],
+            ),
           ),
         ),
       ),
     );
   }
 
-  void _savedButtonPressed(BuildContext ctx) async {
+  void _savedButtonPressed(BuildContext ctx, int timelineId) async {
     if (_files.isEmpty) {
       SnackbarHelper.showError(
         context,
@@ -171,6 +182,7 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
     }
 
     final model = MemoryModel(
+      timelineId: timelineId,
       title: _titleController.text,
       categoryId: _category as int,
       description: _descriptionController.text.trim().isEmpty

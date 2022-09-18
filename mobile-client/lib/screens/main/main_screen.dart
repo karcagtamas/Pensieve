@@ -159,16 +159,6 @@ class _MainScreenState extends State<MainScreen> {
       key: RouteKey.Timeline,
       builder: () => const TimelineScreen(),
     ),
-    Screen(
-      title: 'Memory Maker',
-      key: RouteKey.MemoryMaker,
-      builder: () => BlocProvider<MemoryMakerBloc>(
-        create: (ctx) => MemoryMakerBloc(
-          memoryRepository: RepositoryProvider.of<MemoryRepository>(ctx),
-        ),
-        child: const MemoryMakerScreen(),
-      ),
-    ),
     TabScreen(
       title: 'Memories',
       key: RouteKey.Memories,

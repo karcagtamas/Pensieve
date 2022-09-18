@@ -95,12 +95,10 @@ class Profile extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                _getValueBox('Birth', '1999/07/26'),
+                _getValueBox('Birth', '1999/07/26'), // TODO: Add actual birth
                 _getValueBox('Place', 'Budapest'),
               ],
             ),
-            // Birth date
-            // Living place
           ],
         ),
       ),

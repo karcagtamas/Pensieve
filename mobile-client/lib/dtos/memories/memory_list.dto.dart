@@ -13,6 +13,6 @@ class MemoryListDTO {
     title = json["title"];
     category = MemoryCategoryDTO.fromJSON(json["category"]);
     dateTime = DateTime.parse(json["dateTime"]);
-    file = FileLightDTO.fromJSON(json["file"]);
+    file = json["file"] != null ? FileLightDTO.fromJSON(json["file"]) : null;
   }
 }

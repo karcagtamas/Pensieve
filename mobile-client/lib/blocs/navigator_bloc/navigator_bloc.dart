@@ -48,6 +48,14 @@ class NavigatorBloc extends Bloc<NavigatorEvent, NavState> {
         args: event.input,
       ),
     );
+    on<NavigateToMemoryMakerEvent>(
+      (event, emit) => _simpleNavigate(
+        RouteKey.MemoryMaker,
+        emit,
+        replace: false,
+        args: event.timelineId,
+      ),
+    );
 
     on<NavigatorPop>(
       (event, emit) {

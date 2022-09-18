@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pensieve/components/memories/timeline/timeline_memory_tile.dart';
 import 'package:pensieve/dtos/memories/timeline.dto.dart';
 import 'package:pensieve/repositories/memories/timeline_repository.dart';
 import 'package:timelines/timelines.dart';
 
 class TimelineScreen extends StatelessWidget {
+  final int timelineId = 1;
+
   const TimelineScreen({super.key});
 
   @override
@@ -37,11 +40,18 @@ class TimelineScreen extends StatelessWidget {
                       color: Theme.of(context).primaryColor,
                     ),
                     builder: TimelineTileBuilder.fromStyle(
-                      itemCount: memories.length,
+                      itemCount: memories.length + 1,
                       contentsAlign: ContentsAlign.alternating,
                       contentsBuilder: (context, index) => Padding(
                         padding: const EdgeInsets.all(20),
-                        child: Text(memories[index].title),
+                        child: index == 0
+                            ? TimelineMemoryTile(
+                                timelineId: timelineId,
+                              )
+                            : TimelineMemoryTile(
+                                timelineId: timelineId,
+                                memory: memories[index - 1],
+                              ),
                       ),
                     ),
                   );
