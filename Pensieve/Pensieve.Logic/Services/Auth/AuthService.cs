@@ -1,9 +1,7 @@
 ﻿using KarcagS.Common.Tools.HttpInterceptor;
 using KarcagS.Common.Tools.Services;
 using Microsoft.AspNetCore.Identity;
-using Pensieve.DataAccess;
 using Pensieve.DataAccess.Entities;
-using Pensieve.DataAccess.Entities.Memories;
 using Pensieve.DataAccess.Enums;
 using Pensieve.Logic.DTOs.Auth;
 using Pensieve.Logic.Models.Auth;
@@ -15,7 +13,6 @@ namespace Pensieve.Logic.Services.Auth;
 
 public class AuthService : IAuthService
 {
-    private readonly DatabaseContext dbContext;
     private readonly UserManager<User> userManager;
     private readonly RoleManager<Role> roleManager;
     private readonly IUserService userService;
@@ -23,9 +20,8 @@ public class AuthService : IAuthService
     private readonly IUtilsService<string> utils;
     private readonly ITimelineService timelineService;
 
-    public AuthService(DatabaseContext dbContext, UserManager<User> userManager, RoleManager<Role> roleManager, IUserService userService, ITokenService tokenService, IUtilsService<string> utils, ITimelineService timelineService)
+    public AuthService(UserManager<User> userManager, RoleManager<Role> roleManager, IUserService userService, ITokenService tokenService, IUtilsService<string> utils, ITimelineService timelineService)
     {
-        this.dbContext = dbContext;
         this.timelineService = timelineService;
         this.userManager = userManager;
         this.roleManager = roleManager;
@@ -83,7 +79,7 @@ public class AuthService : IAuthService
         await AddDefaultRoleByResult(result, user);
 
         // Create initial private timeline
-        CreateInitialTimeline(user);
+        timelineService.CreateInitialUserTimeline(user);
     }
 
     public void Logout(string clientId)
@@ -119,25 +115,6 @@ public class AuthService : IAuthService
                 await userManager.AddToRoleAsync(user, ServerRole.User.ToString());
             }
         }
-    }
-
-    private void CreateInitialTimeline(User user)
-    {
-        var initialTimeline = new Timeline
-        {
-            Private = true,
-            CreatorId = user.Id,
-            Creation = DateTime.Now,
-        };
-        dbContext.Set<Timeline>().Add(initialTimeline);
-        dbContext.SaveChanges();
-        var userTimeline = new UserTimeline
-        {
-            UserId = user.Id,
-            TimelineId = initialTimeline.Id
-        };
-        dbContext.Set<UserTimeline>().Add(userTimeline);
-        dbContext.SaveChanges();
     }
 
     private async Task<TokenDTO> CreateTokensAndSave(User user, string clientId)
