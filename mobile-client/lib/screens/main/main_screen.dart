@@ -11,6 +11,7 @@ import 'package:pensieve/screens/film/film_screen.dart';
 import 'package:pensieve/screens/main/dashboard_screen.dart';
 import 'package:pensieve/screens/memories/memories_screen.dart';
 import 'package:pensieve/screens/memories/memory_maker_screen.dart';
+import 'package:pensieve/screens/memories/timeline_screen.dart';
 import 'package:pensieve/screens/profile/profile_screen.dart';
 import 'package:pensieve/screens/trophies/trophies_screen.dart';
 
@@ -54,13 +55,13 @@ class _MainScreenState extends State<MainScreen> {
       userRepository: widget.userRepository,
       floatingActionButton: FloatingActionButton(
         shape: const CircleBorder(),
-        child: const Icon(Icons.add),
+        child: const Icon(Icons.timeline),
         onPressed: () {
           setState(() {
             currentScreen = screens
-                .firstWhere((element) => element.key == RouteKey.MemoryMaker)
+                .firstWhere((element) => element.key == RouteKey.Timeline)
                 .builder();
-            currentTab = RouteKey.MemoryMaker;
+            currentTab = RouteKey.Timeline;
           });
         },
       ),
@@ -74,7 +75,7 @@ class _MainScreenState extends State<MainScreen> {
       },
       bottomNavigationBar: BottomAppBar(
         shape: const CircularNotchedRectangle(),
-        notchMargin: 8,
+        notchMargin: 4,
         child: SizedBox(
           height: 60,
           child: Row(
@@ -152,6 +153,11 @@ class _MainScreenState extends State<MainScreen> {
       title: 'Dashboard',
       key: RouteKey.Dashboard,
       builder: () => const DashboardScreen(),
+    ),
+    Screen(
+      title: 'Timeline',
+      key: RouteKey.Timeline,
+      builder: () => const TimelineScreen(),
     ),
     Screen(
       title: 'Memory Maker',

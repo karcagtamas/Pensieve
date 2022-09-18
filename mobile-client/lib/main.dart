@@ -7,6 +7,7 @@ import 'package:pensieve/repositories/film/film_repository.dart';
 import 'package:pensieve/repositories/memories/file_type_repository.dart';
 import 'package:pensieve/repositories/memories/memory_category_repository.dart';
 import 'package:pensieve/repositories/memories/memory_repository.dart';
+import 'package:pensieve/repositories/memories/timeline_repository.dart';
 import 'package:pensieve/repositories/user_repository.dart';
 import 'package:pensieve/router/routes.dart';
 import 'package:pensieve/screens/main/landing_screen.dart';
@@ -93,6 +94,8 @@ class MyApp extends StatelessWidget {
               create: (ctx) => FileTypeRepository(repositorySettings)),
           RepositoryProvider(
               create: (ctx) => FilmRepository(repositorySettings)),
+          RepositoryProvider(
+              create: (ctx) => TimelineRepository(repositorySettings)),
         ],
         child: MultiBlocProvider(
           providers: [

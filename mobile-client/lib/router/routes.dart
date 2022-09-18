@@ -168,6 +168,7 @@ enum RouteKey {
   MemoryMaker,
   Trophies,
   Memory,
+  Timeline,
 
   Viewer,
 }
