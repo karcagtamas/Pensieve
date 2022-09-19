@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:pensieve/components/badges/badge.dart';
 import 'package:pensieve/components/profile/affected_people_counter.dart';
 import 'package:pensieve/components/profile/introduction_placeholder.dart';
@@ -95,7 +96,10 @@ class Profile extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                _getValueBox('Birth', '1999/07/26'), // TODO: Add actual birth
+                _getValueBox(
+                  'Birth',
+                  DateFormat('yyyy-MM-dd').format(user.birthday),
+                ),
                 _getValueBox('Place', 'Budapest'),
               ],
             ),

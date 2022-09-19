@@ -3,6 +3,7 @@ class UserDTO {
   late String userName;
   late String email;
   late String fullName;
+  late DateTime birthday;
 
   UserDTO() {
     id = "";
@@ -16,5 +17,6 @@ class UserDTO {
     userName = json["userName"];
     email = json["email"];
     fullName = json["fullName"];
+    birthday = DateTime.parse(json["birthDay"]);
   }
 }

@@ -1,19 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:pensieve/components/memories/timeline/timeline_memory_tile.dart';
-import 'package:pensieve/dtos/memories/timeline.dto.dart';
+import 'package:pensieve/blocs/navigator_bloc/navigator_bloc.dart';
+import 'package:pensieve/components/memories/timeline/memory_timeline.dart';
+import 'package:pensieve/dtos/memories/timeline_light.dto.dart';
 import 'package:pensieve/repositories/memories/timeline_repository.dart';
-import 'package:timelines/timelines.dart';
 
-class TimelineScreen extends StatelessWidget {
-  final int timelineId = 1;
-
+class TimelineScreen extends StatefulWidget {
   const TimelineScreen({super.key});
 
+  @override
+  State<TimelineScreen> createState() => _TimelineScreenState();
+}
+
+class _TimelineScreenState extends State<TimelineScreen> {
   @override
   Widget build(BuildContext context) {
     final timelineRepository =
         RepositoryProvider.of<TimelineRepository>(context);
+    final navigator = BlocProvider.of<NavigatorBloc>(context);
 
     return Container(
       width: double.infinity,
@@ -23,39 +27,37 @@ class TimelineScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Flexible(
-            child: FutureBuilder<TimelineDTO?>(
-                future: timelineRepository.getTimeline(1),
-                builder: (context, snapshot) {
-                  if (!snapshot.hasData) {
-                    return CircularProgressIndicator(
+            child: FutureBuilder<List<TimelineLightDTO>>(
+              future: timelineRepository.getTimelineList(),
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return Center(
+                    child: CircularProgressIndicator(
                       color: Theme.of(context).primaryColor,
-                    );
-                  }
-
-                  var memories = snapshot.data?.memories ?? List.empty();
-
-                  return Timeline.tileBuilder(
-                    theme: TimelineThemeData(
-                      direction: Axis.vertical,
-                      color: Theme.of(context).primaryColor,
-                    ),
-                    builder: TimelineTileBuilder.fromStyle(
-                      itemCount: memories.length + 1,
-                      contentsAlign: ContentsAlign.alternating,
-                      contentsBuilder: (context, index) => Padding(
-                        padding: const EdgeInsets.all(20),
-                        child: index == 0
-                            ? TimelineMemoryTile(
-                                timelineId: timelineId,
-                              )
-                            : TimelineMemoryTile(
-                                timelineId: timelineId,
-                                memory: memories[index - 1],
-                              ),
-                      ),
                     ),
                   );
-                }),
+                }
+
+                if (!snapshot.hasData || (snapshot.data?.length ?? 0) == 0) {
+                  return const Center(
+                    child: Text(
+                        'You do not have any timeline yet. Create one. :)'),
+                  );
+                }
+
+                TimelineLightDTO timeline = snapshot.data!.first;
+
+                return MemoryTimeline(
+                  timeline: timeline,
+                  add: () => navigator.add(
+                    NavigateToMemoryMakerEvent(
+                      timeline.id,
+                      () => setState(() => {}),
+                    ),
+                  ),
+                );
+              },
+            ),
           ),
         ],
       ),

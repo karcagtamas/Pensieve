@@ -1,4 +1,6 @@
-﻿namespace Pensieve.Logic.DTOs.MemoryMaker;
+﻿using Pensieve.DataAccess.Enums;
+
+namespace Pensieve.Logic.DTOs.MemoryMaker;
 
 public class MemoryDTO
 {
@@ -11,5 +13,6 @@ public class MemoryDTO
     public string? Tags { get; set; }
     public string? Emotions { get; set; }
     public string? Description { get; set; }
+    public MemoryType Type { get; set; }
     public List<FileHeaderDTO> Files { get; set; } = default!;
 }

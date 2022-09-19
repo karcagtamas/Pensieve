@@ -1,16 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:pensieve/blocs/memories/memory_maker_bloc/memory_maker_bloc.dart';
 import 'package:pensieve/helpers/screen.helper.dart';
 import 'package:pensieve/helpers/tab.helper.dart';
 import 'package:pensieve/layouts/main_layout.dart';
-import 'package:pensieve/repositories/memories/memory_repository.dart';
 import 'package:pensieve/repositories/user_repository.dart';
 import 'package:pensieve/router/routes.dart';
 import 'package:pensieve/screens/film/film_screen.dart';
 import 'package:pensieve/screens/main/dashboard_screen.dart';
 import 'package:pensieve/screens/memories/memories_screen.dart';
-import 'package:pensieve/screens/memories/memory_maker_screen.dart';
 import 'package:pensieve/screens/memories/timeline_screen.dart';
 import 'package:pensieve/screens/profile/profile_screen.dart';
 import 'package:pensieve/screens/trophies/trophies_screen.dart';
@@ -75,9 +71,9 @@ class _MainScreenState extends State<MainScreen> {
       },
       bottomNavigationBar: BottomAppBar(
         shape: const CircularNotchedRectangle(),
-        notchMargin: 4,
+        notchMargin: 12,
         child: SizedBox(
-          height: 60,
+          height: 54,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [

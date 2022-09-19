@@ -1,11 +1,11 @@
 using AutoMapper;
-using KarcagS.Common.Tools.HttpInterceptor;
 using KarcagS.Common.Tools.Repository;
 using KarcagS.Common.Tools.Services;
 using Microsoft.EntityFrameworkCore;
 using Pensieve.DataAccess;
 using Pensieve.DataAccess.Entities;
 using Pensieve.DataAccess.Entities.Memories;
+using Pensieve.DataAccess.Enums;
 using Pensieve.Logic.DTOs.MemoryMaker;
 using Pensieve.Logic.Models.MemoryMaker;
 using Pensieve.Logic.Services.MemoryMaker.Interfaces;
@@ -24,11 +24,6 @@ public class TimelineService : MapperRepository<Timeline, int, string>, ITimelin
     public void AddMemory(MemoryModel model)
     {
         var timeline = Get(model.TimelineId);
-
-        if (timeline.Private && timeline.Memories.Count() > 1)
-        {
-            throw new ServerException("Timeline is private. Can't add new memory to it.");
-        }
 
         memoryService.CreateWithFiles(model);
     }
@@ -61,7 +56,8 @@ public class TimelineService : MapperRepository<Timeline, int, string>, ITimelin
             CreatorId = user.Id,
             CategoryId = 1,
             DateTime = user.BirthDay,
-            TimelineId = initialTimeline.Id
+            TimelineId = initialTimeline.Id,
+            Type = MemoryType.UserInitial,
         };
         Context.Set<Memory>().Add(memory);
         Context.SaveChanges();
@@ -83,7 +79,7 @@ public class TimelineService : MapperRepository<Timeline, int, string>, ITimelin
         var timeline = Get(id);
         var dto = Mapper.Map<TimelineDTO>(timeline);
 
-        dto.Memories = memoryService.ExtractMemoryList(timeline.Memories).ToList();
+        dto.Memories = memoryService.ExtractMemoryList(timeline.Memories).OrderByDescending(x => x.DateTime).ToList();
 
         return dto;
     }

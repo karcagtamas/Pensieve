@@ -1,4 +1,5 @@
 import 'package:pensieve/dtos/memories/timeline.dto.dart';
+import 'package:pensieve/dtos/memories/timeline_light.dto.dart';
 import 'package:pensieve/repositories/abstract_repository.dart';
 
 class TimelineRepository extends AbstractRepository {
@@ -9,6 +10,6 @@ class TimelineRepository extends AbstractRepository {
   Future<TimelineDTO?> getTimeline(int id) =>
       getById(segment, id, TimelineDTO.fromJSON);
 
-  Future<List<TimelineDTO>> getTimelineList() =>
-      getList(segment, TimelineDTO.fromJSON);
+  Future<List<TimelineLightDTO>> getTimelineList() =>
+      getList(segment, TimelineLightDTO.fromJSON);
 }

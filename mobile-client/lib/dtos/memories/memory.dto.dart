@@ -1,5 +1,6 @@
 import 'package:pensieve/dtos/memories/file_header.dto.dart';
 import 'package:pensieve/dtos/memories/memory_category.dto.dart';
+import 'package:pensieve/enums/memory_type.enum.dart';
 
 class MemoryDTO {
   late int id;
@@ -11,6 +12,7 @@ class MemoryDTO {
   late String? tags;
   late String? emotions;
   late String? description;
+  late MemoryType type;
   late List<FileHeaderDTO> files;
 
   MemoryDTO.fromJSON(Map<String, dynamic> json) {
@@ -23,6 +25,7 @@ class MemoryDTO {
     tags = json["tags"];
     emotions = json["emotions"];
     description = json["description"];
+    type = MemoryType.values[json["type"]];
     files =
         (json["files"] as List).map((e) => FileHeaderDTO.fromJSON(e)).toList();
   }

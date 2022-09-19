@@ -54,6 +54,7 @@ class NavigatorBloc extends Bloc<NavigatorEvent, NavState> {
         emit,
         replace: false,
         args: event.timelineId,
+        afterAction: event.afterAction,
       ),
     );
 
@@ -90,19 +91,32 @@ class NavigatorBloc extends Bloc<NavigatorEvent, NavState> {
     Emitter<NavState> emit, {
     bool replace = true,
     dynamic args,
+    Function()? afterAction,
   }) {
     try {
       final route = routes.findByKey(routeKey);
       if (replace) {
-        navigator.currentState?.pushReplacementNamed(
+        navigator.currentState
+            ?.pushReplacementNamed(
           route.name,
           arguments: args,
-        );
+        )
+            .then((value) {
+          if (afterAction != null) {
+            afterAction();
+          }
+        });
       } else {
-        navigator.currentState?.pushNamed(
+        navigator.currentState
+            ?.pushNamed(
           route.name,
           arguments: args,
-        );
+        )
+            .then((value) {
+          if (afterAction != null) {
+            afterAction();
+          }
+        });
       }
 
       List<RouteKey> prevs = [];

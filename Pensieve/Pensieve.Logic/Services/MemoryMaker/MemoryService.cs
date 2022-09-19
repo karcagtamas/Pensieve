@@ -196,7 +196,8 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
                 Title = x.Title,
                 DateTime = x.DateTime,
                 Category = Mapper.Map<MemoryCategoryDTO>(x.Category),
-                File = ObjectHelper.MapOrDefault(mongoFile, mf => Mapper.Map<FileLightDTO>(mf))
+                File = ObjectHelper.MapOrDefault(mongoFile, mf => Mapper.Map<FileLightDTO>(mf)),
+                Type = x.Type
             };
         });
     }

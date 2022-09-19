@@ -108,11 +108,15 @@ class NavigateToViewerEvent extends NavigatorEvent {
 
 class NavigateToMemoryMakerEvent extends NavigatorEvent {
   final int timelineId;
+  final Function() afterAction;
 
-  const NavigateToMemoryMakerEvent(this.timelineId);
+  const NavigateToMemoryMakerEvent(
+    this.timelineId,
+    this.afterAction,
+  );
 
   @override
-  List<Object?> get props => [timelineId];
+  List<Object?> get props => [timelineId, afterAction];
 
   @override
   String toString() {

@@ -1,4 +1,6 @@
-﻿namespace Pensieve.Logic.DTOs.MemoryMaker;
+﻿using Pensieve.DataAccess.Enums;
+
+namespace Pensieve.Logic.DTOs.MemoryMaker;
 
 public class MemoryListDTO
 {
@@ -7,4 +9,5 @@ public class MemoryListDTO
     public MemoryCategoryDTO Category { get; set; } = default!;
     public DateTime DateTime { get; set; }
     public FileLightDTO? File { get; set; } = default!;
+    public MemoryType Type { get; set; }
 }

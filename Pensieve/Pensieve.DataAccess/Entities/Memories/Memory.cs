@@ -1,6 +1,7 @@
-﻿using KarcagS.Common.Attributes;
+﻿using System.ComponentModel.DataAnnotations;
+using KarcagS.Common.Attributes;
 using KarcagS.Common.Tools.Entities;
-using System.ComponentModel.DataAnnotations;
+using Pensieve.DataAccess.Enums;
 
 namespace Pensieve.DataAccess.Entities.Memories;
 
@@ -35,6 +36,7 @@ public class Memory : IEntity<long>
     public string? Description { get; set; }
 
     public int? FilmOrder { get; set; }
+    public MemoryType Type { get; set; } = MemoryType.Other;
 
     public virtual User Creator { get; set; } = default!;
     public virtual MemoryCategory Category { get; set; } = default!;
