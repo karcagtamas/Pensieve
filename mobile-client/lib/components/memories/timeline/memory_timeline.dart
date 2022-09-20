@@ -26,7 +26,7 @@ class MemoryTimeline extends StatelessWidget {
         RepositoryProvider.of<TimelineRepository>(context);
 
     return FutureBuilder<TimelineDTO?>(
-      future: timelineRepository.getTimeline(1),
+      future: timelineRepository.getTimeline(timeline.id),
       builder: (context, snapshot) {
         if (snapshot.connectionState != ConnectionState.done ||
             !snapshot.hasData) {

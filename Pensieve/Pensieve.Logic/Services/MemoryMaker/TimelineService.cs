@@ -68,6 +68,7 @@ public class TimelineService : MapperRepository<Timeline, int, string>, ITimelin
         var userId = Utils.GetRequiredCurrentUserId();
 
         return Mapper.Map<List<TimelineLightDTO>>(GetListAsQuery(x => x.Users.Any(u => u.UserId == userId))
+            .OrderByDescending(x => x.Private)
             .Include(x => x.Users)
             .Include(x => x.Creator)
             .Include(x => x.Memories)

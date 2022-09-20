@@ -1,23 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:pensieve/blocs/navigator_bloc/navigator_bloc.dart';
-import 'package:pensieve/components/memories/timeline/memory_timeline.dart';
+import 'package:pensieve/components/memories/timeline/timeline_switcher.dart';
 import 'package:pensieve/dtos/memories/timeline_light.dto.dart';
 import 'package:pensieve/repositories/memories/timeline_repository.dart';
 
-class TimelineScreen extends StatefulWidget {
+class TimelineScreen extends StatelessWidget {
   const TimelineScreen({super.key});
 
-  @override
-  State<TimelineScreen> createState() => _TimelineScreenState();
-}
-
-class _TimelineScreenState extends State<TimelineScreen> {
   @override
   Widget build(BuildContext context) {
     final timelineRepository =
         RepositoryProvider.of<TimelineRepository>(context);
-    final navigator = BlocProvider.of<NavigatorBloc>(context);
 
     return Container(
       width: double.infinity,
@@ -45,17 +38,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
                   );
                 }
 
-                TimelineLightDTO timeline = snapshot.data!.first;
-
-                return MemoryTimeline(
-                  timeline: timeline,
-                  add: () => navigator.add(
-                    NavigateToMemoryMakerEvent(
-                      timeline.id,
-                      () => setState(() => {}),
-                    ),
-                  ),
-                );
+                return TimelineSwitcher(timelines: snapshot.data!);
               },
             ),
           ),

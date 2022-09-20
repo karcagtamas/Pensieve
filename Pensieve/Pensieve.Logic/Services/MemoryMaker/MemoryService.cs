@@ -7,6 +7,7 @@ using KarcagS.Shared.Helpers;
 using Pensieve.DataAccess;
 using Pensieve.DataAccess.Entities;
 using Pensieve.DataAccess.Entities.Memories;
+using Pensieve.DataAccess.Enums;
 using Pensieve.Logic.DTOs.MemoryMaker;
 using Pensieve.Logic.Models.MemoryMaker;
 using Pensieve.Logic.Services.Interfaces;
@@ -55,7 +56,7 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
     {
         var user = ObjectHelper.OrElseThrow(Utils.GetCurrentUserId(), () => new ServerException("User not found"));
 
-        var list = GetList(x => x.CreatorId == user && (queryText == null || x.Title.Contains(queryText))).ToList();
+        var list = GetList(x => x.CreatorId == user && (queryText == null || x.Title.Contains(queryText)) && x.Type == MemoryType.Other).ToList();
         var mappedList = ExtractMemoryList(list);
 
         return mappedList
@@ -106,7 +107,12 @@ public class MemoryService : MapperRepository<Memory, long, string>, IMemoryServ
         int current = 0;
         do
         {
-            var list = GetList(x => x.CreatorId == user.Id && (queryText == null || x.Title.Contains(queryText)) && x.DateTime.Year >= startYear + 10 * current && x.DateTime.Year < startYear + 10 * (current + 1)).ToList();
+            var list = GetList(x => x.CreatorId == user.Id
+                && (queryText == null || x.Title.Contains(queryText))
+                && x.DateTime.Year >= startYear + 10 * current
+                && x.DateTime.Year < startYear + 10 * (current + 1)
+                && x.Type == MemoryType.Other)
+            .ToList();
             var mappedList = ExtractMemoryList(list);
 
             result.Add(new MemoryDecadeWrapperDTO
