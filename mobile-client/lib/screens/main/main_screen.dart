@@ -4,8 +4,8 @@ import 'package:pensieve/helpers/tab.helper.dart';
 import 'package:pensieve/layouts/main_layout.dart';
 import 'package:pensieve/repositories/user_repository.dart';
 import 'package:pensieve/router/routes.dart';
-import 'package:pensieve/screens/film/film_screen.dart';
 import 'package:pensieve/screens/main/dashboard_screen.dart';
+import 'package:pensieve/screens/memories/add_timeline_screen.dart';
 import 'package:pensieve/screens/memories/memories_screen.dart';
 import 'package:pensieve/screens/memories/timeline_screen.dart';
 import 'package:pensieve/screens/profile/profile_screen.dart';
@@ -156,17 +156,24 @@ class _MainScreenState extends State<MainScreen> {
       builder: () => const TimelineScreen(),
     ),
     TabScreen(
-      title: 'Memories',
+      title: 'Memos',
       key: RouteKey.Memories,
       icon: Icons.dashboard,
       builder: () => const MemoriesScreen(),
       side: TabSide.Left,
     ),
-    TabScreen(
+    /*TabScreen(
       title: 'Film',
       key: RouteKey.Film,
       icon: Icons.movie,
       builder: () => const FilmScreen(),
+      side: TabSide.Left,
+    ),*/
+    TabScreen(
+      title: 'Add Lines',
+      key: RouteKey.AddTimeline,
+      builder: () => const AddTimelineScreen(),
+      icon: Icons.view_timeline,
       side: TabSide.Left,
     ),
     TabScreen(

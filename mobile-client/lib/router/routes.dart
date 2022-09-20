@@ -183,6 +183,7 @@ enum RouteKey {
   Trophies,
   Memory,
   Timeline,
+  AddTimeline,
 
   Viewer,
 }
