@@ -4,12 +4,20 @@ class BasicDecoration {
   static InputDecoration getInputDecoration(
     BuildContext ctx,
     String labelText,
-    Widget? prefixIcon,
-  ) {
+    Widget? prefixIcon, {
+    bool disabled = false,
+  }) {
     return InputDecoration(
       prefixIcon: prefixIcon,
       fillColor: Colors.white,
       filled: true,
+      enabled: !disabled,
+      disabledBorder: OutlineInputBorder(
+        borderSide: const BorderSide(
+          color: Colors.black12,
+        ),
+        borderRadius: BorderRadius.circular(12),
+      ),
       enabledBorder: OutlineInputBorder(
         borderSide: const BorderSide(
           color: Colors.black12,

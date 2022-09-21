@@ -3,6 +3,7 @@
 import 'package:dio/dio.dart';
 import 'package:pensieve/configurations/app_config.dart';
 import 'package:pensieve/dtos/auth/token.dto.dart';
+import 'package:pensieve/dtos/boolean.dto.dart';
 import 'package:pensieve/helpers/storage.helper.dart';
 import 'package:pensieve/models/model.dart';
 
@@ -90,9 +91,10 @@ abstract class AbstractRepository {
     String url,
     int id,
     R Function(Map<String, dynamic>) mapper,
-  ) async {
-    return get("$url/$id", mapper);
-  }
+  ) =>
+      get("$url/$id", mapper);
+
+  Future<BooleanDTO> getBoolean(String url) => get(url, BooleanDTO.fromJSON);
 
   Future<List<R>> getList<R>(
     String url,

@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using KarcagS.Common.Attributes;
 using KarcagS.Common.Tools.Entities;
+using Pensieve.DataAccess.Enums;
 
 namespace Pensieve.DataAccess.Entities.Memories;
 
@@ -11,10 +12,13 @@ public class Timeline : IEntity<int>, ICreationEntity
     public int Id { get; set; }
 
     [Required]
+    public string Title { get; set; } = default!;
+
+    [Required]
     public DateTime Creation { get; set; }
 
     [Required]
-    public bool Private { get; set; }
+    public TimelineCategory Category { get; set; }
 
     [User(onlyInit: true)]
     public string CreatorId { get; set; } = default!;

@@ -379,6 +379,9 @@ namespace Pensieve.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
+                    b.Property<int>("Category")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("Creation")
                         .HasColumnType("datetime(6)");
 
@@ -386,8 +389,9 @@ namespace Pensieve.Migrations
                         .IsRequired()
                         .HasColumnType("varchar(255)");
 
-                    b.Property<bool>("Private")
-                        .HasColumnType("tinyint(1)");
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("longtext");
 
                     b.HasKey("Id");
 

@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pensieve/blocs/memories/timeline_creator_bloc/timeline_creator_bloc.dart';
 import 'package:pensieve/helpers/screen.helper.dart';
 import 'package:pensieve/helpers/tab.helper.dart';
 import 'package:pensieve/layouts/main_layout.dart';
+import 'package:pensieve/repositories/memories/timeline_repository.dart';
 import 'package:pensieve/repositories/user_repository.dart';
 import 'package:pensieve/router/routes.dart';
 import 'package:pensieve/screens/main/dashboard_screen.dart';
@@ -172,7 +175,13 @@ class _MainScreenState extends State<MainScreen> {
     TabScreen(
       title: 'Add Lines',
       key: RouteKey.AddTimeline,
-      builder: () => const AddTimelineScreen(),
+      builder: () => BlocProvider<TimelineCreatorBloc>(
+        create: (context) => TimelineCreatorBloc(
+          timelineRepository:
+              RepositoryProvider.of<TimelineRepository>(context),
+        ),
+        child: const AddTimelineScreen(),
+      ),
       icon: Icons.view_timeline,
       side: TabSide.Left,
     ),

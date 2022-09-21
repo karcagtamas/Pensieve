@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_swipe_detector/flutter_swipe_detector.dart';
@@ -63,9 +62,20 @@ class _TimelineSwitcherState extends State<TimelineSwitcher> {
         const SizedBox(
           height: 8,
         ),
+        Text(
+          selected?.title ?? '',
+          style: TextStyle(
+            color: Theme.of(context).primaryColor,
+            fontWeight: FontWeight.bold,
+            fontSize: 16,
+          ),
+        ),
+        const SizedBox(
+          height: 8,
+        ),
         Flexible(
           child: SwipeDetector(
-            onSwipeRight: (offset) {
+            onSwipeLeft: (offset) {
               var index = widget.timelines
                   .indexWhere((element) => element.id == timeline.id);
 
@@ -75,7 +85,7 @@ class _TimelineSwitcherState extends State<TimelineSwitcher> {
                 });
               }
             },
-            onSwipeLeft: ((offset) {
+            onSwipeRight: ((offset) {
               var index = widget.timelines
                   .indexWhere((element) => element.id == timeline.id);
 

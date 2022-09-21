@@ -19,15 +19,14 @@ class TimelineMemoryTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final navigator = BlocProvider.of<NavigatorBloc>(context);
 
-    return Center(
-      child: memory.type == MemoryType.userInitial
-          ? Container()
-          : MemoryRowItem(
-              memory: memory,
-              onTap: () => navigator.add(
-                NavigateToMemoryEvent(memory.id),
-              ),
+    return memory.type == MemoryType.userInitial
+        ? Container()
+        : MemoryRowItem(
+            memory: memory,
+            onTap: () => navigator.add(
+              NavigateToMemoryEvent(memory.id),
             ),
-    );
+            horizontalMargin: 0,
+          );
   }
 }

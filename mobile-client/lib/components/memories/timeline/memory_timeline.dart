@@ -81,7 +81,6 @@ class MemoryTimeline extends StatelessWidget {
                 horizontal: 12.0,
               ),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   index == 0
@@ -97,13 +96,18 @@ class MemoryTimeline extends StatelessWidget {
                           context,
                         ),
                   Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 4.0),
-                    child: index == 0
-                        ? TimelineMemoryAdd(onClick: add)
-                        : TimelineMemoryTile(
-                            timelineId: timeline.id,
-                            memory: _getShifted(memories, index),
-                          ),
+                    padding: const EdgeInsets.only(top: 4.0),
+                    child: Align(
+                      alignment: index % 2 == 1
+                          ? Alignment.centerRight
+                          : Alignment.centerLeft,
+                      child: index == 0
+                          ? TimelineMemoryAdd(onClick: add)
+                          : TimelineMemoryTile(
+                              timelineId: timeline.id,
+                              memory: _getShifted(memories, index),
+                            ),
+                    ),
                   ),
                 ],
               ),

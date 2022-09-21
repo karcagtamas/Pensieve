@@ -115,7 +115,7 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
                       );
                     },
                   ),
-                  const SizedBox(
+                  /*const SizedBox(
                     height: 20,
                   ),
                   BasicCheckbox(
@@ -128,7 +128,7 @@ class _MemoryMakerScreenState extends State<MemoryMakerScreen> {
                         });
                       }
                     },
-                  ),
+                  ),*/
                   const SizedBox(
                     height: 20,
                   ),

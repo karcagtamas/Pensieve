@@ -7,11 +7,13 @@ import 'package:pensieve/repositories/memories/memory_repository.dart';
 class MemoryRowItem extends StatefulWidget {
   final MemoryListDTO memory;
   final void Function() onTap;
+  final double horizontalMargin;
 
   const MemoryRowItem({
     Key? key,
     required this.memory,
     required this.onTap,
+    this.horizontalMargin = 4.0,
   }) : super(key: key);
 
   @override
@@ -30,7 +32,7 @@ class _MemoryRowItemState extends State<MemoryRowItem> {
       onTap: widget.onTap,
       child: Container(
         height: 100,
-        margin: const EdgeInsets.symmetric(horizontal: 4),
+        margin: EdgeInsets.symmetric(horizontal: widget.horizontalMargin),
         child: FutureBuilder<String?>(
           future: StorageHelper.getAccessToken(),
           builder: (context, snapshot) {

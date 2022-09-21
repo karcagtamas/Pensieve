@@ -11,5 +11,7 @@ public interface ITimelineService : IMapperRepository<Timeline, int>
     TimelineDTO GetWithFiles(int id);
     void AddMemory(MemoryModel model);
     List<TimelineLightDTO> GetByUser();
-    void CreateInitialUserTimeline(User user);
+    void CreateInitialUserTimeline(User user, string title = "My");
+    bool HasPrivate();
+    void CreateByCategory(TimelineModel model);
 }

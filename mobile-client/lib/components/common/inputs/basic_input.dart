@@ -13,6 +13,7 @@ class BasicInput extends StatefulWidget {
   final int lines;
   final void Function()? onTap;
   final bool readOnly;
+  final bool disabled;
   final void Function(String? value)? onChanged;
 
   const BasicInput({
@@ -27,6 +28,7 @@ class BasicInput extends StatefulWidget {
     this.lines = 1,
     this.onTap,
     this.readOnly = false,
+    this.disabled = false,
     this.onChanged,
   }) : super(key: key);
 
@@ -51,6 +53,7 @@ class _BasicInputState extends State<BasicInput> {
         context,
         widget.labelText,
         widget.prefixIcon,
+        disabled: widget.disabled,
       ),
       readOnly: widget.readOnly,
       onTap: widget.onTap,
